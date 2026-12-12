@@ -38,6 +38,9 @@ def gshort(g):
     for i, (s, m, c) in enumerate(GROUPS):
         if m in g: return i
     return 4
+bios = {}
+for f in ('raw/congreso/raw/diputados.json', 'raw/congreso/raw/diputados_baja.json'):
+    for r in json.load(open(f)): bios.setdefault(r['NOMBRE'], re.sub(r'\s+', ' ', r.get('BIOGRAFIA') or '').strip())
 deps = []
 for d in dip:
     gi = gshort(d['group'])
@@ -71,7 +74,7 @@ def result(v, organic):
     return 'aprobada' if y > n else ('empate' if y == n else 'rechazada')
 
 TOPICS = [
-    ('vivienda', 'Vivienda', ['vivienda', 'arrendamiento', 'alquiler', 'desahucio', 'lanzamiento']),
+    ('vivienda', 'Vivienda', ['vivienda', 'arrendamiento', 'alquiler', 'desahucio', 'lanzamiento', 'vulnerabilidad social']),
     ('pensiones', 'Pensiones y Seguridad Social', ['pension', 'seguridad social', 'jubilacion', 'clases pasivas']),
     ('trabajo', 'Trabajo', ['trabajador', 'empleo', 'salario', 'permiso', 'laboral', 'despido', 'jornada', 'conciliacion']),
     ('impuestos', 'Impuestos y cuentas públicas', ['impuesto', 'tributari', 'gravamen', 'fiscal', 'presupuest', 'financiacion territorial', 'credito']),
@@ -83,8 +86,10 @@ TOPICS = [
     ('exterior', 'Política exterior', ['gaza', 'palestin', 'israel', 'oriente medio', 'iran', 'arancel', 'union europea']),
 ]
 def topics_for(text, mats):
-    t = norm(text + ' ' + ' '.join(mats))
+    t = norm(text)
     out = [k for k, _, kws in TOPICS if any(w in t for w in kws)]
+    if not out:
+        t = norm(' '.join(mats)); out = [k for k, _, kws in TOPICS if any(w in t for w in kws)][:2]
     return out or ['otros']
 
 def plain_items(b):
@@ -155,7 +160,7 @@ for i, d in enumerate(deps):
         ch = VV[l['kv']][i]
         if ch in 'SNA':
             tot += 1; reb += ch != grp_major[l['kv']].get(d[1])
-    d += [tot, reb]
+    d += [tot, reb, bios.get(d[0], '')]
 
 data = {
     'groups': [[s, c] for s, m, c in GROUPS],

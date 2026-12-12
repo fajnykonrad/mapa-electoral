@@ -129,6 +129,10 @@ section h3 small{font:400 13px Inter,sans-serif;color:var(--mut)}
 .dep i{width:10px;height:10px;border-radius:50%}
 .dep span{color:var(--mut)}
 .vb{font-weight:700;font-size:12px;padding:2px 7px;border-radius:6px}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
+.ph{width:clamp(96px,16vw,170px);aspect-ratio:3/4;border-radius:16px;display:grid;place-items:center;color:#fff;font:700 44px "Space Grotesk",sans-serif;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:560px){.phead{grid-template-columns:minmax(0,1fr)}}
 .hide{display:none!important}
 @media(max-width:700px){#map{height:60vh}.mapbar input{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -285,6 +289,7 @@ function parse(){const h=location.hash.slice(1)||'es';let m;
   if(h==='congreso'||h==='fuentes')return{t:h};
   if((m=h.match(/^tema-([a-z]+)$/)))return{t:'congreso',tema:m[1]};
   if((m=h.match(/^ley-([a-z0-9-]+)$/)))return{t:'congreso',ley:m[1]};
+  if((m=h.match(/^dip-(\d+)$/)))return{t:'congreso',dip:+m[1]};
   if((m=h.match(/^ca-(\d\d)$/)))return{t:m[1]===CAT?'ca':'ccaa',id:m[1]};
   if((m=h.match(/^p-(\d\d)$/)))return{t:'p',id:m[1]};
   if((m=h.match(/^c-(\d\d)$/))&&B.coms[m[1]])return{t:'c',id:m[1]};
@@ -419,7 +424,7 @@ const fdate=d=>new Date(d+'T12:00').toLocaleDateString('es-ES',{day:'numeric',mo
 function depsBlock(pc){
   if(!CG||!pc)return '';const ds=CG.deps.map((d,i)=>[i,...d]).filter(d=>d[4]===pc);if(!ds.length)return '';
   const act=ds.filter(d=>d[8]);const list=(act.length?act:ds).sort((a,b)=>a[2]-b[2]);
-  return `<section><h3>Diputados en el Congreso <small>${list.length} escaños · XV legislatura</small></h3><div class="deps">${list.map(d=>`<div class="dep"><i style="background:${CG.groups[d[2]][1]}"></i><b>${esc(d[1].split(', ').reverse().join(' '))}</b><span>${esc(CG.groups[d[2]][0])}</span><span></span><span>${esc(d[3])} · votó distinto a su grupo ${d[10]} de ${d[9]} veces</span></div>`).join('')}</div>${ds.length>list.length?`<p class="note">${ds.length-list.length} diputados más pasaron por este escaño durante la legislatura.</p>`:''}<p class="note">Votos contados en las ${CG.laws.length} votaciones clave de leyes y decretos.</p></section>`}
+  return `<section><h3>Diputados en el Congreso <small>${list.length} escaños · XV legislatura</small></h3><div class="deps">${list.map(d=>`<div class="dep"><i style="background:${CG.groups[d[2]][1]}"></i><b><a href="#dip-${d[0]}">${esc(d[1].split(', ').reverse().join(' '))}</a></b><span>${esc(CG.groups[d[2]][0])}</span><span></span><span>${esc(d[3])} · votó distinto a su grupo ${d[10]} de ${d[9]} veces</span></div>`).join('')}</div>${ds.length>list.length?`<p class="note">${ds.length-list.length} diputados más pasaron por este escaño durante la legislatura.</p>`:''}<p class="note">Votos contados en las ${CG.laws.length} votaciones clave de leyes y decretos.</p></section>`}
 function hemi(vid){
   const s=CG.votes[vid];if(!s)return '<p class="note">Sin resultados por diputado para esta votación.</p>';
   const ord={S:0,A:1,N:2,X:3};
@@ -431,13 +436,13 @@ function hemi(vid){
   pts.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
   const W=600,H=320,cx=300,cy=305,R=285,sr=R*(1-r0)/(rows-1)*.42;
   const seats=pts.map(([a,r],k)=>{const d=ds[k];const x=cx+R*r*Math.cos(a),y=cy-R*r*Math.sin(a);const dp=CG.deps[d[0]];
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sr.toFixed(1)}" fill="${VC[d[2]]}"><title>${esc(dp[0])} · ${esc(CG.groups[dp[1]][0])} · ${esc(dp[4])}: ${VL[d[2]]}</title></circle>`}).join('');
+    return `<a href="#dip-${d[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sr*.78).toFixed(1)}" fill="${CG.groups[dp[1]][1]}" stroke="${VC[d[2]]}" stroke-width="${(sr*.5).toFixed(1)}"${d[2]==='X'?' stroke-dasharray="2 1.6"':''}><title>${esc(dp[0])} · ${esc(CG.groups[dp[1]][0])} · ${esc(dp[4])}: ${VL[d[2]]}</title></circle></a>`}).join('');
   // group arcs
   let arcs='',k=0;d3.groups(ds,d=>d[1]).forEach(([g,list])=>{const a0=pts[k][0],a1=pts[k+list.length-1][0];k+=list.length;
     const p=d3.arc()({innerRadius:R+10,outerRadius:R+16,startAngle:Math.PI/2-a0,endAngle:Math.PI/2-a1});
     arcs+=`<path d="${p}" transform="translate(${cx},${cy})" fill="${CG.groups[g][1]}"><title>${esc(CG.groups[g][0])}</title></path>`});
   return `<svg class="hemi" viewBox="-10 -20 620 335" role="img" aria-label="Hemiciclo con el voto de cada diputado">${arcs}${seats}</svg>
-  <div class="vleg">${['S','N','A','X'].map(c=>`<span><i style="background:${VC[c]}"></i>${VL[c]} ${ds.filter(d=>d[2]===c).length}</span>`).join('')}</div>
+  <div class="vleg">${['S','N','A','X'].map(c=>`<span><i style="background:transparent;border:3px solid ${VC[c]}"></i>${VL[c]} ${ds.filter(d=>d[2]===c).length}</span>`).join('')}</div><p class="note" style="text-align:center;margin-top:-8px">Relleno: partido. Anillo: voto. Pulsa un escaño para ver la ficha del diputado.</p>
   <div class="gtab">${d3.groups(ds,d=>d[1]).map(([g,list])=>{const c=x=>list.filter(d=>d[2]===x).length;
     return `<div class="grow"><span><b style="color:${CG.groups[g][1]}">●</b> ${esc(CG.groups[g][0])}</span><span class="gbar">${['S','A','N','X'].map(x=>`<i style="width:${100*c(x)/list.length}%;background:${VC[x]}" title="${VL[x]} ${c(x)}"></i>`).join('')}</span><span class="note" style="margin:0">${c('S')} sí · ${c('N')} no${c('A')?' · '+c('A')+' abst.':''}</span></div>`}).join('')}</div>`}
 function lawRow(l){return `<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span><b>${esc(short(l.title))}</b><br><small class="note">${esc(l.kind)} · ${esc(l.kst)}</small></span><span>${resChip(l)}</span></a>`}
@@ -481,10 +486,32 @@ function congLey(l){
 function fillDV(){const box=$('#dvotes');if(!box)return;const pc=$('#dprov').value,s=CG.votes[box.dataset.v]||'';
   if(!pc){box.innerHTML='';return}
   const ds=CG.deps.map((d,i)=>[i,d]).filter(([i,d])=>d[3]===pc&&s[i]&&s[i]!=='-');
-  box.innerHTML=`<div class="deps">${ds.map(([i,d])=>`<div class="dep"><i style="background:${CG.groups[d[1]][1]}"></i><b>${esc(d[0].split(', ').reverse().join(' '))}</b><span class="vb" style="background:${VC[s[i]]};color:${s[i]==='X'?'inherit':'#fff'}">${VL[s[i]]}</span><span></span><span>${esc(CG.groups[d[1]][0])} · ${esc(d[2])}</span></div>`).join('')}</div>`}
+  box.innerHTML=`<div class="deps">${ds.map(([i,d])=>`<div class="dep"><i style="background:${CG.groups[d[1]][1]}"></i><b><a href="#dip-${i}">${esc(d[0].split(', ').reverse().join(' '))}</a></b><span class="vb" style="background:${VC[s[i]]};color:${s[i]==='X'?'inherit':'#fff'}">${VL[s[i]]}</span><span></span><span>${esc(CG.groups[d[1]][0])} · ${esc(d[2])}</span></div>`).join('')}</div>`}
+
+const fname=n=>n.split(', ').reverse().join(' ');
+function congDip(i){
+  const d=CG.deps[i],g=CG.groups[d[1]],F=(CG.fichas||{})[i]||{};
+  const ini=fname(d[0]).split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');
+  const since=F.since||d[5];
+  const age=F.birth?Math.floor((new Date()-new Date(F.birth+'T12:00'))/31557600000):null;
+  const rows=CG.laws.map(l=>[l,(CG.votes[l.kv]||'')[i]]).filter(([l,c])=>c&&c!=='-');
+  const cnt=c=>rows.filter(r=>r[1]===c).length;
+  const byT=CG.topics.map(([k,n])=>[k,n,rows.filter(([l])=>l.topics.includes(k))]).filter(t=>t[2].length&&t[0]!=='otros');
+  const chip=c=>`<span class="vb" style="background:${VC[c]};color:${c==='X'?'inherit':'#fff'}">${VL[c]}</span>`;
+  return `<p><a href="javascript:history.back()">← Volver</a></p>
+  <div class="phead"><div class="ph" style="background:${g[1]}">${F.photo?`<img src="${esc(F.photo)}" alt="">`:esc(ini)}</div>
+   <div><div class="kick">${esc(g[0])} · ${esc(d[2])} · ${esc(d[4])}</div><h2>${esc(fname(d[0]))}</h2>
+   <div class="big" style="margin:16px 0 0">${[[fdate(since),'en el Congreso desde'+(F.legs&&F.legs.length>1?' · '+F.legs.length+' legislaturas':'')],[age!=null?age+' años':'—','edad'],[F.wealth!=null?fmt(F.wealth)+' €':'—','patrimonio declarado'],[d[8]?pct(d[8]-cnt('X'),d[8],0):'—','votaciones clave en las que votó']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div></div></div>
+  ${!F.photo?'<p class="note">Foto, edad y patrimonio: se están descargando las fichas oficiales del Congreso.</p>':''}
+  ${d[10]?`<p class="sub" style="max-width:75ch">${esc(d[10])}</p>`:''}
+  ${kpis([[cnt('S'),'votos a favor'],[cnt('N'),'votos en contra'],[cnt('A'),'abstenciones'],[d[9],'veces que votó distinto a su grupo']])}
+  <h3 style="font-size:24px;margin-top:28px">Sus votos por ámbito</h3>
+  <div class="cols">${byT.map(([k,n,rs])=>`<section><h3>${esc(n)} <small>${rs.filter(r=>r[1]==='S').length} sí · ${rs.filter(r=>r[1]==='N').length} no · ${rs.filter(r=>r[1]==='A').length} abst.</small></h3>
+   ${rs.filter(([l])=>l.boe).slice(0,8).map(([l,c])=>`<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span>${esc(short(l.title))}</span><span>${chip(c)}</span></a>`).join('')||'<p class="note">Solo proposiciones que no llegaron al BOE.</p>'}</section>`).join('')}</div>`}
 function congView(v){
   const box=$('#vcong');
   if(v.ley){const l=lawBy(v.ley);box.innerHTML=l?congLey(l):'<p>No encontrada. <a href="#congreso">Volver</a></p>';const sel=$('#dprov');if(sel){try{const p=localStorage.getItem('prov');if(p)sel.value=p}catch(e){}sel.onchange=()=>{try{localStorage.setItem('prov',sel.value)}catch(e){}fillDV()};fillDV()}return}
+  if(v.dip!=null){box.innerHTML=CG.deps[v.dip]?congDip(v.dip):'<p>No encontrado.</p>';return}
   if(v.tema){const t=TEMAS.find(t=>t.id===v.tema);box.innerHTML=t?congTema(t):'<p>No encontrado.</p>';return}
   box.innerHTML=congHome();['lq','lt','lr','lk'].forEach(id=>$('#'+id).addEventListener('input',fillList));fillList();
 }
