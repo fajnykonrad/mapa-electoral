@@ -111,7 +111,11 @@ section h3 small{font:400 13px Inter,sans-serif;color:var(--mut)}
 .vleg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;margin:6px 0 16px}
 .vleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .gtab{display:grid;gap:6px;max-width:760px;margin:0 auto}
-.grow{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) minmax(0,8em);gap:10px;align-items:center;font-size:14px}
+.grow{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:14px;height:24px}
+.grow .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htip{position:fixed;pointer-events:none;background:#1b1a16;color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.35;display:none;z-index:20;max-width:260px;box-shadow:0 4px 14px #0003}
+.htip b{display:block;font-size:14px}
+.hemi circle{cursor:pointer}.hemi a:hover circle{stroke-width:4}
 .gbar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft)}
 .gbar i{display:block;height:100%}
 .res{display:inline-block;font:700 15px "Space Grotesk",sans-serif;padding:4px 12px;border-radius:999px}
@@ -436,15 +440,11 @@ function hemi(vid){
   pts.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
   const W=600,H=320,cx=300,cy=305,R=285,sr=R*(1-r0)/(rows-1)*.42;
   const seats=pts.map(([a,r],k)=>{const d=ds[k];const x=cx+R*r*Math.cos(a),y=cy-R*r*Math.sin(a);const dp=CG.deps[d[0]];
-    return `<a href="#dip-${d[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sr*.92).toFixed(1)}" fill="${CG.groups[dp[1]][1]}" stroke="${VC[d[2]]}" stroke-width="${(sr*.3).toFixed(1)}"${d[2]==='X'?' stroke-dasharray="2 1.6"':''}><title>${esc(dp[0])} · ${esc(CG.groups[dp[1]][0])} · ${esc(dp[4])}: ${VL[d[2]]}</title></circle></a>`}).join('');
-  // group arcs
-  let arcs='',k=0;d3.groups(ds,d=>d[1]).forEach(([g,list])=>{const a0=pts[k][0],a1=pts[k+list.length-1][0];k+=list.length;
-    const p=d3.arc()({innerRadius:R+10,outerRadius:R+16,startAngle:Math.PI/2-a0,endAngle:Math.PI/2-a1});
-    arcs+=`<path d="${p}" transform="translate(${cx},${cy})" fill="${CG.groups[g][1]}"><title>${esc(CG.groups[g][0])}</title></path>`});
-  return `<svg class="hemi" viewBox="-10 -20 620 335" role="img" aria-label="Hemiciclo con el voto de cada diputado">${arcs}${seats}</svg>
+    return `<a href="#dip-${d[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sr*.92).toFixed(1)}" fill="${CG.groups[dp[1]][1]}" stroke="${VC[d[2]]}" stroke-width="${(sr*.3).toFixed(1)}"${d[2]==='X'?' stroke-dasharray="2 1.6"':''} data-i="${d[0]}" data-v="${d[2]}"></circle></a>`}).join('');
+  return `<svg class="hemi" viewBox="-10 -20 620 335" role="img" aria-label="Hemiciclo con el voto de cada diputado">${seats}</svg><div class="htip" id="htip"></div>
   <div class="vleg">${['S','N','A','X'].map(c=>`<span><i style="background:transparent;border:3px solid ${VC[c]}"></i>${VL[c]} ${ds.filter(d=>d[2]===c).length}</span>`).join('')}</div><p class="note" style="text-align:center;margin-top:-8px">Relleno: partido. Anillo: voto. Pulsa un escaño para ver la ficha del diputado.</p>
   <div class="gtab">${d3.groups(ds,d=>d[1]).map(([g,list])=>{const c=x=>list.filter(d=>d[2]===x).length;
-    return `<div class="grow"><span><b style="color:${CG.groups[g][1]}">●</b> ${esc(CG.groups[g][0])}</span><span class="gbar">${['S','A','N','X'].map(x=>`<i style="width:${100*c(x)/list.length}%;background:${VC[x]}" title="${VL[x]} ${c(x)}"></i>`).join('')}</span><span class="note" style="margin:0">${c('S')} sí · ${c('N')} no${c('A')?' · '+c('A')+' abst.':''}</span></div>`}).join('')}</div>`}
+    return `<div class="grow"><span><b style="color:${CG.groups[g][1]}">●</b> ${esc(CG.groups[g][0])}</span><span class="gbar">${['S','A','N','X'].map(x=>`<i style="width:${100*c(x)/list.length}%;background:${VC[x]}" title="${VL[x]} ${c(x)}"></i>`).join('')}</span><span class="note" style="margin:0" title="${c('S')} sí · ${c('N')} no · ${c('A')} abstención · ${c('X')} no vota">${c('S')} sí · ${c('N')} no${c('A')?' · '+c('A')+' abs':''}</span></div>`}).join('')}</div>`}
 function lawRow(l){return `<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span><b>${esc(short(l.title))}</b><br><small class="note">${esc(l.kind)} · ${esc(l.kst)}</small></span><span>${resChip(l)}</span></a>`}
 function congHome(){
   const cnt=r=>CG.laws.filter(l=>l.res===r).length;
@@ -474,7 +474,7 @@ function congLey(l){
   <div class="kick">${esc(l.kind)} · votado el ${fdate(l.date)}</div><h2 style="font-size:clamp(26px,3.6vw,40px)">${esc(l.title)}</h2>
   <p style="margin-top:14px">${resChip(l)} <span class="note">${esc(l.kst)}${l.ksub?' · '+esc(l.ksub):''} · ${l.tot[0]} sí, ${l.tot[1]} no, ${l.tot[2]} abstenciones, ${l.tot[3]} no votan</span></p>
   ${tema?`<p>${esc(tema.s)}</p>`:''}
-  <section><h3>Cómo votó cada diputado</h3>${hemi(l.kv)}</section>
+  <section class="hwrap"><h3>Cómo votó cada diputado</h3>${hemi(l.kv)}</section>
   <div class="cols"><section><h3>¿Qué más había dentro? <small>${l.boe?'texto publicado en el BOE':'sin texto en el BOE'}</small></h3>
   ${l.boe?`${isPack?`<div class="pack"><b>Paquete de medidas.</b> Este texto agrupaba ${parts.length} bloques distintos${l.mods.length?` y cambiaba ${l.mods.length} normas`:''}. En el pleno solo se vota el conjunto: no se puede apoyar una parte y rechazar otra.</div>`:`<div class="pack"><b>Texto acotado.</b> ${parts.length?parts.length+' bloque'+(parts.length>1?'s':''):l.blocks.filter(b=>b[1]===-2).length+' artículo'+(l.blocks.filter(b=>b[1]===-2).length===1?'':'s')}${l.mods.length?`, ${l.mods.length} norma${l.mods.length>1?'s':''} modificada${l.mods.length>1?'s':''}`:''}.</div>`}
   ${parts.map(b=>`<div class="blk"><b>${esc(b[0])}</b> <small>· ${b[1]} artículo${b[1]===1?'':'s'}</small>${b[2].length?`<br><small>${b[2].slice(0,6).map(esc).join(' · ')}${b[2].length>6?' …':''}</small>`:''}</div>`).join('')}
@@ -516,6 +516,9 @@ function congView(v){
   box.innerHTML=congHome();['lq','lt','lr','lk'].forEach(id=>$('#'+id).addEventListener('input',fillList));fillList();
 }
 
+document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.hemi circle');const t=$('#htip');if(!t)return;if(!c){t.style.display='none';return}
+  const d=CG.deps[+c.dataset.i];t.innerHTML=`<b>${esc(fname(d[0]))}</b>${esc(CG.groups[d[1]][0])} · ${esc(d[4])}<br>Votó: <span style="color:${VC[c.dataset.v]};font-weight:700">${VL[c.dataset.v]}</span>`;t.style.display='block'});
+document.addEventListener('mousemove',e=>{const t=$('#htip');if(t&&t.style.display==='block'){t.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';t.style.top=(e.clientY+14)+'px'}});
 // ---------- boot ----------
 (async()=>{
   try{
