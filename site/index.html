@@ -107,10 +107,10 @@ section h3 small{font:400 13px Inter,sans-serif;color:var(--mut)}
 .dots{display:flex;gap:5px;flex-wrap:wrap}
 .dot{font-size:12px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
 .ok{background:#d7f0df;color:#14532d}.ko{background:#f8d6d3;color:#7f1d1d}.tie{background:#f3e7b5;color:#5a4500}
-.hemi{width:100%;max-width:640px;display:block;margin:8px auto 0}
+.hemi{width:100%;max-width:980px;display:block;margin:8px auto 0}
 .vleg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;margin:6px 0 16px}
 .vleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.gtab{display:grid;gap:6px}
+.gtab{display:grid;gap:6px;max-width:760px;margin:0 auto}
 .grow{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) minmax(0,8em);gap:10px;align-items:center;font-size:14px}
 .gbar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft)}
 .gbar i{display:block;height:100%}
@@ -436,7 +436,7 @@ function hemi(vid){
   pts.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
   const W=600,H=320,cx=300,cy=305,R=285,sr=R*(1-r0)/(rows-1)*.42;
   const seats=pts.map(([a,r],k)=>{const d=ds[k];const x=cx+R*r*Math.cos(a),y=cy-R*r*Math.sin(a);const dp=CG.deps[d[0]];
-    return `<a href="#dip-${d[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sr*.78).toFixed(1)}" fill="${CG.groups[dp[1]][1]}" stroke="${VC[d[2]]}" stroke-width="${(sr*.5).toFixed(1)}"${d[2]==='X'?' stroke-dasharray="2 1.6"':''}><title>${esc(dp[0])} · ${esc(CG.groups[dp[1]][0])} · ${esc(dp[4])}: ${VL[d[2]]}</title></circle></a>`}).join('');
+    return `<a href="#dip-${d[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sr*.92).toFixed(1)}" fill="${CG.groups[dp[1]][1]}" stroke="${VC[d[2]]}" stroke-width="${(sr*.3).toFixed(1)}"${d[2]==='X'?' stroke-dasharray="2 1.6"':''}><title>${esc(dp[0])} · ${esc(CG.groups[dp[1]][0])} · ${esc(dp[4])}: ${VL[d[2]]}</title></circle></a>`}).join('');
   // group arcs
   let arcs='',k=0;d3.groups(ds,d=>d[1]).forEach(([g,list])=>{const a0=pts[k][0],a1=pts[k+list.length-1][0];k+=list.length;
     const p=d3.arc()({innerRadius:R+10,outerRadius:R+16,startAngle:Math.PI/2-a0,endAngle:Math.PI/2-a1});
@@ -474,8 +474,8 @@ function congLey(l){
   <div class="kick">${esc(l.kind)} · votado el ${fdate(l.date)}</div><h2 style="font-size:clamp(26px,3.6vw,40px)">${esc(l.title)}</h2>
   <p style="margin-top:14px">${resChip(l)} <span class="note">${esc(l.kst)}${l.ksub?' · '+esc(l.ksub):''} · ${l.tot[0]} sí, ${l.tot[1]} no, ${l.tot[2]} abstenciones, ${l.tot[3]} no votan</span></p>
   ${tema?`<p>${esc(tema.s)}</p>`:''}
-  <div class="cols"><section><h3>Cómo votó cada diputado</h3>${hemi(l.kv)}</section>
-  <section><h3>¿Qué más había dentro? <small>${l.boe?'texto publicado en el BOE':'sin texto en el BOE'}</small></h3>
+  <section><h3>Cómo votó cada diputado</h3>${hemi(l.kv)}</section>
+  <div class="cols"><section><h3>¿Qué más había dentro? <small>${l.boe?'texto publicado en el BOE':'sin texto en el BOE'}</small></h3>
   ${l.boe?`${isPack?`<div class="pack"><b>Paquete de medidas.</b> Este texto agrupaba ${parts.length} bloques distintos${l.mods.length?` y cambiaba ${l.mods.length} normas`:''}. En el pleno solo se vota el conjunto: no se puede apoyar una parte y rechazar otra.</div>`:`<div class="pack"><b>Texto acotado.</b> ${parts.length?parts.length+' bloque'+(parts.length>1?'s':''):l.blocks.filter(b=>b[1]===-2).length+' artículo'+(l.blocks.filter(b=>b[1]===-2).length===1?'':'s')}${l.mods.length?`, ${l.mods.length} norma${l.mods.length>1?'s':''} modificada${l.mods.length>1?'s':''}`:''}.</div>`}
   ${parts.map(b=>`<div class="blk"><b>${esc(b[0])}</b> <small>· ${b[1]} artículo${b[1]===1?'':'s'}</small>${b[2].length?`<br><small>${b[2].slice(0,6).map(esc).join(' · ')}${b[2].length>6?' …':''}</small>`:''}</div>`).join('')}
   ${l.blocks.filter(b=>b[1]===-2).length&&!parts.length?l.blocks.filter(b=>b[1]===-2).map(b=>`<div class="blk">${esc(b[0])}</div>`).join(''):''}
