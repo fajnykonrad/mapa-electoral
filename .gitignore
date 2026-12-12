@@ -1,0 +1,4 @@
+raw/*
+!raw/congreso/
+raw/congreso/laws_grouped.json
+__pycache__/

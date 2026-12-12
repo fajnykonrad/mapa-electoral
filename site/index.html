@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa Electoral</title>
+<meta name="claude:search" content="Mapa interactivo de España por comunidades autónomas y provincias que baja hasta las comarcas y los 947 municipios de Cataluña. Cada territorio tiene ficha con resultados electorales, quién gobierna el ayuntamiento, historial de alcaldes, presupuesto municipal e indicadores de población y economía. Parecido a un panel cívico o atlas electoral, en blanco y negro con un acento menta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#12110d);--ink:light-dark(#1b1a16,#f3efe2);--mut:light-dark(#6b665a,#aaa493);--line:light-dark(#ece6d3,#2b2920);--soft:light-dark(#f7f2e2,#1c1a14);--acc:#f3d46b;--acck:light-dark(#8a6a00,#f3d46b);--sea:light-dark(#d4e4ee,#15222c);--es:light-dark(#fffbea,#2a271c);--nb:light-dark(#dedcd6,#26262a);--nbl:light-dark(#c8c6c0,#3a3a3e);--land2:light-dark(#e3dcc6,#3a3628)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acck);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:22px;letter-spacing:-.01em}
+header h1 span{background:var(--acc);color:#1b1a16;padding:0 6px;margin-left:4px;border-radius:4px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:10px 14px;text-decoration:none;border-radius:999px;font-weight:500}
+nav a.on{background:var(--ink);color:var(--bg)}
+.app{display:block}
+.mapcol{position:relative;background:var(--soft);display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.mapbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;align-items:center;max-width:1400px;margin:0 auto;width:100%}
+.crumbs{display:flex;flex-wrap:wrap;gap:2px;font-size:14px;padding:10px 16px 0;max-width:1400px;margin:0 auto;width:100%}
+.crumbs a{padding:4px 6px;border-radius:6px;text-decoration:none}
+.crumbs a:hover{background:var(--line)}
+.crumbs span{opacity:.5;padding:4px 0}
+.mapbar select,.mapbar input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{height:42px;padding:0 14px;border:0;background:none;cursor:pointer;font-size:15px}
+.seg button.on{background:var(--acc);color:#1b1a16;font-weight:600}
+.dim{opacity:.4}
+.mapbar input{flex:1 1 220px;max-width:360px}
+#map{width:100%;height:min(74vh,820px);min-height:360px;display:block;touch-action:none;background:var(--sea)}
+.ibox{fill:var(--sea);stroke:var(--nbl);stroke-width:1}
+.nb{fill:var(--nb);stroke:var(--nbl);stroke-width:.6;pointer-events:none}
+#map path{vector-effect:non-scaling-stroke;cursor:pointer}
+.ccaa{fill:var(--es);stroke:var(--ink);stroke-width:.9}
+.ccaa:hover,.prov.act:hover{fill:#fff3c4}
+.prov{fill:none;stroke:light-dark(#00000055,#ffffff44);stroke-width:.5;pointer-events:none}
+.prov.act{pointer-events:all;fill:transparent}
+.mun{stroke:#00000035;stroke-width:.25}
+.mun:hover{stroke:#000;stroke-width:1.2}
+.mun.sel{stroke:#000;stroke-width:2.5}
+.com{fill:none;stroke:#1b1a16;stroke-width:.9;pointer-events:none}
+.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 16px;font-size:13px;max-width:1400px;margin:0 auto;width:100%}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.ramp{height:10px;width:180px;border-radius:5px}
+.tip{position:absolute;pointer-events:none;background:#0b0b0b;color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;display:none;max-width:240px;z-index:3}
+.panel{padding:32px 20px 64px;max-width:1240px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 48px;align-items:start}
+.kick{color:var(--mut);font-size:14px;margin-bottom:6px}
+.panel h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.02em}
+.sub{color:var(--mut);margin:8px 0 0}
+.big{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:22px 0}
+.big div{flex:1 1 140px;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.big b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+.big small{color:var(--mut);font-size:13px}
+section{margin-top:30px}
+section h3{font-size:20px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+section h3 small{font:400 13px Inter,sans-serif;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:4px}
+.bar .n{white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}
+.bar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp{display:grid;gap:14px}
+.cmp>div>p{margin:0 0 4px;font-size:14px;font-weight:600}
+.cmp .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}
+.seats{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}
+.seats i{width:14px;height:14px;border-radius:50%}
+.people{display:grid;gap:0;border-top:1px solid var(--line)}
+.people div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.people i{width:10px;height:10px;border-radius:50%;margin-top:6px;grid-row:span 2}
+.people b{font-weight:600}
+.people span{color:var(--mut)}
+.tl{display:grid;gap:4px;font-size:14px}
+.tl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px}
+.tl div span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.list{columns:2 12em;font-size:14px;padding:0;list-style:none;margin:0}
+.list li{break-inside:avoid;padding:3px 0}
+.list a{text-decoration:none;border-bottom:1px solid var(--line)}
+.card{border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:14px}
+.wide{max-width:980px;margin:0 auto;padding:36px 20px 64px}
+.wide h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.02em;margin-bottom:12px}
+.wide p{max-width:68ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.steps div{background:var(--soft);padding:16px;border-radius:12px}
+.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+.src li{margin:6px 0}
+
+.wide{max-width:1240px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:18px 0 8px}
+.tcard{display:block;text-decoration:none;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .15s}
+.tcard:hover{border-color:var(--acck)}
+.tcard b{display:block;font:700 19px/1.15 "Space Grotesk",sans-serif;margin-bottom:10px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{font-size:12px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+.ok{background:#d7f0df;color:#14532d}.ko{background:#f8d6d3;color:#7f1d1d}.tie{background:#f3e7b5;color:#5a4500}
+.hemi{width:100%;max-width:640px;display:block;margin:8px auto 0}
+.vleg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;margin:6px 0 16px}
+.vleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.gtab{display:grid;gap:6px}
+.grow{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) minmax(0,8em);gap:10px;align-items:center;font-size:14px}
+.gbar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.gbar i{display:block;height:100%}
+.res{display:inline-block;font:700 15px "Space Grotesk",sans-serif;padding:4px 12px;border-radius:999px}
+.pack{border-left:4px solid var(--acc);background:var(--soft);padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.blk{border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.blk b{font-weight:600}
+.blk small{color:var(--mut)}
+.lrow{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px}
+.lrow:hover{background:var(--soft)}
+.lrow span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.filters input,.filters select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 24px}
+.dep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.dep i{width:10px;height:10px;border-radius:50%}
+.dep span{color:var(--mut)}
+.vb{font-weight:700;font-size:12px;padding:2px 7px;border-radius:6px}
+.hide{display:none!important}
+@media(max-width:700px){#map{height:60vh}.mapbar input{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mapa<span>Electoral</span></h1>
+  <nav><a href="#es" id="nmap">Mapa</a><a href="#congreso" id="ncong">Congreso</a><a href="#fuentes" id="nsrc">Fuentes</a></nav>
+</header>
+
+<main id="vmap" class="app">
+  <div class="mapcol">
+    <div class="crumbs" id="crumbs"></div>
+    <div class="mapbar">
+      <input id="q" list="ql" placeholder="Busca un municipio catalán" aria-label="Buscar municipio">
+      <datalist id="ql"></datalist>
+      <div class="seg" id="etype" role="group" aria-label="Tipo de elección"><button data-t="M">Municipales</button><button data-t="A">Parlament</button><button data-t="G">Congreso</button><button data-t="E">Europeas</button></div>
+      <select id="eyear" aria-label="Año de la elección"></select>
+      <select id="layer" aria-label="Qué mostrar en el mapa"></select>
+    </div>
+    <svg id="map" role="img" aria-label="Mapa de España"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <aside class="panel" id="panel"><p>Cargando datos…</p></aside>
+</main>
+
+<main id="vcong" class="wide hide"><p>Cargando…</p></main>
+
+<main id="vsrc" class="wide hide">
+  <h2>Fuentes de datos</h2>
+  <p>Todos los datos son oficiales y abiertos. Se descargaron el 12 de diciembre de 2026.</p>
+  <ul class="src">
+    <li><a href="https://analisi.transparenciacatalunya.cat/">Dades obertes de Catalunya</a>: resultados electorales por municipio y comarca (Processos electorals - Vots i Participació), composición de los plenos municipales y consejos comarcales, historial de alcaldes, datos de los ayuntamientos y presupuestos municipales.</li>
+    <li><a href="https://www.idescat.cat/emex/">Idescat, El municipi en xifres (EMEX)</a>: población, edad, nacionalidad, renta, empleo, vivienda y otros indicadores por municipio, comarca y Cataluña.</li>
+    <li>Límites municipales y comarcales: Instituto Geográfico Nacional, vía <a href="https://github.com/ArnauInes/geometries_cat_bcn_2024">geometries_cat_bcn_2024</a>. Comunidades y provincias: IGN, vía <a href="https://github.com/martgnz/es-atlas">es-atlas</a>.</li>
+    <li>Congreso de los Diputados, <a href="https://www.congreso.es/es/datos-abiertos">datos abiertos</a>: diputados, iniciativas y resultados de cada votación del pleno, XV legislatura.</li>
+    <li><a href="https://www.boe.es/datosabiertos/">BOE, datos abiertos</a>: texto y estructura de cada ley y real decreto-ley, y las normas que modifica.</li>
+  </ul>
+  <p class="note">Proyecto independiente, sin relación con ninguna administración.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="https://unpkg.com/d3-composite-projections@1.4.0/d3-composite-projections.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('es-ES');
+const fmt=(v,d=0)=>v==null||isNaN(v)?'—':new Intl.NumberFormat('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const pct=(a,b,d=1)=>b?fmt(100*a/b,d)+' %':'—';
+const PROV={'08':'Barcelona','17':'Girona','25':'Lleida','43':'Tarragona'};
+const CAT='09';
+let CG,TEMAS,B,OFF,BUD,ES,MUN,COM,cache={},state={eid:'A20241',layer:'win'};
+const svg=d3.select('#map'),g=svg.append('g');let WORLD;
+const proj=d3.geoConicConformal().rotate([3.5,0]).parallels([36,43]),path=d3.geoPath(proj);
+const projI=d3.geoConicConformal().rotate([15.5,0]).parallels([27,29]),pathI=d3.geoPath(projI);
+const inset=svg.append('g').attr('class','inset');
+const MAINL=f=>f.id!=='05';
+const zoom=d3.zoom().scaleExtent([1,400]).on('zoom',e=>{g.attr('transform',e.transform)});
+svg.call(zoom).on('dblclick.zoom',null);
+
+const LAYERS=[
+ ['win','Resultado: partido más votado'],['part','Resultado: participación'],
+ ['pop','Población'],['dens','Densidad (hab./km²)'],['old','Mayores de 65 (%)'],['estr','Nacionalidad extranjera (%)'],
+ ['rfdb','Renta disponible por habitante (€)'],['ist','Índice socioeconómico (Cat.=100)'],['atur','Paro registrado / pob. 15-64 (%)'],
+ ['lloguer','Alquiler medio (€/mes)'],['edsup','Estudios superiores (%)'],['catp','Sabe hablar catalán (%)']];
+const ind={
+ pop:s=>s.pop, dens:s=>s.dens, old:s=>s.pop?100*((s.a65||0)+(s.a85||0))/((s.a0||0)+(s.a15||0)+(s.a65||0)+(s.a85||0)):null,
+ estr:s=>s.pop&&s.estr!=null?100*s.estr/((s.a0||0)+(s.a15||0)+(s.a65||0)+(s.a85||0)):null,
+ rfdb:s=>s.rfdb, ist:s=>s.ist, atur:s=>s.a15?100*s.atur/s.a15:null, lloguer:s=>s.lloguer, edsup:s=>s.edsup,
+ catp:s=>s.cat_tot?100*s.cat_parla/s.cat_tot:null};
+
+async function J(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+async function elec(id){return cache[id]||(cache[id]=await J('data/el_'+id+'.json'))}
+
+function tip(e,html){const t=$('#tip');if(!html){t.style.display='none';return}const r=$('.mapcol').getBoundingClientRect();t.innerHTML=html;t.style.display='block';t.style.left=Math.min(e.clientX-r.left+12,r.width-250)+'px';t.style.top=(e.clientY-r.top+12)+'px'}
+
+function draw(){
+  const {width:w,height:h}=svg.node().getBoundingClientRect();
+  svg.call(zoom.transform,d3.zoomIdentity);
+  const allCC=topojson.feature(ES,ES.objects.autonomous_regions).features;
+  proj.fitExtent([[w*.08,12],[w*.92,h-12]],{type:'FeatureCollection',features:allCC.filter(MAINL)});
+  const bw=Math.min(240,w*.3),bh=bw*.45;projI.fitExtent([[18,h-bh-10],[18+bw,h-18]],allCC.find(f=>f.id==='05'));
+  inset.selectAll('*').remove();inset.raise();
+  inset.append('rect').attr('x',10).attr('y',h-bh-18).attr('width',bw+16).attr('height',bh+8).attr('rx',8).attr('class','ibox');
+  inset.append('path').datum(allCC.find(f=>f.id==='05')).attr('class','ccaa').attr('d',pathI).on('click',()=>go('ca-05')).on('mousemove',e=>tip(e,'Canarias')).on('mouseleave',e=>tip(e));
+  g.selectAll('*').remove();
+  g.append('g').selectAll('path').data(topojson.feature(WORLD,WORLD.objects.world).features).join('path').attr('class','nb').attr('d',path);
+  const ccaa=topojson.feature(ES,ES.objects.autonomous_regions).features;
+  g.append('g').selectAll('path').data(ccaa).join('path').attr('class','ccaa').attr('d',path)
+   .on('click',(e,d)=>go(d.id===CAT?'ca-09':'ca-'+d.id))
+   .on('mousemove',(e,d)=>tip(e,esc(d.properties.name)+(d.id===CAT?'<br>Datos municipales detallados':'')))
+   .on('mouseleave',e=>tip(e));
+  const provs=topojson.feature(ES,ES.objects.provinces).features;
+  g.append('g').selectAll('path').data(provs).join('path').attr('class','prov').attr('d',path)
+   .on('click',(e,d)=>go('p-'+d.id)).on('mousemove',(e,d)=>tip(e,esc(d.properties.name))).on('mouseleave',e=>tip(e));
+  g.append('g').attr('id','gm').selectAll('path').data(MUN).join('path').attr('class','mun').attr('d',path)
+   .on('click',(e,d)=>clickMun(d)).on('mousemove',(e,d)=>tip(e,munTip(d))).on('mouseleave',e=>tip(e));
+  g.append('g').selectAll('path').data(COM).join('path').attr('class','com').attr('d',path);
+  recolor();route(true);
+}
+function clickMun(d){const v=state.view;if(v.t==='es')go('ca-09');else if(v.t==='ca')go('p-'+d.id.slice(0,2));else go('m-'+d.id)}
+
+function syncE(){const t=state.eid[0];
+  document.querySelectorAll('#etype button').forEach(b=>{b.classList.toggle('on',b.dataset.t===t);b.setAttribute('aria-pressed',b.dataset.t===t)});
+  $('#eyear').innerHTML=B.elections.filter(e=>e.id[0]===t).map(e=>`<option value="${e.id}" ${e.id===state.eid?'selected':''}>${esc(e.date.slice(0,4))}${e.id==='G20192'?' (nov.)':''}</option>`).join('');
+  const ind=state.layer!=='win'&&state.layer!=='part';$('#etype').classList.toggle('dim',ind);$('#eyear').classList.toggle('dim',ind)}
+function setE(id){state.eid=id;if(state.layer!=='win'&&state.layer!=='part'){state.layer='win';$('#layer').value='win'}syncE();recolor();
+  document.querySelectorAll('#ech button').forEach(x=>x.classList.toggle('on',x.dataset.e===id));fillElec()}
+let colorOf=()=>'#ccc',legendHTML='';
+async function recolor(){
+  const L=state.layer,ms=B.munis;
+  if(L==='win'||L==='part'){
+    const E=await elec(state.eid);
+    if(L==='win'){
+      const seen={};
+      colorOf=id=>{const r=E.r['m'+id];if(!r||!r[1].length)return '#d8d4c8';const s=r[1][0][0];const c=(E.parties[s]||[])[1]||'#888';seen[s]=c;return c};
+      MUN.forEach(d=>colorOf(d.id));
+      const cnt={};MUN.forEach(d=>{const r=E.r['m'+d.id];if(r&&r[1][0]){const s=r[1][0][0];cnt[s]=(cnt[s]||0)+1}});
+      legendHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,n])=>`<span><i style="background:${esc(seen[s])}"></i>${esc(s)} · ${n}</span>`).join('')+'<span>municipios ganados</span>';
+    }else{
+      const sc=d3.scaleSequential([35,85],d3.interpolateRgb('#fff6d0','#5a3d00'));
+      colorOf=id=>{const r=E.r['m'+id];const p=r&&r[0];return p&&p[0]?sc(100*p[1]/p[0]):'#d8d4c8'};
+      legendHTML=`<span>35 %</span><span class="ramp" style="background:linear-gradient(90deg,#fff6d0,#5a3d00)"></span><span>85 %</span>`;
+    }
+  }else{
+    const f=ind[L],vals=MUN.map(d=>ms[d.id]&&ms[d.id].s?f(ms[d.id].s):null).filter(v=>v!=null&&isFinite(v)).sort(d3.ascending);
+    const lo=d3.quantile(vals,.05),hi=d3.quantile(vals,.95),log=L==='pop'||L==='dens';
+    const sc=(log?d3.scaleSequentialLog:d3.scaleSequential)([Math.max(lo,log?1:lo),hi],d3.interpolateRgb('#fff6d0','#5a3d00')).clamp(true);
+    colorOf=id=>{const s=ms[id]&&ms[id].s;const v=s?f(s):null;return v==null||!isFinite(v)?'#d8d4c8':sc(v)};
+    legendHTML=`<span>${fmt(lo,L==='pop'||L==='dens'||L==='rfdb'||L==='lloguer'?0:1)}</span><span class="ramp" style="background:linear-gradient(90deg,#fff6d0,#5a3d00)"></span><span>${fmt(hi,L==='pop'||L==='dens'||L==='rfdb'||L==='lloguer'?0:1)}</span><span>· ${esc(LAYERS.find(l=>l[0]===L)[1])}${L==='win'||L==='part'?'':' · '+esc(B.years[{old:'a65',estr:'estr',catp:'cat_tot',atur:'atur'}[L]||L]||'')}</span>`;
+  }
+  d3.select('#gm').selectAll('path').attr('fill',d=>colorOf(d.id));
+  $('#legend').innerHTML=(L==='win'||L==='part'?`<span><b>${esc(B.elections.find(e=>e.id===state.eid).name)}</b></span>`:'')+legendHTML;
+}
+function munTip(d){const m=B.munis[d.id];if(!m)return '';let x=`<b>${esc(m.n)}</b><br>${esc(B.coms[m.c].n)} · ${fmt(m.s&&m.s.pop)} hab.`;
+  if(state.layer!=='win'&&state.layer!=='part'&&m.s){const v=ind[state.layer](m.s);x+=`<br>${esc(LAYERS.find(l=>l[0]===state.layer)[1])}: ${fmt(v,v<100?1:0)}`}
+  else if(cache[state.eid]){const r=cache[state.eid].r['m'+d.id];if(r&&r[1][0])x+=`<br>${esc(r[1][0][0])} ${pct(r[1][0][1],r[0]?r[0][2]:d3.sum(r[1],p=>p[1]))}`}
+  return x}
+
+function zoomTo(feats,pad=.9){
+  const {width:w,height:h}=svg.node().getBoundingClientRect();
+  const b=path.bounds({type:'FeatureCollection',features:feats});
+  const k=Math.min(400,pad/Math.max((b[1][0]-b[0][0])/w,(b[1][1]-b[0][1])/h));
+  const t=d3.zoomIdentity.translate(w/2,h/2).scale(k).translate(-(b[0][0]+b[1][0])/2,-(b[0][1]+b[1][1])/2);
+  svg.transition().duration(matchMedia('(prefers-reduced-motion:reduce)').matches?0:650).call(zoom.transform,t);
+}
+
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function parse(){const h=location.hash.slice(1)||'es';let m;
+  if(h==='congreso'||h==='fuentes')return{t:h};
+  if((m=h.match(/^tema-([a-z]+)$/)))return{t:'congreso',tema:m[1]};
+  if((m=h.match(/^ley-([a-z0-9-]+)$/)))return{t:'congreso',ley:m[1]};
+  if((m=h.match(/^ca-(\d\d)$/)))return{t:m[1]===CAT?'ca':'ccaa',id:m[1]};
+  if((m=h.match(/^p-(\d\d)$/)))return{t:'p',id:m[1]};
+  if((m=h.match(/^c-(\d\d)$/))&&B.coms[m[1]])return{t:'c',id:m[1]};
+  if((m=h.match(/^m-(\d{6})$/))&&B.munis[m[1]])return{t:'m',id:m[1]};
+  return{t:'es'}}
+function route(first){
+  const v=parse();
+  ['vmap','vcong','vsrc'].forEach(id=>$('#'+id).classList.toggle('hide',id!==(v.t==='congreso'?'vcong':v.t==='fuentes'?'vsrc':'vmap')));
+  $('#nmap').classList.toggle('on',v.t!=='congreso'&&v.t!=='fuentes');$('#ncong').classList.toggle('on',v.t==='congreso');$('#nsrc').classList.toggle('on',v.t==='fuentes');
+  if(v.t==='congreso'){congView(v);scrollTo(0,0);return}
+  if(v.t==='fuentes')return;
+  state.view=v;
+  const ccaa=topojson.feature(ES,ES.objects.autonomous_regions).features,provs=topojson.feature(ES,ES.objects.provinces).features;
+  const ccOfProv=p=>{const c=ccaa.find(a=>d3.geoContains(a,d3.geoCentroid(p)));return c?c.id:null};
+  d3.selectAll('.prov').classed('act',d=>v.t==='ccaa'&&ccOfProv(d)===v.id);
+  d3.selectAll('.mun').classed('sel',d=>v.t==='m'&&d.id===v.id);
+  const cr=[['es','España']];
+  inset.style('display',v.t==='es'?null:'none');
+  if(v.t==='es'){zoomTo(ccaa.filter(MAINL),.95);panelES()}
+  else if(v.t==='ccaa'){const f=ccaa.find(a=>a.id===v.id);cr.push(['ca-'+v.id,f?f.properties.name:'']);zoomTo([f]);panelCCAA(f,provs.filter(p=>ccOfProv(p)===v.id))}
+  else{
+    cr.push(['ca-09','Cataluña']);
+    if(v.t==='ca'){zoomTo(ccaa.filter(a=>a.id===CAT));panelCat()}
+    else if(v.t==='p'){
+      if(PROV[v.id]){cr.push(['p-'+v.id,PROV[v.id]]);zoomTo(MUN.filter(d=>d.id.startsWith(v.id)));panelProv(v.id)}
+      else{const f=provs.find(p=>p.id===v.id);const c=ccOfProv(f);cr.length=1;const cf=ccaa.find(a=>a.id===c);if(cf)cr.push(['ca-'+c,cf.properties.name]);cr.push(['p-'+v.id,f?f.properties.name:'']);zoomTo([f]);panelOtherProv(f)}
+    }
+    else if(v.t==='c'){cr.push(['c-'+v.id,B.coms[v.id].n]);zoomTo(COM.filter(d=>d.id===v.id));panelCom(v.id)}
+    else if(v.t==='m'){const m=B.munis[v.id];cr.push(['p-'+v.id.slice(0,2),PROV[v.id.slice(0,2)]]);cr.push(['c-'+m.c,B.coms[m.c].n]);cr.push(['m-'+v.id,m.n]);zoomTo(MUN.filter(d=>d.id===v.id),.3);panelMun(v.id)}
+  }
+  $('#crumbs').innerHTML=cr.map(([h,n],i)=>(i?'<span>›</span>':'')+`<a href="#${h}">${esc(n)}</a>`).join('');
+  cols();
+}
+
+// ---------- panels ----------
+function cols(){const p=$('#panel');if(!p)return;const secs=[...p.children].filter(e=>e.tagName==='SECTION');if(secs.length<2)return;const d=document.createElement('div');d.className='cols';secs[0].before(d);secs.forEach(x=>d.append(x))}
+function kpis(list){return `<div class="big">${list.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`}
+function ageShare(s){const t=(s.a0||0)+(s.a15||0)+(s.a65||0)+(s.a85||0);return t?100*((s.a65||0)+(s.a85||0))/t:null}
+function compare(s,cs,ks,label){
+  const rows=[['rfdb','Renta disponible por habitante','€',0],['ist','Índice socioeconómico (Cataluña=100)','',1],['old','Mayores de 65','%',1],['estr','Nacionalidad extranjera','%',1],['atur','Paro registrado / pob. 15-64','%',1],['lloguer','Alquiler medio','€/mes',0],['edsup','Con estudios superiores','%',1],['catp','Sabe hablar catalán','%',1]];
+  const sets=[[label,s],...cs];
+  return `<div class="cmp">${rows.map(([k,t,u,d])=>{const vals=sets.map(([n,x])=>[n,x?ind[k](x):null]);const mx=d3.max(vals,v=>v[1])||1;
+    return `<div><p>${esc(t)} <span class="note">(${esc(B.years[{old:'a65',estr:'estr',catp:'cat_tot'}[k]||k]||'')})</span></p><div class="bars">${vals.map(([n,v],i)=>`<div class="bar"><span class="l">${esc(n)}</span><span class="t"><i style="width:${v==null?0:100*v/mx}%;background:${i?'var(--land2)':'var(--ink)'}"></i></span><span class="n">${fmt(v,d)}${u==='%'?' %':u?' '+u:''}</span></div>`).join('')}</div></div>`}).join('')}</div>`}
+
+function elecBlock(key,label){
+  return `<section><h3>Resultados electorales <small>${esc(label)}</small></h3><div class="chips" id="ech">${B.elections.map(e=>`<button data-e="${e.id}" class="${e.id===state.eid?'on':''}">${esc(e.name)}</button>`).join('')}</div><div id="eres" data-k="${key}"></div></section>`}
+async function fillElec(){
+  const box=$('#eres');if(!box)return;const k=box.dataset.k,E=await elec(state.eid);const r=E.r[k];
+  if(!r){box.innerHTML='<p class="note">Sin datos para esta elección.</p>';return}
+  const [p,lst]=r,valid=p?p[2]:d3.sum(lst,x=>x[1]),mx=lst[0]?lst[0][1]:1,col=s=>(E.parties[s]||[])[1]||'#888';
+  const seats=lst.filter(x=>x[2]>0);
+  box.innerHTML=(p?`<p class="sub">Participación <b>${pct(p[1],p[0])}</b> · ${fmt(p[1])} votantes de ${fmt(p[0])} electores · ${fmt(p[3])} en blanco · ${fmt(p[4])} nulos</p>`:'')+
+   (seats.length?`<div class="seats" aria-label="Escaños">${seats.flatMap(x=>Array(x[2]).fill(`<i style="background:${esc(col(x[0]))}" title="${esc(x[0])}"></i>`)).join('')}</div><p class="note">${seats.map(x=>esc(x[0])+' '+x[2]).join(' · ')} ${E.id[0]==='M'?'concejales':'escaños'}</p>`:'')+
+   `<div class="bars" style="margin-top:10px">${lst.slice(0,10).map(([s,v])=>`<div class="bar"><span class="l" title="${esc((E.parties[s]||[])[0])}">${esc(s)}</span><span class="t"><i style="width:${100*v/mx}%;background:${esc(col(s))}"></i></span><span class="n">${pct(v,valid)}</span></div>`).join('')}</div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#ech button');if(!b)return;state.eid=b.dataset.e;document.querySelectorAll('#ech button').forEach(x=>x.classList.toggle('on',x===b));syncE();fillElec();if(state.layer==='win'||state.layer==='part')recolor()});
+
+function people(list){
+  const byP=d3.rollups(list,v=>v.length,d=>d[2]).sort((a,b)=>b[1]-a[1]);
+  return `<p class="note">${byP.map(([p,n])=>esc(p||'Sin partido')+' '+n).join(' · ')}</p><div class="people">${list.map(r=>`<div><i style="background:${r[1].match(/Alcald|President/)?'var(--ink)':'var(--land2)'}"></i><b>${esc(r[0])}</b><span>${esc(r[1])} · ${esc(r[2])}${r[3]?' · '+esc(r[3]):''}</span></div>`).join('')}</div>`}
+
+function panelES(){
+  $('#panel').innerHTML=`<div class="kick">Atlas cívico</div><h2>Quién te representa, cómo vota y cómo es tu municipio</h2>
+  <p class="sub">Elige una comunidad autónoma en el mapa para acercarte a sus provincias. En Cataluña puedes bajar hasta cada comarca y municipio.</p>
+  ${kpis([['17','comunidades y 2 ciudades autónomas'],['52','provincias y circunscripciones'],['947','municipios catalanes con ficha'],['8','elecciones desde 2017']])}
+  <section><h3>Qué hay en cada ficha</h3><div class="steps" style="margin-top:0"><div><b>Resultados</b>Parlament, Congreso, Europeas y municipales, voto a voto.</div><div><b>Gobierno local</b>Alcalde, concejales y sus áreas, e historial de alcaldes desde 1979.</div><div><b>Presupuesto</b>En qué gasta y de dónde ingresa el ayuntamiento.</div><div><b>Indicadores</b>Población, renta, paro, alquiler y más, comparados con la comarca.</div></div></section>
+  <section><h3>Congreso</h3><p>Cómo votó cada diputado en ${CG.laws.length} leyes y decretos de esta legislatura, por principios. <a href="#congreso">Ver las votaciones</a>.</p></section>`;
+}
+function panelCCAA(f,provs){
+  $('#panel').innerHTML=`<div class="kick">Comunidad autónoma</div><h2>${esc(f.properties.name)}</h2>
+  <p class="sub">Por ahora los datos municipales detallados cubren Cataluña. Aquí aparecerán los diputados elegidos en cada provincia y sus votaciones.</p>
+  <section><h3>Provincias</h3><ul class="list">${provs.map(p=>`<li><a href="#p-${p.id}">${esc(p.properties.name)}</a></li>`).join('')}</ul></section>`;
+}
+function panelOtherProv(f){
+  $('#panel').innerHTML=`<div class="kick">Provincia</div><h2>${esc(f?f.properties.name:'')}</h2>
+  <p class="sub">Circunscripción del Congreso de los Diputados.</p>${depsBlock(f?f.id:'')}`;
+}
+function panelCat(){
+  const s=B.catv;
+  $('#panel').innerHTML=`<div class="kick">Comunidad autónoma</div><h2>Cataluña</h2>
+  <p class="sub">4 provincias, 43 comarcas y 947 municipios. Pulsa una provincia en el mapa o busca un municipio.</p>
+  ${kpis([[fmt(s.pop),'habitantes ('+esc(B.years.pop)+')'],[fmt(s.dens)+'','hab./km²'],[fmt(s.rfdb)+' €','renta disponible por hab.'],[fmt(ageShare(s),1)+' %','mayores de 65']])}
+  ${elecBlock('cat','Cataluña')}
+  <section><h3>Provincias</h3><ul class="list">${Object.entries(PROV).map(([k,n])=>`<li><a href="#p-${k}">${n}</a></li>`).join('')}</ul></section>
+  <section><h3>Comarcas</h3><ul class="list">${Object.entries(B.coms).sort((a,b)=>a[1].n.localeCompare(b[1].n,'ca')).map(([k,c])=>`<li><a href="#c-${k}">${esc(c.n)}</a></li>`).join('')}</ul></section>`;
+  fillElec();
+}
+function panelProv(id){
+  const ms=Object.entries(B.munis).filter(([k])=>k.startsWith(id)),pop=d3.sum(ms,([,m])=>m.s?m.s.pop:0);
+  const coms=[...new Set(ms.map(([,m])=>m.c))];
+  $('#panel').innerHTML=`<div class="kick">Provincia de Cataluña</div><h2>${PROV[id]}</h2>
+  ${kpis([[fmt(pop),'habitantes'],[ms.length,'municipios'],[coms.length,'comarcas con territorio aquí']])}
+  <p class="sub">Pulsa un municipio en el mapa para ver su ficha.</p>
+  ${depsBlock(id)}
+  <section><h3>Municipios más poblados</h3><div class="bars">${ms.sort((a,b)=>(b[1].s?.pop||0)-(a[1].s?.pop||0)).slice(0,12).map(([k,m],i,a)=>`<div class="bar"><a class="l" href="#m-${k}">${esc(m.n)}</a><span class="t"><i style="width:${100*m.s.pop/a[0][1].s.pop}%;background:var(--ink)"></i></span><span class="n">${fmt(m.s.pop)}</span></div>`).join('')}</div></section>
+  <section><h3>Comarcas</h3><ul class="list">${coms.map(c=>[c,B.coms[c].n]).sort((a,b)=>a[1].localeCompare(b[1],'ca')).map(([c,n])=>`<li><a href="#c-${c}">${esc(n)}</a></li>`).join('')}</ul></section>`;
+}
+function panelCom(id){
+  const c=B.coms[id],s=B.comv[id]||{},ms=Object.entries(B.munis).filter(([,m])=>m.c===id).sort((a,b)=>(b[1].s?.pop||0)-(a[1].s?.pop||0));
+  const cc=OFF.ccouncil[id];
+  $('#panel').innerHTML=`<div class="kick">Comarca · capital ${esc(c.cap)}</div><h2>${esc(c.n)}</h2>
+  ${kpis([[fmt(s.pop),'habitantes'],[ms.length,'municipios'],[fmt(s.sup,0)+' km²','superficie'],[fmt(s.rfdb)+' €','renta disponible por hab.']])}
+  ${elecBlock('c'+id,c.n)}
+  <section><h3>Comparada con Cataluña</h3>${compare(s,[['Cataluña',B.catv]],null,c.n)}</section>
+  <section><h3>Municipios</h3><div class="bars">${ms.slice(0,15).map(([k,m])=>`<div class="bar"><a class="l" href="#m-${k}">${esc(m.n)}</a><span class="t"><i style="width:${100*(m.s?.pop||0)/(ms[0][1].s?.pop||1)}%;background:var(--ink)"></i></span><span class="n">${fmt(m.s?.pop)}</span></div>`).join('')}</div>${ms.length>15?`<ul class="list" style="margin-top:10px">${ms.slice(15).map(([k,m])=>`<li><a href="#m-${k}">${esc(m.n)}</a></li>`).join('')}</ul>`:''}</section>
+  <section><h3>Consejo comarcal <small>${cc?cc.length+' consejeros':''}</small></h3>${cc?people(cc):'<p class="note">Sin consejo comarcal en los datos (el Barcelonès no tiene; el Lluçanès y el Aran tienen órganos propios).</p>'}</section>`;
+  fillElec();
+}
+function panelMun(id){
+  const m=B.munis[id],s=m.s||{},cs=B.comv[m.c]||{},c=OFF.council[id]||[],hist=OFF.hist[id]||[],bud=BUD[id];
+  const budBars=(rows,tot)=>`<div class="bars">${rows.filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).map(([n,v],i,a)=>`<div class="bar"><span class="l" title="${esc(n)}">${esc(n)}</span><span class="t"><i style="width:${100*v/a[0][1]}%;background:var(--ink)"></i></span><span class="n">${fmt(v/(s.pop||1))} €/hab</span></div>`).join('')}</div>`;
+  $('#panel').innerHTML=`<div class="kick">${esc(B.coms[m.c].n)} · ${esc(PROV[id.slice(0,2)])}${m.capcom?' · capital de comarca':''}</div><h2>${esc(m.n)}</h2>
+  <p class="sub">Alcaldía: <b>${esc(m.mayor||'—')}</b> (${esc(m.party||'')})${m.web?` · <a href="${esc(m.web.startsWith('http')?m.web:'https://'+m.web)}">web del ayuntamiento</a>`:''}</p>
+  ${kpis([[fmt(s.pop),'habitantes ('+esc(B.years.pop)+')'],[fmt(s.sup,1)+' km²','superficie'],[fmt(ageShare(s),1)+' %','mayores de 65'],[s.rfdb?fmt(s.rfdb)+' €':'—','renta disponible por hab.']])}
+  ${elecBlock('m'+id,m.n)}
+  <section><h3>Pleno municipal <small>${c.length} miembros</small></h3>${people(c)}</section>
+  <section><h3>Comparado con su comarca y Cataluña</h3>${compare(s,[[B.coms[m.c].n,cs],['Cataluña',B.catv]],null,m.n)}</section>
+  <section><h3>Presupuesto municipal <small>${bud?'ejercicio '+esc(bud.y)+' · por habitante':''}</small></h3>${bud?`<p class="sub">Gastos totales <b>${fmt(d3.sum(bud.exp,r=>r[1]))} €</b>, ${fmt(d3.sum(bud.exp,r=>r[1])/(s.pop||1))} € por habitante.</p><p style="margin:14px 0 6px;font-weight:600">En qué gasta</p>${budBars(bud.exp)}<p style="margin:14px 0 6px;font-weight:600">De dónde ingresa</p>${budBars(bud.inc)}`:'<p class="note">Este ayuntamiento no figura en el conjunto de presupuestos de 2025 y 2026.</p>'}</section>
+  <section><h3>Historial de alcaldes <small>desde 1979</small></h3><div class="tl">${hist.slice().reverse().map(h=>`<div><span>${esc(h[2])}</span><span><b>${esc(h[0])}</b> · ${esc(h[1])}</span></div>`).join('')}</div></section>
+  <section><h3>Más datos</h3><div class="big" style="margin:0">${[[fmt(s.dens),'hab./km²'],[fmt(ind.estr(s),1)+' %','nacionalidad extranjera'],[s.lloguer?fmt(s.lloguer)+' €':'—','alquiler medio/mes'],[fmt(s.afil),'afiliados a la S. Social'],[fmt(s.atur),'parados registrados (media anual)'],[s.pensio?fmt(s.pensio)+' €':'—','pensión media'],[fmt(s.selectiva,1)+' %','recogida selectiva'],[fmt(s.turismes),'turismos']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')}</div><p class="note">Fuente: Idescat EMEX. Años: población ${esc(B.years.pop)}, renta ${esc(B.years.rfdb)}, alquiler ${esc(B.years.lloguer)}.</p></section>`;
+  fillElec();
+}
+
+
+// ---------- congreso ----------
+const VC={S:'#2f9e5f',N:'#d64541',A:'#e8b923',X:'light-dark(#d6d0c2,#4a463c)'},VL={S:'Sí',N:'No',A:'Abstención',X:'No vota'};
+const RES={aprobada:['Aprobada','ok'],rechazada:['Rechazada','ko'],empate:['Empate','tie'],devuelto:['Texto devuelto','ko'],sigue:['Sigue adelante','ok']};
+const lawBy=k=>CG.laws.find(l=>l.k===k);
+const resChip=l=>{const r=RES[l.res]||[l.res,''];return `<span class="dot ${r[1]}">${r[0]}</span>`};
+const short=t=>t.replace(/, de \d+ de \w+(?: de \d{4})?,?/,'').replace(/^(Real Decreto-ley|Ley Orgánica|Ley) (\d+\/\d+) (por (el|la) que se |de |para |sobre )?/,'$1 $2 · ');
+const fdate=d=>new Date(d+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+function depsBlock(pc){
+  if(!CG||!pc)return '';const ds=CG.deps.map((d,i)=>[i,...d]).filter(d=>d[4]===pc);if(!ds.length)return '';
+  const act=ds.filter(d=>d[8]);const list=(act.length?act:ds).sort((a,b)=>a[2]-b[2]);
+  return `<section><h3>Diputados en el Congreso <small>${list.length} escaños · XV legislatura</small></h3><div class="deps">${list.map(d=>`<div class="dep"><i style="background:${CG.groups[d[2]][1]}"></i><b>${esc(d[1].split(', ').reverse().join(' '))}</b><span>${esc(CG.groups[d[2]][0])}</span><span></span><span>${esc(d[3])} · votó distinto a su grupo ${d[10]} de ${d[9]} veces</span></div>`).join('')}</div>${ds.length>list.length?`<p class="note">${ds.length-list.length} diputados más pasaron por este escaño durante la legislatura.</p>`:''}<p class="note">Votos contados en las ${CG.laws.length} votaciones clave de leyes y decretos.</p></section>`}
+function hemi(vid){
+  const s=CG.votes[vid];if(!s)return '<p class="note">Sin resultados por diputado para esta votación.</p>';
+  const ord={S:0,A:1,N:2,X:3};
+  const ds=[];for(let i=0;i<s.length;i++)if(s[i]!=='-')ds.push([i,CG.deps[i][1],s[i]]);
+  ds.sort((a,b)=>a[1]-b[1]||ord[a[2]]-ord[b[2]]);
+  const N=ds.length,rows=11,r0=.38,rs=d3.range(rows).map(i=>r0+(1-r0)*i/(rows-1)),tot=d3.sum(rs);
+  let per=rs.map(r=>Math.round(N*r/tot));per[rows-1]+=N-d3.sum(per);
+  const pts=[];rs.forEach((r,i)=>{const n=per[i];for(let j=0;j<n;j++){const a=Math.PI*(1-(n===1?.5:j/(n-1)));pts.push([a,r])}});
+  pts.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
+  const W=600,H=320,cx=300,cy=305,R=285,sr=R*(1-r0)/(rows-1)*.42;
+  const seats=pts.map(([a,r],k)=>{const d=ds[k];const x=cx+R*r*Math.cos(a),y=cy-R*r*Math.sin(a);const dp=CG.deps[d[0]];
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sr.toFixed(1)}" fill="${VC[d[2]]}"><title>${esc(dp[0])} · ${esc(CG.groups[dp[1]][0])} · ${esc(dp[4])}: ${VL[d[2]]}</title></circle>`}).join('');
+  // group arcs
+  let arcs='',k=0;d3.groups(ds,d=>d[1]).forEach(([g,list])=>{const a0=pts[k][0],a1=pts[k+list.length-1][0];k+=list.length;
+    const p=d3.arc()({innerRadius:R+10,outerRadius:R+16,startAngle:Math.PI/2-a0,endAngle:Math.PI/2-a1});
+    arcs+=`<path d="${p}" transform="translate(${cx},${cy})" fill="${CG.groups[g][1]}"><title>${esc(CG.groups[g][0])}</title></path>`});
+  return `<svg class="hemi" viewBox="-10 -20 620 335" role="img" aria-label="Hemiciclo con el voto de cada diputado">${arcs}${seats}</svg>
+  <div class="vleg">${['S','N','A','X'].map(c=>`<span><i style="background:${VC[c]}"></i>${VL[c]} ${ds.filter(d=>d[2]===c).length}</span>`).join('')}</div>
+  <div class="gtab">${d3.groups(ds,d=>d[1]).map(([g,list])=>{const c=x=>list.filter(d=>d[2]===x).length;
+    return `<div class="grow"><span><b style="color:${CG.groups[g][1]}">●</b> ${esc(CG.groups[g][0])}</span><span class="gbar">${['S','A','N','X'].map(x=>`<i style="width:${100*c(x)/list.length}%;background:${VC[x]}" title="${VL[x]} ${c(x)}"></i>`).join('')}</span><span class="note" style="margin:0">${c('S')} sí · ${c('N')} no${c('A')?' · '+c('A')+' abst.':''}</span></div>`}).join('')}</div>`}
+function lawRow(l){return `<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span><b>${esc(short(l.title))}</b><br><small class="note">${esc(l.kind)} · ${esc(l.kst)}</small></span><span>${resChip(l)}</span></a>`}
+function congHome(){
+  const cnt=r=>CG.laws.filter(l=>l.res===r).length;
+  return `<div class="kick">Congreso de los Diputados · XV legislatura · ${fdate(CG.range[0])} a ${fdate(CG.range[1])}</div>
+  <h2>Qué votan tus diputados</h2>
+  <p>Elige un principio y verás la ley o el decreto concreto que lo llevó al pleno, cómo votó cada uno de los 350 diputados y todo lo demás que iba dentro del mismo texto.</p>
+  ${kpis([[CG.laws.length,'leyes y decretos votados en el pleno'],[cnt('aprobada'),'aprobados'],[cnt('rechazada'),'rechazados o no convalidados'],[CG.deps.length,'diputados durante la legislatura']])}
+  <h3 style="font-size:24px;margin-top:28px">Por principios</h3>
+  <div class="tgrid">${TEMAS.map(t=>`<a class="tcard" href="#tema-${t.id}"><b>${esc(t.t)}</b><div class="dots">${t.laws.map(k=>{const l=lawBy(k);return l?`<span class="dot ${(RES[l.res]||[])[1]}" title="${esc(short(l.title))}">${esc(fdate(l.date).replace(/^\d+ /,''))}</span>`:''}).join('')}</div></a>`).join('')}</div>
+  <section><h3>Todas las votaciones clave <small>${CG.laws.length}</small></h3>
+  <div class="filters"><input id="lq" placeholder="Buscar en el título" aria-label="Buscar ley"><select id="lt" aria-label="Tema"><option value="">Todos los temas</option>${CG.topics.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><select id="lr" aria-label="Resultado"><option value="">Cualquier resultado</option><option value="aprobada">Aprobadas</option><option value="rechazada">Rechazadas</option></select><select id="lk" aria-label="Tipo"><option value="boe">Leyes y decretos publicados en el BOE</option><option value="">También proposiciones que no prosperaron</option></select></div>
+  <div id="llist"></div></section>
+  <p class="note">Fuentes: datos abiertos del Congreso (votaciones y diputados) y BOE (texto de cada norma). La votación clave es la convalidación en los decretos-ley y la votación final del texto en las leyes; si solo hubo toma en consideración, se muestra esa.</p>`}
+function fillList(){const q=($('#lq').value||'').toLowerCase(),t=$('#lt').value,r=$('#lr').value,k=$('#lk').value;
+  const ls=CG.laws.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!t||l.topics.includes(t))&&(!r||l.res===r)&&(!k||l.boe));
+  $('#llist').innerHTML=ls.slice(0,60).map(lawRow).join('')+(ls.length>60?`<p class="note">Mostrando 60 de ${ls.length}. Afina la búsqueda.</p>`:'')+(ls.length?'':'<p class="note">Nada coincide.</p>')}
+function congTema(t){
+  const ls=t.laws.map(lawBy).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date));
+  return `<p><a href="#congreso">← Todos los principios</a></p><div class="kick">Principio</div><h2>${esc(t.t)}</h2><p>${esc(t.s)}</p>
+  <section><h3>Las votaciones <small>de la más antigua a la más reciente</small></h3>${ls.map(lawRow).join('')}</section>
+  ${ls.length?`<section><h3>La más reciente, escaño a escaño</h3><p class="sub"><a href="#ley-${ls[ls.length-1].k}">${esc(short(ls[ls.length-1].title))}</a></p>${hemi(ls[ls.length-1].kv)}</section>`:''}`}
+function congLey(l){
+  const tema=TEMAS.find(t=>t.laws.includes(l.k));
+  const blocks=l.blocks.filter(b=>b[1]!==-2),parts=blocks.filter(b=>b[1]>=0),disp=blocks.filter(b=>b[1]===-1);
+  const isPack=parts.length>=4||l.mods.length>=4;
+  return `<p><a href="${tema?'#tema-'+tema.id:'#congreso'}">← ${tema?esc(tema.t):'Congreso'}</a></p>
+  <div class="kick">${esc(l.kind)} · votado el ${fdate(l.date)}</div><h2 style="font-size:clamp(26px,3.6vw,40px)">${esc(l.title)}</h2>
+  <p style="margin-top:14px">${resChip(l)} <span class="note">${esc(l.kst)}${l.ksub?' · '+esc(l.ksub):''} · ${l.tot[0]} sí, ${l.tot[1]} no, ${l.tot[2]} abstenciones, ${l.tot[3]} no votan</span></p>
+  ${tema?`<p>${esc(tema.s)}</p>`:''}
+  <div class="cols"><section><h3>Cómo votó cada diputado</h3>${hemi(l.kv)}</section>
+  <section><h3>¿Qué más había dentro? <small>${l.boe?'texto publicado en el BOE':'sin texto en el BOE'}</small></h3>
+  ${l.boe?`${isPack?`<div class="pack"><b>Paquete de medidas.</b> Este texto agrupaba ${parts.length} bloques distintos${l.mods.length?` y cambiaba ${l.mods.length} normas`:''}. En el pleno solo se vota el conjunto: no se puede apoyar una parte y rechazar otra.</div>`:`<div class="pack"><b>Texto acotado.</b> ${parts.length?parts.length+' bloque'+(parts.length>1?'s':''):l.blocks.filter(b=>b[1]===-2).length+' artículo'+(l.blocks.filter(b=>b[1]===-2).length===1?'':'s')}${l.mods.length?`, ${l.mods.length} norma${l.mods.length>1?'s':''} modificada${l.mods.length>1?'s':''}`:''}.</div>`}
+  ${parts.map(b=>`<div class="blk"><b>${esc(b[0])}</b> <small>· ${b[1]} artículo${b[1]===1?'':'s'}</small>${b[2].length?`<br><small>${b[2].slice(0,6).map(esc).join(' · ')}${b[2].length>6?' …':''}</small>`:''}</div>`).join('')}
+  ${l.blocks.filter(b=>b[1]===-2).length&&!parts.length?l.blocks.filter(b=>b[1]===-2).map(b=>`<div class="blk">${esc(b[0])}</div>`).join(''):''}
+  ${disp.length?`<p style="margin:16px 0 4px;font-weight:600">Disposiciones al final del texto</p><p class="note" style="margin-top:0">Aquí suelen ir los cambios a otras leyes que no aparecen en el título.</p>${disp.map(b=>`<div class="blk">${esc(b[0])}</div>`).join('')}`:''}
+  <p style="margin-top:14px"><a href="${esc(l.url)}">Leer el texto completo en el BOE</a></p>`:'<p class="note">Este texto no llegó a publicarse como ley, así que no hay versión oficial en el BOE con la que comparar.</p>'}</section></div>
+  ${l.stages.length>1?`<section><h3>Todas las votaciones de este texto en el pleno</h3>${l.stages.map(s=>`<div class="lrow" style="cursor:default"><span>${fdate(s.d)}</span><span><b>${esc(s.st)}</b>${s.sub?'<br><small class="note">'+esc(s.sub)+'</small>':''}</span><span>${s.y} · ${s.n} · ${s.a} <span class="dot ${(RES[s.r]||[])[1]}">${(RES[s.r]||[s.r])[0]}</span></span></div>`).join('')}${l.amend?`<p class="note">Además hubo ${l.amend} votaciones de enmiendas concretas.</p>`:''}</section>`:''}
+  <section><h3>Busca a tus diputados</h3><div class="filters"><select id="dprov" aria-label="Provincia"><option value="">Elige tu provincia</option>${Object.entries(CG.provs).sort((a,b)=>a[1].localeCompare(b[1],'es')).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select></div><div id="dvotes" data-v="${l.kv}"></div></section>`}
+function fillDV(){const box=$('#dvotes');if(!box)return;const pc=$('#dprov').value,s=CG.votes[box.dataset.v]||'';
+  if(!pc){box.innerHTML='';return}
+  const ds=CG.deps.map((d,i)=>[i,d]).filter(([i,d])=>d[3]===pc&&s[i]&&s[i]!=='-');
+  box.innerHTML=`<div class="deps">${ds.map(([i,d])=>`<div class="dep"><i style="background:${CG.groups[d[1]][1]}"></i><b>${esc(d[0].split(', ').reverse().join(' '))}</b><span class="vb" style="background:${VC[s[i]]};color:${s[i]==='X'?'inherit':'#fff'}">${VL[s[i]]}</span><span></span><span>${esc(CG.groups[d[1]][0])} · ${esc(d[2])}</span></div>`).join('')}</div>`}
+function congView(v){
+  const box=$('#vcong');
+  if(v.ley){const l=lawBy(v.ley);box.innerHTML=l?congLey(l):'<p>No encontrada. <a href="#congreso">Volver</a></p>';const sel=$('#dprov');if(sel){try{const p=localStorage.getItem('prov');if(p)sel.value=p}catch(e){}sel.onchange=()=>{try{localStorage.setItem('prov',sel.value)}catch(e){}fillDV()};fillDV()}return}
+  if(v.tema){const t=TEMAS.find(t=>t.id===v.tema);box.innerHTML=t?congTema(t):'<p>No encontrado.</p>';return}
+  box.innerHTML=congHome();['lq','lt','lr','lk'].forEach(id=>$('#'+id).addEventListener('input',fillList));fillList();
+}
+
+// ---------- boot ----------
+(async()=>{
+  try{
+    [B,ES,OFF,BUD,WORLD,CG,TEMAS]=await Promise.all([J('data/base.json'),J('data/es.topo.json'),J('data/officials.json'),J('data/budgets.json'),J('data/world.topo.json'),J('data/congreso.json'),J('data/temas.json')]);
+    const mt=await J('data/mun.topo.json'),ct=await J('data/com.topo.json');
+    MUN=topojson.feature(mt,mt.objects.mun).features;MUN.forEach(d=>d.id=d.properties.codi_municipi_6);
+    COM=topojson.feature(ct,ct.objects.com).features;COM.forEach(d=>d.id=d.properties.codi_comarca);
+    $('#layer').innerHTML=LAYERS.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+    $('#layer').onchange=e=>{state.layer=e.target.value;syncE();recolor()};
+    $('#etype').onclick=e=>{const b=e.target.closest('button');if(!b)return;setE(B.elections.find(x=>x.id[0]===b.dataset.t).id)};
+    $('#eyear').onchange=e=>setE(e.target.value);
+    syncE();
+    $('#ql').innerHTML=Object.values(B.munis).map(m=>`<option value="${esc(m.n)}">`).join('');
+    $('#q').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();const k=Object.keys(B.munis).find(k=>B.munis[k].n.toLowerCase()===v);if(k){go('m-'+k);e.target.value=''}});
+    draw();
+    addEventListener('hashchange',()=>route());
+    let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,200)});
+  }catch(err){$('#panel').innerHTML='<p>No se pudieron cargar los datos.</p>';console.error(err)}
+})();
+}
+</script>
+</body>
+</html>
