@@ -1,0 +1,120 @@
+"""Leyes que se señalan en los gráficos de la sección «Datos».
+
+fecha: entrada en vigor general (estadisticas_construye.py la contrasta con el campo
+fecha_vigencia del XML del BOE). `efecto` sustituye a esa fecha cuando la propia norma
+fija otra para sus efectos: (fecha, texto literal que debe aparecer en el BOE).
+k: solo si la clave de congreso.json no se puede deducir del identificador del BOE.
+"""
+L = lambda boe, fecha, titulo, que, **x: dict(boe=boe, fecha=fecha, titulo=titulo, que=que, **x)
+
+LEYES = {
+ 'vivienda': [
+  L('BOE-A-2007-10701', '2007-07-01', 'Ley de suelo', 'Cambió las reglas para valorar el suelo y para reservar parte de él a vivienda protegida. Después fue sustituida por otra norma.'),
+  L('BOE-A-2013-5941', '2013-06-06', 'Reforma del alquiler', 'Bajó de cinco a tres años el tiempo mínimo que el inquilino puede quedarse en la vivienda y dio más libertad para pactar las condiciones.'),
+  L('BOE-A-2019-3108', '2019-03-06', 'Decreto del alquiler', 'Volvió a subir el tiempo mínimo del contrato a cinco años, o siete si el dueño es una empresa.'),
+  L('BOE-A-2023-12203', '2023-05-26', 'Ley de vivienda', 'Permite declarar «zonas de mercado residencial tensionado», donde se puede limitar el precio de los alquileres.'),
+  L('BOE-A-2024-9699', '2024-05-15', 'Prórroga contra desahucios', 'Alargó la suspensión de algunos desahucios de vivienda habitual para personas vulnerables con hipoteca.'),
+  L('BOE-A-2026-6545', '2026-03-22', 'Decreto del alquiler (derogado)', 'Permitía alargar contratos de alquiler y limitaba la subida anual al 2 %. El Congreso lo rechazó el 28 de abril de 2026 y dejó de estar en vigor.'),
+  L('BOE-A-2026-20823', '2026-10-08', 'Decreto de vivienda', 'Incluye límites a ciertas compras de vivienda, cambios en los alquileres temporales y la suspensión de algunos desahucios.'),
+ ],
+ 'seguridad': [
+  L('BOE-A-2010-9953', '2010-12-23', 'Reforma del Código Penal', 'Cambió la definición y las penas de muchos delitos.'),
+  L('BOE-A-2015-3439', '2015-07-01', 'Reforma del Código Penal', 'Eliminó las faltas, que eran las infracciones menores: algunas pasaron a ser delitos leves y otras dejaron de ser penales.'),
+  L('BOE-A-2015-3442', '2015-07-01', 'Ley de seguridad ciudadana', 'Fijó las multas por infracciones en la calle, como las relacionadas con protestas, drogas o desobediencia.'),
+  L('BOE-A-2022-14630', '2022-10-07', 'Ley de libertad sexual', 'Pone el consentimiento en el centro y une en un solo delito, la agresión sexual, lo que antes era abuso o agresión.'),
+  L('BOE-A-2023-10213', '2023-04-29', 'Cambio en delitos sexuales', 'Volvió a modificar las penas de los delitos contra la libertad sexual.'),
+  L('BOE-A-2026-7966', '2026-04-10', 'Ley de multirreincidencia', 'Cambia el Código Penal para quienes cometen de forma repetida delitos como los hurtos o las estafas.', k='bill-proposiciondeleyorganicaenmateriademultirreincidenciapo'),
+ ],
+ 'empleo': [
+  L('BOE-A-2006-22949', '2006-12-31', 'Ley de mejora del empleo', 'Dio ayudas a los contratos indefinidos y puso límites a encadenar contratos temporales.'),
+  L('BOE-A-2010-14301', '2010-09-19', 'Reforma laboral de 2010', 'Cambió las reglas del despido y de los contratos temporales.'),
+  L('BOE-A-2012-2076', '2012-02-12', 'Reforma laboral de 2012', 'Bajó a 33 días por año la indemnización general por despido improcedente y dio más peso al convenio de cada empresa. Meses después se convirtió en la Ley 3/2012.'),
+  L('BOE-A-2018-17773', '2019-01-01', 'Salario mínimo de 900 €', 'Fijó el salario mínimo de 2019 en 900 euros al mes en 14 pagas.', efecto='1 de enero de 2019'),
+  L('BOE-A-2020-3824', '2020-03-18', 'Decreto de los ERTE', 'Facilitó suspender contratos durante la pandemia en vez de despedir. Quien está en un ERTE no cuenta como parado en la encuesta.'),
+  L('BOE-A-2021-21788', '2021-12-31', 'Reforma laboral de 2021', 'Limitó los contratos temporales y eliminó el de obra o servicio. Las reglas nuevas de contratación se aplicaron desde el 30 de marzo de 2022.'),
+  L('BOE-A-2024-10235', '2024-05-23', 'Cambios en el subsidio por desempleo', 'Cambió las ayudas para quienes han agotado el paro o no tienen derecho a él.'),
+ ],
+ 'economia': [
+  L('BOE-A-1998-29216', '1999-01-01', 'Introducción del euro', 'El euro pasó a ser la moneda oficial. Las monedas y billetes llegaron en 2002.'),
+  L('BOE-A-2020-3824', '2020-03-18', 'Medidas por la covid-19', 'Aprobó ayudas a empresas, trabajadores y familias al empezar la pandemia.'),
+  L('BOE-A-2020-5493', '2020-06-01', 'Ingreso mínimo vital', 'Creó una ayuda mensual para hogares con muy pocos ingresos. Más tarde lo sustituyó la Ley 19/2021.'),
+  L('BOE-A-2022-4972', '2022-03-31', 'Medidas por la guerra en Ucrania', 'Incluyó un descuento de 20 céntimos por litro de carburante, entre otras ayudas.'),
+  L('BOE-A-2022-22685', '2022-12-28', 'Bajada del IVA de alimentos', 'Bajó de forma temporal, desde enero de 2023, el IVA de algunos alimentos básicos.'),
+  L('BOE-A-2025-7093', '2025-04-09', 'Medidas por los aranceles', 'Creó avales y ayudas para empresas afectadas por los aranceles de Estados Unidos.'),
+  L('BOE-A-2026-6544', '2026-03-22', 'Medidas por la crisis en Oriente Medio', 'Aprobó un conjunto de ayudas y medidas sobre energía y precios.'),
+ ],
+ 'impuestos': [
+  L('BOE-A-2006-20764', '2007-01-01', 'Ley del IRPF', 'Aprobó las reglas del impuesto sobre la renta que, con muchos cambios, siguen en vigor.'),
+  L('BOE-A-2010-8228', '2010-05-25', 'Recorte del gasto público', 'Redujo un 5 % la masa salarial del sector público y suspendió la subida de la mayoría de las pensiones en 2011.'),
+  L('BOE-A-2012-5730', '2012-05-01', 'Ley de estabilidad presupuestaria', 'Puso límites al déficit y a la deuda de todas las administraciones.'),
+  L('BOE-A-2012-9364', '2012-07-15', 'Subida del IVA', 'Aprobó recortes y subió el IVA general del 18 % al 21 % desde el 1 de septiembre de 2012.'),
+  L('BOE-A-2014-12327', '2015-01-01', 'Reforma del IRPF', 'Bajó los porcentajes y redujo de siete a cinco los tramos del impuesto sobre la renta.'),
+  L('BOE-A-2022-22684', '2022-12-29', 'Impuestos temporales', 'Creó pagos temporales para grandes energéticas y bancos, y un impuesto para las grandes fortunas.'),
+  L('BOE-A-2024-26694', '2024-12-22', 'Mínimo del 15 % a multinacionales', 'Creó un impuesto para que los grandes grupos de empresas paguen al menos un 15 %.'),
+ ],
+ 'pensiones': [
+  L('BOE-A-2010-8228', '2010-05-25', 'Recorte del gasto público', 'Suspendió la subida de las pensiones para 2011, salvo las mínimas y las no contributivas.'),
+  L('BOE-A-2011-13242', '2013-01-01', 'Jubilación a los 67', 'Sube poco a poco la edad de jubilación de 65 a 67 años, salvo para quien ha cotizado muchos años.'),
+  L('BOE-A-2013-13617', '2013-12-27', 'Nueva fórmula de subida', 'La subida anual dejó de seguir al IPC y pasó a una fórmula con un mínimo del 0,25 %. Esa fórmula ya no se aplica.'),
+  L('BOE-A-2021-21652', '2022-01-01', 'Pensiones ligadas al IPC', 'Las pensiones suben cada año lo mismo que la media del IPC.'),
+  L('BOE-A-2023-6967', '2023-04-01', 'Reforma de las cotizaciones', 'Subió algunas cotizaciones para pagar las pensiones y cambió los años que se usan para calcularlas.'),
+  L('BOE-A-2024-26917', '2024-12-25', 'Trabajar y cobrar pensión', 'Cambió las reglas para compaginar la pensión con un trabajo. La mayor parte se aplica desde el 1 de abril de 2025.'),
+  L('BOE-A-2026-2548', '2026-02-04', 'Subida de las pensiones de 2026', 'Aprobó una subida del 2,7 % para las pensiones contributivas en 2026.'),
+ ],
+ 'sanidad': [
+  L('BOE-A-2003-10715', '2003-05-30', 'Ley de cohesión sanitaria', 'Fijó qué servicios deben ofrecer todas las comunidades autónomas.'),
+  L('BOE-A-2005-21261', '2006-01-01', 'Ley antitabaco', 'Prohibió fumar en los centros de trabajo y limitó la venta y la publicidad del tabaco.'),
+  L('BOE-A-2010-20138', '2011-01-02', 'Ampliación de la ley antitabaco', 'Extendió la prohibición de fumar a todos los bares y restaurantes cerrados.'),
+  L('BOE-A-2012-5403', '2012-04-24', 'Decreto de sostenibilidad sanitaria', 'Cambió quién tiene derecho a la sanidad pública y lo que se paga por los medicamentos.'),
+  L('BOE-A-2018-10752', '2018-07-31', 'Acceso universal a la sanidad', 'Devolvió la atención sanitaria pública a las personas extranjeras que viven en España sin permiso de residencia.'),
+  L('BOE-A-2021-4628', '2021-06-25', 'Ley de eutanasia', 'Reguló el derecho a pedir ayuda para morir en ciertos casos de enfermedad grave.'),
+  L('BOE-A-2026-10324', '2026-05-14', 'Cambios en el copago de medicinas', 'Modificó la parte que pagan los pacientes por los medicamentos con receta.'),
+ ],
+ 'educacion': [
+  L('BOE-A-2006-7899', '2006-05-24', 'LOE', 'Ley general de educación. Sigue en vigor, con cambios posteriores.'),
+  L('BOE-A-2012-5337', '2012-04-22', 'Decreto de gasto educativo', 'Permitió subir el número de alumnos por clase y las horas de clase de los profesores. Fue derogado en 2023.'),
+  L('BOE-A-2013-12886', '2013-12-30', 'LOMCE', 'Cambió la LOE; preveía, por ejemplo, evaluaciones al final de cada etapa. Fue derogada en 2021.'),
+  L('BOE-A-2020-17264', '2021-01-19', 'LOMLOE', 'Volvió a cambiar la LOE y derogó la LOMCE. Se aplicó curso a curso.'),
+  L('BOE-A-2022-5139', '2022-04-21', 'Ley de Formación Profesional', 'Reorganizó la FP y amplió la formación en empresas.'),
+  L('BOE-A-2023-7500', '2023-04-12', 'Ley de universidades', 'Aprobó nuevas reglas para el sistema universitario.'),
+ ],
+ 'inmigracion': [
+  L('BOE-A-2000-544', '2000-02-01', 'Ley de extranjería', 'Reguló los derechos y deberes de las personas extranjeras en España.'),
+  L('BOE-A-2000-23660', '2001-01-23', 'Reforma de la ley de extranjería', 'Cambió muchos artículos de la ley aprobada un año antes.'),
+  L('BOE-A-2005-323', '2005-02-07', 'Reglamento y normalización de 2005', 'Abrió tres meses para que empresas pidieran permisos para trabajadores extranjeros sin papeles. El reglamento fue sustituido después.'),
+  L('BOE-A-2009-19949', '2009-12-13', 'Reforma de la ley de extranjería', 'Amplió algunos derechos y subió de 40 a 60 días el tiempo máximo en centros de internamiento.'),
+  L('BOE-A-2022-17099', '2022-10-21', 'Ley de Memoria Democrática', 'Abrió una vía para que hijos y nietos de algunos españoles nacidos en el extranjero pidan la nacionalidad.'),
+  L('BOE-A-2025-5404', '2025-03-20', 'Reparto de menores migrantes', 'Creó un sistema para repartir entre comunidades a menores extranjeros que llegan solos.'),
+  L('BOE-A-2024-24099', '2025-05-20', 'Nuevo reglamento de extranjería', 'Cambió los trámites y requisitos de los permisos de residencia y trabajo.'),
+  L('BOE-A-2026-8284', '2026-04-16', 'Permiso por arraigo extraordinario', 'Creó un permiso temporal para personas que ya estaban en España antes del 1 de enero de 2026 y cumplen ciertos requisitos.'),
+ ],
+ 'energia': [
+  L('BOE-A-2007-10556', '2007-06-01', 'Primas a las renovables', 'Reguló los pagos a quienes producían electricidad con renovables.'),
+  L('BOE-A-2012-1310', '2012-01-28', 'Suspensión de primas', 'Suspendió los pagos especiales para nuevas instalaciones renovables.'),
+  L('BOE-A-2013-13645', '2013-12-28', 'Ley del sector eléctrico', 'Fijó las reglas generales del sistema eléctrico.'),
+  L('BOE-A-2018-13593', '2018-10-07', 'Impulso al autoconsumo', 'Quitó obstáculos para producir la propia electricidad, por ejemplo con placas solares.'),
+  L('BOE-A-2021-8447', '2021-05-22', 'Ley de cambio climático', 'Puso objetivos para reducir las emisiones y usar más energía renovable.'),
+  L('BOE-A-2022-7843', '2022-05-15', 'Tope al precio del gas', 'Limitó de forma temporal el efecto del gas en el precio mayorista de la electricidad.'),
+  L('BOE-A-2025-12857', '2025-06-25', 'Refuerzo eléctrico (derogado)', 'Aprobó medidas tras el apagón de abril de 2025. El Congreso lo rechazó el 22 de julio y dejó de estar en vigor.'),
+ ],
+ 'igualdad': [
+  L('BOE-A-2004-21760', '2005-01-28', 'Ley contra la violencia de género', 'Creó ayudas, medidas de protección y juzgados especializados. La parte penal y judicial empezó seis meses después de publicarse.'),
+  L('BOE-A-2007-6115', '2007-03-24', 'Ley de igualdad', 'Obligó, entre otras cosas, a que cada sexo tenga al menos el 40 % de los puestos en las listas electorales.'),
+  L('BOE-A-2018-11135', '2018-08-05', 'Pacto de Estado', 'Aplicó medidas del Pacto de Estado contra la violencia de género, como ampliar las formas de acreditar que se es víctima.'),
+  L('BOE-A-2019-3244', '2019-03-08', 'Permisos iguales y registro salarial', 'Igualó poco a poco los permisos de los dos progenitores y obligó a las empresas a registrar los salarios por sexo.'),
+  L('BOE-A-2020-12215', '2021-04-14', 'Igualdad de salario', 'Desarrolló las reglas para detectar diferencias de sueldo entre hombres y mujeres en las empresas.'),
+  L('BOE-A-2022-14630', '2022-10-07', 'Ley de libertad sexual', 'Pone el consentimiento en el centro de los delitos sexuales y amplía la ayuda a las víctimas.'),
+  L('BOE-A-2024-15936', '2024-08-22', 'Ley de paridad', 'Extiende la presencia equilibrada, entre el 40 % y el 60 % de cada sexo, a más órganos y listas.'),
+ ],
+ 'justicia': [
+  L('BOE-A-2012-14301', '2012-11-22', 'Tasas judiciales', 'Amplió los casos en los que había que pagar una tasa para acudir a los tribunales.'),
+  L('BOE-A-2013-12887', '2014-12-10', 'Ley de transparencia', 'Reconoce el derecho a pedir información a las administraciones. Las autonomías y ayuntamientos tuvieron un año más para aplicarla.'),
+  L('BOE-A-2015-2109', '2015-03-01', 'Fin de las tasas para particulares', 'Las personas físicas dejaron de pagar tasas judiciales.'),
+  L('BOE-A-2015-3441', '2015-04-01', 'Control de las cuentas de los partidos', 'Prohibió que las empresas donen dinero a los partidos y que los bancos les perdonen deudas.'),
+  L('BOE-A-2015-3439', '2015-07-01', 'Reforma del Código Penal', 'Eliminó las faltas y cambió algunos delitos de corrupción, como la malversación.'),
+  L('BOE-A-2022-21800', '2023-01-12', 'Cambio en la malversación', 'Volvió a cambiar el delito de malversación, que castiga el mal uso del dinero público.'),
+  L('BOE-A-2023-4513', '2023-03-13', 'Protección de informantes', 'Protege a quienes avisan de infracciones o corrupción.'),
+  L('BOE-A-2024-11776', '2024-06-11', 'Ley de amnistía', 'Amnistió delitos ligados al proceso independentista de Cataluña.'),
+  L('BOE-A-2025-76', '2025-04-03', 'Ley de eficiencia de la justicia', 'Reorganizó los juzgados y pide, en muchos casos, intentar un acuerdo antes de ir a juicio.', k='bill-proyectodeleyorganicademedidasenmateriadeeficienciadels'),
+ ],
+}

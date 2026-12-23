@@ -1,0 +1,64 @@
+/* Sección «Datos». Usa las variables de color y letra de index.html. */
+.es-datos h3{font:600 24px/1.2 var(--serif)}
+.es-back{font:14px var(--sans);margin:0 0 14px}
+.es-aviso{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;font-size:16px;line-height:1.5}
+
+.es-index{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ink)}
+.es-index li{border-bottom:1px solid var(--line)}
+.es-index a{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:8px 40px;padding:18px 0;color:inherit;text-decoration:none;align-items:baseline}
+.es-index a:hover .es-ix-t b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.es-ix-t b{display:block;font:600 26px/1.2 var(--serif)}
+.es-ix-t span{display:block;max-width:60ch;margin-top:4px;color:var(--mut);font-size:16px;line-height:1.45}
+.es-ix-n b{display:block;font:500 28px/1.1 var(--serif);font-variant-numeric:lining-nums}
+.es-ix-n span{display:block;margin-top:4px;font:13px/1.35 var(--sans);color:var(--mut)}
+
+.es-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;margin:36px 0 56px}
+.es-fig{margin:0;min-width:0;border-top:1px solid var(--ink);padding-top:12px}
+.es-fig figcaption p{margin:6px 0 0;font:15px/1.45 var(--sans)}
+.es-fig figcaption .es-uni{color:var(--mut);font-size:13px;margin-top:10px}
+.es-plot{position:relative;margin-top:8px}
+.es-plot svg{display:block;max-width:100%;touch-action:pan-y;cursor:crosshair}
+.es-plot text{font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums}
+.es-ax{font-size:12px;fill:var(--mut)}
+.es-grid{stroke:var(--line);stroke-width:1}
+.es-cero,.es-tick{stroke:var(--mut);stroke-width:1}
+.es-line{fill:none;stroke:var(--acck);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.es-solo{fill:var(--acck)}
+.es-fin{fill:var(--acck);stroke:var(--bg);stroke-width:2}
+.es-last{font-size:13px;font-weight:600;fill:var(--ink)}
+.es-ley{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 3}
+.es-num{font-size:12px;font-weight:600;fill:var(--ink);stroke:var(--bg);stroke-width:4;paint-order:stroke}
+.es-cruz{stroke:var(--ink);stroke-width:1}
+.es-tip{position:absolute;pointer-events:none;z-index:2;background:var(--ink);color:var(--bg);padding:8px 10px;font:13px/1.4 var(--sans);max-width:min(230px,70%)}
+.es-tip b{display:block;font-size:16px}
+.es-tip span,.es-tip em{display:block;font-style:normal}
+.es-tip em{margin-top:5px}
+.es-key{list-style:none;display:flex;flex-wrap:wrap;gap:3px 16px;margin:10px 0 0;padding:0;font:13px/1.45 var(--sans)}
+.es-src{margin:8px 0 0;font:13px/1.5 var(--sans);color:var(--mut)}
+.es-fig details{margin-top:8px;font:14px/1.4 var(--sans)}
+.es-fig summary{cursor:pointer;padding:6px 0}
+.es-tw{max-height:320px;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.es-tw table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+.es-tw th,.es-tw td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.es-tw td,.es-tw thead th:last-child{text-align:right}
+.es-tw thead th{position:sticky;top:0;background:var(--bg);font-weight:600}
+
+.es-leyes{border-top:1px solid var(--ink);padding-top:12px}
+.es-leyes ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:l}
+.es-leyes li{counter-increment:l;display:grid;grid-template-columns:24px 190px minmax(0,1fr);gap:0 16px;padding:14px 0;border-top:1px solid var(--line)}
+.es-leyes li::before{content:counter(l);font:600 15px/1.6 var(--sans)}
+.es-leyes time{font:14px/1.7 var(--sans);color:var(--mut)}
+.es-leyes b{font:600 19px/1.25 var(--serif)}
+.es-leyes li p{margin:4px 0 0;font-size:16px;line-height:1.45}
+.es-leyes .es-links{display:flex;flex-wrap:wrap;gap:4px 20px;font:14px/1.5 var(--sans);margin-top:6px}
+.es-otros{border-top:1px solid var(--ink);margin-top:40px;padding-top:12px}
+.es-otros ul{list-style:none;margin:12px 0 0;padding:0;columns:3 220px;column-gap:40px}
+.es-otros li{break-inside:avoid}
+.es-otros a{display:inline-block;padding:5px 0;font:15px/1.4 var(--sans)}
+
+@media(max-width:860px){.es-charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .es-index a{grid-template-columns:minmax(0,1fr)}
+  .es-leyes li{grid-template-columns:20px minmax(0,1fr);gap:0 10px}
+  .es-leyes li div{grid-column:2}
+}

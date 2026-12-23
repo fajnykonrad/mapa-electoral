@@ -1,0 +1,25 @@
+/* Explicación sencilla de cada ley (js/leyes.js). Usa solo las variables del sitio. */
+.lc{max-width:40rem;margin:0 0 2.5rem;font-family:var(--serif);color:var(--ink);overflow-wrap:break-word}
+.lc p,.lc ul,.lc dl,.lc dd{margin:0}
+.lc-cab{border-top:1px solid var(--ink);padding:.75rem 0 1.25rem}
+.lc .lc-antetitulo,.lc .lc-rotulo{margin:0;font:600 .8125rem/1.4 var(--sans);color:var(--mut);letter-spacing:0;text-transform:none}
+.lc .lc-titulo{margin:.35rem 0 .5rem;font:500 clamp(1.5rem,1.2rem + 1.4vw,2rem)/1.18 var(--serif);color:var(--ink);text-wrap:balance}
+.lc .lc-entradilla{font-size:1.1875rem;line-height:1.5}
+.lc-parte{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.25rem 1.5rem;border-top:1px solid var(--line);padding:.9rem 0 1rem}
+.lc .lc-rotulo{padding-top:.3rem}
+.lc-parte p,.lc-parte li,.lc-parte dd{font-size:1.0625rem;line-height:1.55}
+.lc .lc-lista{padding-left:1.1rem;list-style:disc}
+.lc-lista li{margin:0;padding:0}
+.lc-lista li+li{margin-top:.5rem}
+.lc-lista li::marker{color:var(--mut)}
+.lc .lc-ejemplo{font-style:italic}
+.lc-glosario div+div{margin-top:.65rem}
+.lc-glosario dt{font-weight:600;font-size:1.0625rem;line-height:1.4}
+.lc-pie{border-top:1px solid var(--line);padding-top:.75rem;font:.8125rem/1.5 var(--sans);color:var(--mut)}
+.lc .lc-fuentes{display:flex;flex-wrap:wrap;gap:.15rem 1rem;margin-top:.4rem;padding:0;list-style:none}
+.lc-fuentes a{color:var(--acck);display:inline-block;padding:.2rem 0}
+@media (max-width:600px){
+  .lc-parte{grid-template-columns:minmax(0,1fr)}
+  .lc .lc-rotulo{padding-top:0}
+  .lc .lc-entradilla{font-size:1.125rem}
+}

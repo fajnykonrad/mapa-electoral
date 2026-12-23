@@ -112,6 +112,8 @@ def plain_items(b):
 out_laws, need = [], set()
 for key, M in laws.items():
     b = BOE.get(M['boe']) if M['boe'] else None
+    # la avocación al pleno es un trámite: no decide nada sobre el texto
+    M['votes'] = [v for v in M['votes'] if v[1] != 'avocacion' and not re.match(r'Solicitud(es)? de avocación', v[2] or '')]
     kv = key_vote(M['votes'])
     if not kv: continue
     title = b['title'] if b else M['texts'][0]

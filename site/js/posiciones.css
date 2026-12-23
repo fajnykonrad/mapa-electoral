@@ -1,0 +1,27 @@
+/* Posiciones de los grupos y prensa (js/posiciones.js). Usa solo las variables del sitio. */
+.ps{max-width:46rem;margin:2.75rem 0 0;color:var(--ink);font-family:var(--serif);overflow-wrap:break-word}
+.ps p,.ps ul,.ps figure,.ps blockquote{margin:0;padding:0;border:0}
+.ps ul{list-style:none}
+.ps small{font:400 .8125rem/1.4 var(--sans);color:var(--mut)}
+.ps .ps-intro{font-size:1.0625rem;line-height:1.55;margin-bottom:1rem}
+.ps .ps-nota{font:.8125rem/1.5 var(--sans);color:var(--mut);margin-top:.6rem}
+.ps-bloque{border-top:1px solid var(--ink);padding:.7rem 0 1.5rem}
+.ps-bloque h4{margin:0 0 .5rem;font:600 1.1875rem/1.3 var(--serif)}
+.ps-grupo{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.35rem 1.5rem;border-top:1px solid var(--line);padding:.85rem 0 1rem}
+.ps-grupo h5{margin:0;font:600 .9375rem/1.45 var(--sans)}
+.ps-grupo h5 small{display:block}
+.ps-grupo p{font-size:1.0625rem;line-height:1.5}
+.ps-marca{display:inline-block;width:.6rem;height:.6rem;margin-right:.45rem;background:var(--ink)}
+.ps .ps-cita{margin-top:.7rem}
+.ps-cita blockquote{font:italic 400 1.1875rem/1.45 var(--serif);color:var(--ink)}
+.ps-cita figcaption{margin-top:.3rem;font:.8125rem/1.5 var(--sans);color:var(--mut)}
+.ps-cita figcaption b{font-weight:600;color:var(--ink)}
+.ps figcaption a{color:var(--acck)}
+.ps-sin{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;border-top:1px solid var(--line);padding-top:.7rem!important}
+.ps-sin li{margin:0;font:600 .9375rem/1.45 var(--sans)}
+.ps-prensa ul{border-top:1px solid var(--ink)}
+.ps-prensa li{margin:0;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.ps-prensa li a{display:block;color:var(--ink);font:500 1.125rem/1.35 var(--serif);text-decoration:none}
+.ps-prensa li a:hover,.ps-prensa li a:focus-visible{text-decoration:underline}
+.ps-prensa li small{display:block;margin-top:.2rem}
+@media(max-width:600px){.ps-grupo{grid-template-columns:minmax(0,1fr)}.ps-grupo h5 small{display:inline;margin-left:.35rem}}

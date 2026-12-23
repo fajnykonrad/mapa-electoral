@@ -1,0 +1,2338 @@
+{
+ "actualizado": "2026-12-23",
+ "en_funciones": {
+  "desde": "2026-11-30",
+  "texto": "El Gobierno está «en funciones»: tras las elecciones generales del 29 de noviembre de 2026, sigue trabajando con poderes limitados hasta que tome posesión uno nuevo. Los nombres de esta página pueden cambiar pronto.",
+  "fuentes": [
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25185",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186"
+  ]
+ },
+ "presidencia": {
+  "nombre": "Presidencia del Gobierno",
+  "titular": "Pedro Sánchez Pérez-Castejón",
+  "partido": "PSOE",
+  "desde": "2023-11-17",
+  "antes": "Es presidente del Gobierno desde junio de 2018.",
+  "que_hace": "Dirige el Gobierno y coordina a los ministros y las ministras. Los propone él, y el rey los nombra.",
+  "web": "https://www.lamoncloa.gob.es/",
+  "fuentes": [
+   "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+   "https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/paginas/xv_legislatura.aspx",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23302",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25185"
+  ]
+ },
+ "ministerios": [
+  {
+   "id": "economia",
+   "nombre": "Ministerio de Economía, Comercio y Empresa",
+   "corto": "Economía",
+   "titular": "Carlos Cuerpo Caballero",
+   "partido": "Independiente",
+   "partido_nota": "No es militante del PSOE, el partido que lo propuso.",
+   "desde": "2023-12-29",
+   "vice": "Vicepresidencia primera",
+   "que_hace": "Prepara la política económica general, pone reglas a bancos, seguros y empresas, y ayuda a vender productos españoles en otros países.",
+   "ejemplos": [
+    "Las reglas sobre seguros y planes de pensiones privados",
+    "Las estadísticas oficiales, como la subida de los precios (IPC) o el paro que mide la EPA",
+    "Los préstamos públicos del ICO para empresas y autónomos",
+    "La ayuda a empresas que quieren vender en el extranjero"
+   ],
+   "no_hace": "No cobra los impuestos: eso es de Hacienda. Los horarios de las tiendas los regulan sobre todo las comunidades autónomas.",
+   "organismos": [
+    {
+     "nombre": "Instituto Nacional de Estadística (INE)",
+     "que_es": "hace las estadísticas oficiales"
+    },
+    {
+     "nombre": "Instituto de Crédito Oficial (ICO)",
+     "que_es": "banco público que presta dinero a empresas"
+    },
+    {
+     "nombre": "ICEX España Exportación e Inversiones",
+     "que_es": "ayuda a las empresas a vender fuera"
+    },
+    {
+     "nombre": "Comisión Nacional de los Mercados y la Competencia (CNMC)",
+     "que_es": "vigila que las empresas compitan con juego limpio; está vinculada al ministerio, pero decide con independencia"
+    },
+    {
+     "nombre": "Comisión Nacional del Mercado de Valores (CNMV)",
+     "que_es": "vigila la bolsa; también decide con independencia"
+    }
+   ],
+   "palabras": "bancos banco dinero economia ipc precios inflacion empresas comercio tiendas exportar seguros bolsa hipoteca estadisticas ine ico",
+   "web": "https://portal.mineco.gob.es/",
+   "presupuesto": {
+    "importe": 2508706000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18429",
+    "boe-a-2026-14112",
+    "rdl-2026-10",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2026-2023",
+    "boe-a-2025-23911",
+    "boe-a-2025-21725",
+    "boe-a-2025-18831",
+    "boe-a-2025-7093",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928",
+    "bill-proyectodeleyporlaquesecrealaautoridadadministrativaind",
+    "boe-a-2024-12944",
+    "boe-a-2024-9699",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-26736",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7047",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-8194",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "trabajo",
+   "nombre": "Ministerio de Trabajo y Economía Social",
+   "corto": "Trabajo",
+   "titular": "Yolanda Díaz Pérez",
+   "partido": "Sumar",
+   "desde": "2023-11-21",
+   "vice": "Vicepresidencia segunda",
+   "antes": "Dirige este ministerio desde enero de 2020.",
+   "que_hace": "Propone las reglas del trabajo: contratos, jornada, despidos y seguridad laboral. También se ocupa de la prestación por desempleo.",
+   "ejemplos": [
+    "El salario mínimo",
+    "Los tipos de contrato y la jornada de trabajo",
+    "La prestación por desempleo («el paro»)",
+    "Las inspecciones a empresas que no cumplen la ley laboral",
+    "Las normas para prevenir accidentes en el trabajo"
+   ],
+   "no_hace": "Las pensiones no son de este ministerio, sino del de Inclusión y Seguridad Social. Las oficinas donde te apuntas como demandante de empleo las llevan las comunidades autónomas.",
+   "organismos": [
+    {
+     "nombre": "Servicio Público de Empleo Estatal (SEPE)",
+     "que_es": "paga la prestación por desempleo"
+    },
+    {
+     "nombre": "Inspección de Trabajo y Seguridad Social",
+     "que_es": "comprueba que las empresas cumplen las normas laborales"
+    },
+    {
+     "nombre": "Fondo de Garantía Salarial (FOGASA)",
+     "que_es": "paga parte de lo que se debe a los trabajadores si la empresa no puede"
+    },
+    {
+     "nombre": "Instituto Nacional de Seguridad y Salud en el Trabajo",
+     "que_es": "estudia cómo evitar accidentes laborales"
+    }
+   ],
+   "palabras": "paro desempleo sueldo salario minimo smi contrato despido empleo jornada vacaciones huelga autonomos erte sepe inspeccion trabajador",
+   "web": "https://www.mites.gob.es/",
+   "presupuesto": {
+    "importe": 476788000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18429",
+    "boe-a-2026-16543",
+    "boe-a-2026-14112",
+    "boe-a-2026-6545",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2026-2023",
+    "boe-a-2026-2547",
+    "boe-a-2026-2548",
+    "boe-a-2025-26458",
+    "boe-a-2025-15741",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-12944",
+    "boe-a-2024-10235",
+    "boe-a-2023-25759",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23540",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2020-416",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10238",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "transicion-ecologica",
+   "nombre": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+   "corto": "Medio ambiente y energía",
+   "titular": "Sara Aagesen Muñoz",
+   "partido": "Independiente",
+   "partido_nota": "No es militante del PSOE, el partido que la propuso.",
+   "desde": "2024-11-25",
+   "vice": "Vicepresidencia tercera",
+   "que_hace": "Se ocupa de la energía, el agua, la naturaleza y el cambio climático. También busca soluciones para los pueblos que pierden habitantes.",
+   "ejemplos": [
+    "Las reglas del mercado de la luz y del gas",
+    "Los grandes ríos y las sequías",
+    "La protección de las costas y las playas",
+    "La predicción oficial del tiempo",
+    "Las medidas contra la despoblación"
+   ],
+   "no_hace": "El agua del grifo y la recogida de basura son cosa de los ayuntamientos. Muchos espacios naturales los gestionan las comunidades autónomas.",
+   "organismos": [
+    {
+     "nombre": "Confederaciones Hidrográficas",
+     "que_es": "gestionan los ríos que pasan por varias comunidades"
+    },
+    {
+     "nombre": "Agencia Estatal de Meteorología (AEMET)",
+     "que_es": "predice el tiempo y avisa de fenómenos peligrosos"
+    },
+    {
+     "nombre": "Instituto para la Diversificación y Ahorro de la Energía (IDAE)",
+     "que_es": "impulsa el ahorro de energía y las renovables"
+    },
+    {
+     "nombre": "Organismo Autónomo Parques Nacionales",
+     "que_es": "trabaja para conservar los parques nacionales"
+    }
+   ],
+   "palabras": "luz electricidad gas energia factura agua rio sequia playa costa clima tiempo meteorologia nuclear renovables placas solares bosque lobo animales salvajes contaminacion pueblos despoblacion medio ambiente",
+   "web": "https://www.miteco.gob.es/",
+   "presupuesto": {
+    "importe": 11302124000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-14112",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2026-2547",
+    "boe-a-2025-26458",
+    "boe-a-2025-23911",
+    "boe-a-2025-21725",
+    "boe-a-2025-12857",
+    "rdl-2025-3",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928",
+    "boe-a-2024-12944",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-24521",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-24520",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10239",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "exteriores",
+   "nombre": "Ministerio de Asuntos Exteriores, Unión Europea y Cooperación",
+   "corto": "Asuntos Exteriores",
+   "titular": "José Manuel Albares Bueno",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "antes": "Dirige este ministerio desde julio de 2021.",
+   "que_hace": "Lleva las relaciones de España con otros países y con la Unión Europea, y ayuda a los españoles que están en el extranjero.",
+   "ejemplos": [
+    "Las embajadas y los consulados",
+    "La ayuda si tienes una emergencia en otro país",
+    "Las recomendaciones antes de viajar",
+    "La ayuda a países con guerras, hambre o desastres"
+   ],
+   "no_hace": "El pasaporte en España lo hace la Policía Nacional, que depende de Interior.",
+   "organismos": [
+    {
+     "nombre": "Agencia Española de Cooperación Internacional para el Desarrollo (AECID)",
+     "que_es": "gestiona la ayuda a otros países"
+    },
+    {
+     "nombre": "Instituto Cervantes",
+     "que_es": "enseña español y difunde la cultura en el mundo"
+    }
+   ],
+   "palabras": "embajada consulado viaje viajar extranjero europa union europea paises guerra gaza ucrania cooperacion visado diplomacia",
+   "web": "https://www.exteriores.gob.es/",
+   "presupuesto": {
+    "importe": 1941192000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-12",
+    "rdl-2026-10",
+    "boe-a-2025-18831",
+    "boe-a-2025-5404"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-11531",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24852",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "presidencia-justicia",
+   "nombre": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+   "corto": "Presidencia y Justicia",
+   "titular": "Félix Bolaños García",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "antes": "Era ministro de la Presidencia desde julio de 2021. En noviembre de 2023 sumó Justicia.",
+   "que_hace": "Coordina el trabajo del Gobierno, se encarga de su relación con el Congreso y el Senado, y propone las leyes sobre la justicia.",
+   "ejemplos": [
+    "El Registro Civil: nacimientos, matrimonios y defunciones",
+    "Las solicitudes de nacionalidad española",
+    "Las normas sobre cómo funcionan los juzgados",
+    "La publicación de las leyes en el BOE"
+   ],
+   "no_hace": "No decide las sentencias: los jueces son independientes del Gobierno. En muchas comunidades, los medios de los juzgados los pone el gobierno autonómico.",
+   "organismos": [
+    {
+     "nombre": "Agencia Estatal Boletín Oficial del Estado (BOE)",
+     "que_es": "publica las leyes; sin publicarse, no se aplican"
+    },
+    {
+     "nombre": "Centro de Investigaciones Sociológicas (CIS)",
+     "que_es": "hace encuestas"
+    },
+    {
+     "nombre": "Centro de Estudios Jurídicos",
+     "que_es": "forma a fiscales y a otro personal de la justicia"
+    },
+    {
+     "nombre": "Centro de Estudios Políticos y Constitucionales",
+     "que_es": "investiga sobre política y Constitución"
+    }
+   ],
+   "palabras": "juez jueces juzgado justicia juicio nacionalidad registro civil nacimiento boda matrimonio divorcio notario indulto amnistia encuesta cis boe codigo penal fiscal abogado religion",
+   "web": "https://www.mpr.gob.es/",
+   "presupuesto": {
+    "importe": 2487239000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18429",
+    "boe-a-2026-16543",
+    "boe-a-2026-14112",
+    "boe-a-2026-13107",
+    "rdl-2026-12",
+    "rdl-2026-10",
+    "boe-a-2026-6545",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2026-2547",
+    "boe-a-2025-26458",
+    "boe-a-2025-21725",
+    "boe-a-2025-7093",
+    "boe-a-2025-5404",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928",
+    "bill-proyectodeleyorganicademedidasenmateriadeeficienciadels",
+    "boe-a-2024-21699",
+    "boe-a-2024-21414",
+    "boe-a-2024-12944",
+    "bill-proyectodeleyorganicadelderechodedefensa",
+    "boe-a-2024-9699",
+    "boe-a-2023-25758",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-11536",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3790",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "defensa",
+   "nombre": "Ministerio de Defensa",
+   "corto": "Defensa",
+   "titular": "Margarita Robles Fernández",
+   "partido": "Independiente",
+   "partido_nota": "Independiente. Fue elegida diputada en 2023 en las listas del PSOE.",
+   "desde": "2023-11-21",
+   "vice": null,
+   "antes": "Dirige este ministerio desde junio de 2018.",
+   "que_hace": "Dirige las Fuerzas Armadas: el Ejército de Tierra, la Armada y el Ejército del Aire y del Espacio.",
+   "ejemplos": [
+    "Las misiones militares en otros países",
+    "La ayuda del Ejército en incendios e inundaciones",
+    "El acceso y la formación de los militares",
+    "La compra de material militar"
+   ],
+   "no_hace": "La Policía Nacional no es militar y depende de Interior. La Guardia Civil depende de los dos ministerios: Interior en la seguridad del día a día y Defensa en lo militar.",
+   "organismos": [
+    {
+     "nombre": "Unidad Militar de Emergencias (UME)",
+     "que_es": "unidad militar que ayuda en grandes incendios, inundaciones y otros desastres"
+    },
+    {
+     "nombre": "Centro Nacional de Inteligencia (CNI)",
+     "que_es": "servicio secreto español"
+    },
+    {
+     "nombre": "Instituto Nacional de Técnica Aeroespacial (INTA)",
+     "que_es": "investiga sobre aviones, satélites y defensa"
+    }
+   ],
+   "palabras": "ejercito militar soldados armada guerra armas ume cni otan misiones espias",
+   "web": "https://www.defensa.gob.es/",
+   "presupuesto": {
+    "importe": 12827182000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-12",
+    "boe-a-2025-18831",
+    "boe-a-2024-23422"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-7577",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3791",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "hacienda",
+   "nombre": "Ministerio de Hacienda",
+   "corto": "Hacienda",
+   "titular": "Arcadi España García",
+   "partido": "PSOE",
+   "desde": "2026-03-27",
+   "vice": null,
+   "que_hace": "Prepara los presupuestos del Estado, se encarga de los impuestos estatales y reparte parte del dinero a las comunidades y los ayuntamientos.",
+   "ejemplos": [
+    "La declaración de la renta (IRPF)",
+    "El IVA que pagas al comprar",
+    "El Catastro, el registro de casas y terrenos",
+    "El dinero que el Estado envía a comunidades y ayuntamientos"
+   ],
+   "no_hace": "El recibo del IBI lo cobra tu ayuntamiento. El impuesto de sucesiones lo gestionan las comunidades autónomas.",
+   "organismos": [
+    {
+     "nombre": "Agencia Tributaria (AEAT)",
+     "que_es": "cobra los impuestos y persigue el fraude"
+    },
+    {
+     "nombre": "Sociedad Estatal de Participaciones Industriales (SEPI)",
+     "que_es": "agrupa empresas y participaciones del Estado"
+    },
+    {
+     "nombre": "Fábrica Nacional de Moneda y Timbre",
+     "que_es": "fabrica monedas, sellos y documentos como el DNI"
+    }
+   ],
+   "palabras": "impuestos impuesto renta irpf iva declaracion presupuestos catastro dinero publico aduanas tabaco tasas financiacion autonomica fraude",
+   "web": "https://www.hacienda.gob.es/",
+   "presupuesto": {
+    "importe": 19236181000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-23",
+    "boe-a-2026-18429",
+    "boe-a-2026-14112",
+    "boe-a-2026-14113",
+    "boe-a-2026-13107",
+    "rdl-2026-12",
+    "boe-a-2026-11848",
+    "boe-a-2026-10324",
+    "rdl-2026-10",
+    "boe-a-2026-5060",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2026-2023",
+    "boe-a-2026-2547",
+    "boe-a-2025-26458",
+    "boe-a-2025-23911",
+    "boe-a-2025-24445",
+    "boe-a-2025-24446",
+    "boe-a-2025-21725",
+    "boe-a-2025-18831",
+    "boe-a-2025-15741",
+    "boe-a-2025-12308",
+    "boe-a-2025-12857",
+    "boe-a-2025-14083",
+    "rdl-2025-3",
+    "boe-a-2025-5404",
+    "boe-a-2025-15651",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-26916",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928",
+    "boe-a-2024-21699",
+    "boe-a-2024-12944",
+    "boe-a-2024-10235",
+    "boe-a-2023-25758",
+    "boe-a-2023-25759",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7048",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3792",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "interior",
+   "nombre": "Ministerio del Interior",
+   "corto": "Interior",
+   "titular": "Fernando Grande-Marlaska Gómez",
+   "partido": "Independiente",
+   "partido_nota": "Independiente. Fue elegido diputado en 2023 en las listas del PSOE.",
+   "desde": "2023-11-21",
+   "vice": null,
+   "antes": "Dirige este ministerio desde junio de 2018.",
+   "que_hace": "Se encarga de la seguridad de las personas. Dirige la Policía Nacional y la Guardia Civil, y se ocupa del tráfico y de las cárceles.",
+   "ejemplos": [
+    "El DNI y el pasaporte",
+    "El carné de conducir y las normas de tráfico",
+    "Las cárceles",
+    "La organización de las elecciones generales",
+    "Las peticiones de asilo"
+   ],
+   "no_hace": "La policía local depende de tu ayuntamiento. Cataluña y el País Vasco tienen policía propia y gestionan sus cárceles.",
+   "organismos": [
+    {
+     "nombre": "Policía Nacional",
+     "que_es": "cuerpo de seguridad en ciudades; hace el DNI y el pasaporte"
+    },
+    {
+     "nombre": "Guardia Civil",
+     "que_es": "cuerpo de seguridad en zonas rurales, costas y carreteras"
+    },
+    {
+     "nombre": "Dirección General de Tráfico (DGT)",
+     "que_es": "carnés, multas y seguridad en carretera"
+    },
+    {
+     "nombre": "Instituciones Penitenciarias",
+     "que_es": "dirige las cárceles, salvo en Cataluña y el País Vasco"
+    },
+    {
+     "nombre": "Dirección General de Protección Civil y Emergencias",
+     "que_es": "coordina la respuesta ante grandes emergencias"
+    }
+   ],
+   "palabras": "policia guardia civil dni pasaporte carne carnet conducir trafico multa coche dgt carcel prision elecciones votar asilo refugiados seguridad robo delito denuncia crimen fronteras emergencias",
+   "web": "https://www.interior.gob.es/",
+   "presupuesto": {
+    "importe": 10259254000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-10",
+    "boe-a-2026-3810",
+    "boe-a-2025-21725",
+    "boe-a-2025-18831",
+    "boe-a-2025-5404",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-7577",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3793",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "transportes",
+   "nombre": "Ministerio de Transportes y Movilidad Sostenible",
+   "corto": "Transportes",
+   "titular": null,
+   "partido": null,
+   "desde": null,
+   "vice": null,
+   "que_hace": "Se encarga de las carreteras del Estado, los trenes, los aeropuertos y los puertos de interés general.",
+   "ejemplos": [
+    "Los trenes de Renfe y las vías",
+    "Las autovías y carreteras del Estado",
+    "Los abonos y las ayudas para el transporte público",
+    "La seguridad de los aviones",
+    "El servicio postal"
+   ],
+   "no_hace": "El metro y los autobuses de tu ciudad dependen del ayuntamiento o de la comunidad autónoma. Muchas carreteras son autonómicas, provinciales o municipales.",
+   "organismos": [
+    {
+     "nombre": "Renfe-Operadora",
+     "que_es": "hace circular trenes públicos"
+    },
+    {
+     "nombre": "Adif y Adif Alta Velocidad",
+     "que_es": "construyen y mantienen vías y estaciones"
+    },
+    {
+     "nombre": "Puertos del Estado",
+     "que_es": "coordina los puertos de interés general"
+    },
+    {
+     "nombre": "Agencia Estatal de Seguridad Aérea (AESA)",
+     "que_es": "vigila la seguridad de los vuelos"
+    },
+    {
+     "nombre": "Centro Nacional de Información Geográfica",
+     "que_es": "distribuye los mapas oficiales"
+    }
+   ],
+   "palabras": "tren trenes renfe adif cercanias ave autobus carretera autovia autopista peaje avion aeropuerto barco puerto correos abono transporte vuelos mapas metro",
+   "web": "https://www.transportes.gob.es/",
+   "situacion": "Cargo vacante. Óscar Puente Santiago dejó de ser ministro el 4 de noviembre de 2026. Desde entonces, el vicepresidente primero, Carlos Cuerpo Caballero, se encarga de los asuntos ordinarios de este ministerio.",
+   "presupuesto": {
+    "importe": 11450634000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-14112",
+    "boe-a-2026-12516",
+    "boe-a-2026-12517",
+    "boe-a-2026-8283",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2026-2023",
+    "boe-a-2025-26459",
+    "boe-a-2025-11722",
+    "boe-a-2025-15651",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "bill-proyectodeleydemovilidadsostenible",
+    "boe-a-2024-12944",
+    "boe-a-2024-11373",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-23171",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-23172",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-4865",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   ]
+  },
+  {
+   "id": "educacion",
+   "nombre": "Ministerio de Educación, Formación Profesional y Deportes",
+   "corto": "Educación",
+   "titular": "Milagros Tolón Jaime",
+   "partido": "PSOE",
+   "desde": "2025-12-22",
+   "vice": null,
+   "que_hace": "Pone las reglas básicas de la escuela, el instituto y la Formación Profesional en toda España. También se ocupa del deporte.",
+   "ejemplos": [
+    "Las becas generales para estudiar",
+    "Lo mínimo que se debe aprender en cada etapa",
+    "Los títulos de Formación Profesional",
+    "Los colegios públicos de Ceuta y Melilla",
+    "Las ayudas al deporte"
+   ],
+   "no_hace": "Los colegios e institutos, sus profesores y los plazos de matrícula los llevan las comunidades autónomas, menos en Ceuta y Melilla.",
+   "organismos": [
+    {
+     "nombre": "Consejo Superior de Deportes (CSD)",
+     "que_es": "dirige la política deportiva del Estado"
+    },
+    {
+     "nombre": "Consejo Escolar del Estado",
+     "que_es": "da su opinión sobre las normas de educación; participan familias, alumnado y docentes"
+    }
+   ],
+   "palabras": "colegio escuela instituto profesor profesores becas beca fp formacion profesional eso bachillerato alumnos deporte deportes futbol estudiar",
+   "web": "https://www.educacionfpydeportes.gob.es/",
+   "presupuesto": {
+    "importe": 6730815000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18429",
+    "rdl-2026-12",
+    "boe-a-2025-21725",
+    "boe-a-2025-14083",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26353",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-5482",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "industria",
+   "nombre": "Ministerio de Industria y Turismo",
+   "corto": "Industria y Turismo",
+   "titular": "Jordi Hereu Boher",
+   "partido": "PSC-PSOE",
+   "partido_nota": "El PSC es el partido de los socialistas catalanes, unido al PSOE.",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Apoya a las fábricas y a las pequeñas y medianas empresas, y da a conocer España como destino turístico.",
+   "ejemplos": [
+    "Las ayudas para modernizar fábricas",
+    "El registro de marcas e inventos",
+    "Las normas de seguridad industrial",
+    "La promoción de España en otros países"
+   ],
+   "no_hace": "Las licencias y las normas de hoteles y pisos turísticos dependen sobre todo de las comunidades autónomas y los ayuntamientos.",
+   "organismos": [
+    {
+     "nombre": "Oficina Española de Patentes y Marcas (OEPM)",
+     "que_es": "registra inventos y marcas"
+    },
+    {
+     "nombre": "Turespaña",
+     "que_es": "promociona España en el extranjero"
+    },
+    {
+     "nombre": "Paradores de Turismo",
+     "que_es": "red pública de hoteles"
+    },
+    {
+     "nombre": "Escuela de Organización Industrial (EOI)",
+     "que_es": "forma en gestión de empresas"
+    }
+   ],
+   "palabras": "fabrica fabricas industria turismo turistas hotel paradores patente marca invento pymes coches electricos",
+   "web": "https://www.mintur.gob.es/",
+   "presupuesto": {
+    "importe": 8417070000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18429",
+    "boe-a-2026-6544",
+    "boe-a-2025-21725",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-12944",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-8193",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "agricultura",
+   "nombre": "Ministerio de Agricultura, Pesca y Alimentación",
+   "corto": "Agricultura y Pesca",
+   "titular": "Luis Planas Puchades",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "antes": "Dirige este ministerio desde junio de 2018.",
+   "que_hace": "Se ocupa del campo, la ganadería, la pesca y los alimentos. Defiende los intereses de España en estos temas en la Unión Europea.",
+   "ejemplos": [
+    "Las ayudas europeas a agricultores y ganaderos (la PAC)",
+    "Los seguros del campo ante sequías o granizo",
+    "Las normas de pesca en el mar",
+    "Las normas para que se pague un precio justo al agricultor"
+   ],
+   "no_hace": "Las comunidades autónomas tramitan y pagan muchas de las ayudas al campo, y vigilan la sanidad de los animales en su territorio.",
+   "organismos": [
+    {
+     "nombre": "Fondo Español de Garantía Agraria (FEGA)",
+     "que_es": "coordina las ayudas europeas al campo"
+    },
+    {
+     "nombre": "Agencia de Información y Control Alimentarios (AICA)",
+     "que_es": "vigila los contratos entre agricultores, industrias y supermercados"
+    },
+    {
+     "nombre": "Entidad Estatal de Seguros Agrarios (ENESA)",
+     "que_es": "subvenciona los seguros del campo"
+    }
+   ],
+   "palabras": "campo agricultor agricultores ganadero ganaderia pesca pescador alimentos comida pac tractor vino aceite seguros agrarios etiquetado",
+   "web": "https://www.mapa.gob.es/",
+   "presupuesto": {
+    "importe": 1079857000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-14112",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-12944",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2018-7577",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-15212",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "politica-territorial",
+   "nombre": "Ministerio de Política Territorial y Memoria Democrática",
+   "corto": "Política Territorial",
+   "titular": "Ángel Víctor Torres Pérez",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Lleva la relación del Gobierno con las comunidades autónomas y los ayuntamientos. También se ocupa de recordar y reparar a las víctimas de la Guerra Civil y la dictadura.",
+   "ejemplos": [
+    "Las reuniones entre el Gobierno y las comunidades",
+    "Los traspasos de competencias a las comunidades",
+    "La búsqueda de personas desaparecidas en fosas comunes",
+    "Las ayudas a municipios tras una catástrofe"
+   ],
+   "no_hace": "No manda sobre las comunidades ni los ayuntamientos: cada uno decide en los asuntos que le tocan.",
+   "organismos": [
+    {
+     "nombre": "Delegaciones del Gobierno",
+     "que_es": "representan al Gobierno en cada comunidad autónoma"
+    },
+    {
+     "nombre": "Oficina de la Conferencia de Presidentes",
+     "que_es": "ayuda a preparar las reuniones entre el presidente del Gobierno y los presidentes autonómicos"
+    }
+   ],
+   "palabras": "comunidades autonomas ayuntamiento ayuntamientos municipios autonomia competencias memoria historica franco dictadura guerra civil fosas canarias ceuta melilla catastrofe dana volcan",
+   "web": "https://mpt.gob.es/index.html",
+   "presupuesto": {
+    "importe": 411422000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-23",
+    "boe-a-2026-18429",
+    "rdl-2026-10",
+    "boe-a-2026-5060",
+    "boe-a-2026-3810",
+    "boe-a-2026-2023",
+    "boe-a-2025-23911",
+    "boe-a-2025-24446",
+    "boe-a-2025-21725",
+    "boe-a-2025-5404",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928",
+    "boe-a-2024-12944",
+    "boe-a-2023-25758"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-5481",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "vivienda",
+   "nombre": "Ministerio de Vivienda y Agenda Urbana",
+   "corto": "Vivienda",
+   "titular": "Isabel Rodríguez García",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "antes": "Entre julio de 2021 y noviembre de 2023 fue ministra de Política Territorial.",
+   "que_hace": "Propone la política de vivienda del Estado: ayudas para alquilar, rehabilitar o construir, y reglas básicas sobre vivienda y suelo.",
+   "ejemplos": [
+    "Los planes estatales de ayudas a la vivienda",
+    "Las ayudas para arreglar edificios",
+    "La vivienda pública del Estado",
+    "Las normas de calidad de los edificios"
+   ],
+   "no_hace": "Las comunidades autónomas tramitan la mayoría de las ayudas y tienen sus propias leyes de vivienda. Las licencias de obra las da tu ayuntamiento.",
+   "organismos": [
+    {
+     "nombre": "CASA 47",
+     "que_es": "empresa pública estatal de vivienda"
+    },
+    {
+     "nombre": "Casa de la Arquitectura",
+     "que_es": "difunde la arquitectura"
+    }
+   ],
+   "palabras": "casa casas piso pisos alquiler alquilar hipoteca vivienda comprar rehabilitar obras suelo urbanismo okupas arquitectura",
+   "web": "https://www.mivau.gob.es/",
+   "presupuesto": {
+    "importe": 3484530000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-6545",
+    "boe-a-2026-3810",
+    "boe-a-2026-2547",
+    "boe-a-2025-26458",
+    "boe-a-2025-21725",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928",
+    "boe-a-2024-9699",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-11537",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3794",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "cultura",
+   "nombre": "Ministerio de Cultura",
+   "corto": "Cultura",
+   "titular": "Ernest Urtasun Domènech",
+   "partido": "Comuns (Sumar)",
+   "partido_nota": "Los Comuns son un partido catalán que forma parte de la alianza Sumar.",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Protege el patrimonio histórico y apoya el cine, los libros, la música, el teatro y los museos del Estado.",
+   "ejemplos": [
+    "Los museos estatales, como el Prado",
+    "Las ayudas al cine y al teatro",
+    "Los derechos de autor de músicos y escritores",
+    "La protección de monumentos y obras de arte"
+   ],
+   "no_hace": "Muchos museos, bibliotecas y fiestas dependen de las comunidades autónomas o de los ayuntamientos.",
+   "organismos": [
+    {
+     "nombre": "Museo Nacional del Prado",
+     "que_es": "museo de pintura clásica"
+    },
+    {
+     "nombre": "Museo Nacional Centro de Arte Reina Sofía",
+     "que_es": "museo de arte moderno y contemporáneo"
+    },
+    {
+     "nombre": "Biblioteca Nacional de España",
+     "que_es": "guarda un ejemplar de lo que se publica en España"
+    },
+    {
+     "nombre": "Instituto de la Cinematografía y de las Artes Audiovisuales (ICAA)",
+     "que_es": "apoya el cine español"
+    },
+    {
+     "nombre": "Instituto Nacional de las Artes Escénicas y de la Música (INAEM)",
+     "que_es": "apoya el teatro, la danza y la música"
+    }
+   ],
+   "palabras": "cine pelicula musica libro libros museo museos teatro arte monumento biblioteca derechos autor toros tauromaquia patrimonio",
+   "web": "https://www.cultura.gob.es/",
+   "presupuesto": {
+    "importe": 1043429000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-12",
+    "bill-proyectodeleydelcineydelaculturaaudiovisual",
+    "boe-a-2025-21725",
+    "boe-a-2025-14083",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "bill-proyectodeleydecreaciondelaoficinaespanoladederechosdea"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-6087",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "sanidad",
+   "nombre": "Ministerio de Sanidad",
+   "corto": "Sanidad",
+   "titular": "Mónica García Gómez",
+   "partido": "Más Madrid (Sumar)",
+   "partido_nota": "Más Madrid es un partido madrileño que se presentó con Sumar en 2023.",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Pone las reglas comunes de la sanidad pública y decide qué medicamentos paga. Coordina a las comunidades autónomas.",
+   "ejemplos": [
+    "Los servicios médicos a los que tienes derecho en toda España",
+    "La autorización y el precio de los medicamentos con receta",
+    "El examen MIR para médicos especialistas",
+    "La donación y el trasplante de órganos",
+    "Las normas contra el tabaco y otras drogas"
+   ],
+   "no_hace": "Tu centro de salud, tu hospital y las listas de espera dependen de tu comunidad autónoma. En Ceuta y Melilla los lleva el Estado.",
+   "organismos": [
+    {
+     "nombre": "Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)",
+     "que_es": "comprueba que los medicamentos son seguros"
+    },
+    {
+     "nombre": "Organización Nacional de Trasplantes (ONT)",
+     "que_es": "coordina donaciones y trasplantes"
+    },
+    {
+     "nombre": "Instituto Nacional de Gestión Sanitaria (INGESA)",
+     "que_es": "lleva la sanidad pública de Ceuta y Melilla"
+    },
+    {
+     "nombre": "Agencia Estatal de Salud Pública",
+     "que_es": "vigila y previene riesgos para la salud"
+    }
+   ],
+   "palabras": "medico medicos hospital salud centro de salud medicina medicamentos medicinas receta farmacia enfermera vacuna tabaco drogas mir trasplante organos salud mental aborto eutanasia pandemia",
+   "web": "https://www.sanidad.gob.es/",
+   "presupuesto": {
+    "importe": 1271962000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-12",
+    "boe-a-2026-10324",
+    "boe-a-2024-23422"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-15213",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "derechos-sociales",
+   "nombre": "Ministerio de Derechos Sociales, Consumo y Agenda 2030",
+   "corto": "Derechos Sociales y Consumo",
+   "titular": "Pablo Bustinduy Amador",
+   "partido": "Sumar",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Se ocupa de las personas dependientes o con discapacidad, de las familias y de los derechos de quienes compran. También regula el juego y las apuestas.",
+   "ejemplos": [
+    "Las normas y parte del dinero de la dependencia",
+    "Los viajes del Imserso",
+    "Los derechos de las personas consumidoras",
+    "Las reglas sobre apuestas en internet",
+    "La protección de los animales de compañía"
+   ],
+   "no_hace": "Quien valora la dependencia y ofrece los servicios es tu comunidad autónoma. Los servicios sociales de barrio son del ayuntamiento.",
+   "organismos": [
+    {
+     "nombre": "Instituto de Mayores y Servicios Sociales (Imserso)",
+     "que_es": "gestiona programas para mayores y dependencia"
+    },
+    {
+     "nombre": "Agencia Española de Seguridad Alimentaria y Nutrición (AESAN)",
+     "que_es": "vigila que los alimentos sean seguros"
+    },
+    {
+     "nombre": "Real Patronato sobre Discapacidad",
+     "que_es": "impulsa los derechos de las personas con discapacidad"
+    },
+    {
+     "nombre": "Dirección General de Ordenación del Juego",
+     "que_es": "autoriza y vigila el juego estatal y por internet"
+    }
+   ],
+   "palabras": "dependencia discapacidad mayores ancianos imserso consumo consumidor reclamacion comprar juego apuestas mascotas perros gatos animales familia familias numerosas pobreza residencias",
+   "web": "https://www.dsca.gob.es/",
+   "presupuesto": {
+    "importe": 4241122000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-14112",
+    "boe-a-2026-13643",
+    "rdl-2026-12",
+    "boe-a-2026-6545",
+    "boe-a-2026-6544",
+    "boe-a-2026-3810",
+    "boe-a-2026-2547",
+    "rdl-2026-4",
+    "boe-a-2025-26458",
+    "boe-a-2025-21725",
+    "boe-a-2025-21205",
+    "boe-a-2025-15741",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3795",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "ciencia",
+   "nombre": "Ministerio de Ciencia, Innovación y Universidades",
+   "corto": "Ciencia y Universidades",
+   "titular": "Diana Morant Ripoll",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "antes": "Desde julio de 2021 era ministra de Ciencia e Innovación. En noviembre de 2023 sumó Universidades.",
+   "que_hace": "Financia la investigación científica y pone las reglas generales de las universidades.",
+   "ejemplos": [
+    "Las ayudas a la investigación",
+    "La validez en España de títulos universitarios extranjeros",
+    "Las normas comunes de los títulos universitarios",
+    "La participación de España en proyectos del espacio"
+   ],
+   "no_hace": "Las comunidades autónomas financian las universidades públicas y fijan el precio de la matrícula dentro de unos límites. Las universidades se organizan por sí mismas.",
+   "organismos": [
+    {
+     "nombre": "Consejo Superior de Investigaciones Científicas (CSIC)",
+     "que_es": "mayor centro público de investigación"
+    },
+    {
+     "nombre": "Instituto de Salud Carlos III",
+     "que_es": "investiga sobre salud"
+    },
+    {
+     "nombre": "Agencia Estatal de Investigación",
+     "que_es": "reparte ayudas a proyectos científicos"
+    },
+    {
+     "nombre": "Centro para el Desarrollo Tecnológico y la Innovación (CDTI)",
+     "que_es": "ayuda a empresas que innovan"
+    },
+    {
+     "nombre": "ANECA",
+     "que_es": "evalúa la calidad de títulos y profesorado universitario"
+    }
+   ],
+   "palabras": "universidad universidades ciencia cientificos investigacion titulo homologar carrera espacio satelite selectividad matricula erasmus",
+   "web": "https://www.ciencia.gob.es/",
+   "presupuesto": {
+    "importe": 7448277000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "rdl-2026-12",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2021-11539",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-9155",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "igualdad",
+   "nombre": "Ministerio de Igualdad",
+   "corto": "Igualdad",
+   "titular": "Ana Redondo García",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Trabaja para que mujeres y hombres tengan los mismos derechos, y contra la violencia machista y la discriminación.",
+   "ejemplos": [
+    "El teléfono 016 contra la violencia de género",
+    "Las políticas contra la violencia hacia las mujeres",
+    "Los derechos de las personas LGTBI",
+    "Las medidas contra el racismo y la discriminación"
+   ],
+   "no_hace": "Las casas de acogida y buena parte de la atención directa a las víctimas dependen de las comunidades autónomas y los ayuntamientos.",
+   "organismos": [
+    {
+     "nombre": "Instituto de las Mujeres",
+     "que_es": "impulsa la igualdad entre mujeres y hombres"
+    },
+    {
+     "nombre": "Delegación del Gobierno contra la Violencia de Género",
+     "que_es": "dirige las políticas contra la violencia de género"
+    },
+    {
+     "nombre": "Consejo para la Eliminación de la Discriminación Racial o Étnica",
+     "que_es": "asesora y ayuda contra el racismo"
+    }
+   ],
+   "palabras": "mujer mujeres igualdad violencia genero machista maltrato 016 lgtbi gay trans racismo discriminacion feminismo",
+   "web": "https://www.igualdad.gob.es/",
+   "presupuesto": {
+    "importe": 502932000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2024-23422",
+    "boe-a-2024-15936"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-4616",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "inclusion",
+   "nombre": "Ministerio de Inclusión, Seguridad Social y Migraciones",
+   "corto": "Seguridad Social y Migraciones",
+   "titular": "Elma Saiz Delgado",
+   "partido": "PSOE",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Se encarga de las pensiones y de otras prestaciones de la Seguridad Social. También prepara la política sobre inmigración.",
+   "ejemplos": [
+    "Las pensiones de jubilación, viudedad e incapacidad",
+    "El ingreso mínimo vital",
+    "La prestación por nacimiento de un hijo",
+    "Las cotizaciones de trabajadores y empresas",
+    "Las normas sobre permisos de residencia y trabajo"
+   ],
+   "no_hace": "La prestación por desempleo no es de este ministerio, sino del de Trabajo. El control de las fronteras es de Interior.",
+   "organismos": [
+    {
+     "nombre": "Instituto Nacional de la Seguridad Social (INSS)",
+     "que_es": "reconoce las pensiones y otras prestaciones"
+    },
+    {
+     "nombre": "Tesorería General de la Seguridad Social",
+     "que_es": "cobra las cotizaciones y paga las prestaciones"
+    },
+    {
+     "nombre": "Instituto Social de la Marina",
+     "que_es": "atiende a las personas que trabajan en el mar"
+    }
+   ],
+   "palabras": "pension pensiones jubilacion jubilarse jubilado viudedad seguridad social baja maternidad paternidad cotizar cotizacion ingreso minimo vital imv inmigracion inmigrantes migrantes extranjeros papeles residencia autonomos",
+   "web": "https://www.inclusion.gob.es/",
+   "otros_cargos": "Portavoz del Gobierno desde el 22 de diciembre de 2025.",
+   "presupuesto": {
+    "importe": 45613609000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18429",
+    "boe-a-2026-16543",
+    "boe-a-2026-14113",
+    "rdl-2026-10",
+    "boe-a-2026-3810",
+    "boe-a-2026-2548",
+    "boe-a-2025-26458",
+    "boe-a-2025-21725",
+    "boe-a-2025-15741",
+    "boe-a-2026-16653",
+    "boe-a-2025-5404",
+    "boe-a-2025-1560",
+    "boe-a-2024-26915",
+    "boe-a-2024-26917",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-22928",
+    "boe-a-2024-12944",
+    "boe-a-2024-10235",
+    "boe-a-2023-26452"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26354",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-10237",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "transformacion-digital",
+   "nombre": "Ministerio para la Transformación Digital y de la Función Pública",
+   "corto": "Digital y Función Pública",
+   "titular": "Óscar López Águeda",
+   "partido": "PSOE",
+   "desde": "2024-09-06",
+   "vice": null,
+   "que_hace": "Se ocupa de internet, las telecomunicaciones y la inteligencia artificial. También de las personas que trabajan para el Estado.",
+   "ejemplos": [
+    "La llegada de internet rápido a los pueblos",
+    "Las reglas sobre inteligencia artificial",
+    "Las oposiciones para trabajar en la Administración del Estado",
+    "Los trámites por internet con el Estado"
+   ],
+   "no_hace": "Las oposiciones de docentes, personal sanitario y policía local las convocan, en general, las comunidades autónomas y los ayuntamientos.",
+   "organismos": [
+    {
+     "nombre": "Red.es",
+     "que_es": "impulsa la digitalización, por ejemplo con ayudas a empresas"
+    },
+    {
+     "nombre": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+     "que_es": "vigila el uso de la inteligencia artificial"
+    },
+    {
+     "nombre": "Instituto Nacional de Administración Pública (INAP)",
+     "que_es": "selecciona y forma a personal funcionario"
+    },
+    {
+     "nombre": "MUFACE",
+     "que_es": "cubre la asistencia sanitaria de buena parte del funcionariado del Estado"
+    },
+    {
+     "nombre": "Agencia Estatal de Administración Digital",
+     "que_es": "desarrolla los servicios digitales del Estado"
+    }
+   ],
+   "palabras": "internet movil telefono fibra inteligencia artificial ia funcionario funcionarios oposiciones muface tramites digital redes sociales television tele lobby",
+   "web": "https://digital.gob.es/",
+   "presupuesto": {
+    "importe": 5486423000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18148",
+    "boe-a-2026-14113",
+    "bill-proyectodeleydelcineydelaculturaaudiovisual",
+    "boe-a-2025-24445",
+    "boe-a-2025-24446",
+    "boe-a-2025-15741",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422",
+    "boe-a-2024-21699",
+    "boe-a-2024-12944",
+    "boe-a-2024-10235"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-17932",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3796",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  },
+  {
+   "id": "juventud",
+   "nombre": "Ministerio de Juventud e Infancia",
+   "corto": "Juventud e Infancia",
+   "titular": "Sira Rego",
+   "partido": "Izquierda Unida (Sumar)",
+   "partido_nota": "Izquierda Unida se presentó con Sumar en 2023.",
+   "desde": "2023-11-21",
+   "vice": null,
+   "que_hace": "Defiende los derechos de niños, niñas, adolescentes y jóvenes, y coordina las políticas que les afectan.",
+   "ejemplos": [
+    "Las leyes para proteger a la infancia de la violencia",
+    "La coordinación con las comunidades para acoger a menores migrantes que llegan solos",
+    "Los programas para jóvenes del Injuve",
+    "Las normas básicas sobre adopción internacional"
+   ],
+   "no_hace": "La tutela de los menores sin familia que pueda cuidarlos y los centros de menores son de las comunidades autónomas.",
+   "organismos": [
+    {
+     "nombre": "Instituto de la Juventud (Injuve)",
+     "que_es": "ofrece programas e información para jóvenes"
+    },
+    {
+     "nombre": "Consejo Estatal de Participación de la Infancia y de la Adolescencia",
+     "que_es": "recoge la opinión de niños, niñas y adolescentes"
+    },
+    {
+     "nombre": "Observatorio de la Infancia",
+     "que_es": "reúne datos sobre la situación de la infancia"
+    }
+   ],
+   "palabras": "jovenes juventud ninos ninas menores adolescentes infancia adopcion adoptar menas acogida pantallas injuve",
+   "web": "https://www.juventudeinfancia.gob.es/",
+   "presupuesto": {
+    "importe": 161395000,
+    "ejercicio": 2026,
+    "nota": "Dinero previsto al empezar 2026 (crédito inicial), no lo que se ha gastado. Es una prórroga: como no se aprobaron presupuestos nuevos, se alargó el de 2023. Solo cuenta la parte del ministerio en el presupuesto del Estado; sus organismos y la Seguridad Social tienen además cuentas propias.",
+    "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf"
+   },
+   "leyes": [
+    "boe-a-2026-18429",
+    "rdl-2026-12",
+    "boe-a-2025-21725",
+    "boe-a-2025-5404",
+    "boe-a-2024-26915",
+    "boe-a-2024-24840",
+    "boe-a-2024-23422"
+   ],
+   "fuentes": [
+    "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/Paginas/index.aspx",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23543",
+    "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25186",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3797",
+    "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Documents/MENSUAL%2001-26.pdf",
+    "https://es.wikipedia.org/wiki/Tercer_Gobierno_de_Pedro_S%C3%A1nchez"
+   ]
+  }
+ ],
+ "evidencia_leyes": {
+  "rdl-2026-23": {
+   "titulo": "Real Decreto-ley 23/2026, de 8 de septiembre, por el que se adoptan medidas fiscales y financieras urgentes que contribuyan a la reconstrucción económica y social de la isla de La Palma, así como medidas tendentes a promover la ejecución de inversiones por parte de las comunidades autónomas que han registrado superávits presupuestarios y excesos de financiación pendientes de aplicar de ejercicios anteriores a 2026.",
+   "fecha": "2026-09-23",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18828",
+   "ministerios": [
+    "hacienda",
+    "politica-territorial"
+   ]
+  },
+  "boe-a-2026-18148": {
+   "titulo": "Real Decreto-ley 21/2026, de 25 de agosto, de transparencia e integridad de las actividades de los grupos de interés.",
+   "fecha": "2026-09-16",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18148",
+   "ministerios": [
+    "transformacion-digital"
+   ]
+  },
+  "boe-a-2026-18429": {
+   "titulo": "Real Decreto-ley 22/2026, de 1 de septiembre, por el que se aprueban medidas urgentes de carácter social y económico de apoyo a la ciudad de Ceuta.",
+   "fecha": "2026-09-16",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 9 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18429",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "presidencia-justicia",
+    "hacienda",
+    "educacion",
+    "industria",
+    "politica-territorial",
+    "inclusion",
+    "juventud"
+   ]
+  },
+  "boe-a-2026-16543": {
+   "titulo": "Real Decreto-ley 20/2026, de 29 de julio, por el que se establecen medidas urgentes de protección laboral y social frente a los incendios forestales.",
+   "fecha": "2026-09-09",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 3 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16543",
+   "ministerios": [
+    "trabajo",
+    "presidencia-justicia",
+    "inclusion"
+   ]
+  },
+  "boe-a-2026-14112": {
+   "titulo": "Real Decreto-ley 18/2026, de 29 de junio, por el que se adoptan determinadas medidas en el marco del Plan Integral de Respuesta a la Crisis en Oriente Medio.",
+   "fecha": "2026-07-23",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 8 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14112",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "transportes",
+    "agricultura",
+    "derechos-sociales"
+   ]
+  },
+  "boe-a-2026-14113": {
+   "titulo": "Real Decreto-ley 19/2026, de 29 de junio, de medidas urgentes en materia de jubilación parcial anticipada del personal laboral de las Administraciones Públicas y de complemento de insularidad en Illes Balears.",
+   "fecha": "2026-07-23",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 3 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-14113",
+   "ministerios": [
+    "hacienda",
+    "inclusion",
+    "transformacion-digital"
+   ]
+  },
+  "boe-a-2026-13107": {
+   "titulo": "Real Decreto-ley 16/2026, de 16 de junio, de medidas para garantizar la prestación del servicio público encomendado a la Corporación Radio Televisión Española, SA, S.M.E.",
+   "fecha": "2026-07-14",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13107",
+   "ministerios": [
+    "presidencia-justicia",
+    "hacienda"
+   ]
+  },
+  "boe-a-2026-13643": {
+   "titulo": "Real Decreto-ley 17/2026, de 23 de junio, de medidas extraordinarias para el fortalecimiento y consolidación del Sistema para la Autonomía y Atención a la Dependencia.",
+   "fecha": "2026-07-14",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13643",
+   "ministerios": [
+    "derechos-sociales"
+   ]
+  },
+  "boe-a-2026-12516": {
+   "titulo": "Real Decreto-ley 14/2026, de 9 de junio, de medidas de promoción del uso del transporte público colectivo por parte de la juventud para los viajes realizados en el periodo estival de 2026.",
+   "fecha": "2026-06-25",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-12516",
+   "ministerios": [
+    "transportes"
+   ]
+  },
+  "boe-a-2026-12517": {
+   "titulo": "Real Decreto-ley 15/2026, de 9 de junio, de autorización de operaciones de crédito extraordinarias a organismos y entidades integrantes del sector público institucional estatal.",
+   "fecha": "2026-06-25",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-12517",
+   "ministerios": [
+    "transportes"
+   ]
+  },
+  "rdl-2026-12": {
+   "titulo": "Real Decreto-ley 12/2026, de 26 de mayo, por el que se declaran diversas iniciativas y programas como acontecimientos de excepcional interés público.",
+   "fecha": "2026-06-18",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 10 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-11397",
+   "ministerios": [
+    "exteriores",
+    "presidencia-justicia",
+    "defensa",
+    "hacienda",
+    "educacion",
+    "cultura",
+    "sanidad",
+    "derechos-sociales",
+    "ciencia",
+    "juventud"
+   ]
+  },
+  "boe-a-2026-11848": {
+   "titulo": "Real Decreto-ley 13/2026, de 2 de junio, por el que se adoptan medidas relativas a los recursos de los sistemas de financiación territorial.",
+   "fecha": "2026-06-18",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-11848",
+   "ministerios": [
+    "hacienda"
+   ]
+  },
+  "bill-proyectodeleydelcineydelaculturaaudiovisual": {
+   "titulo": "Proyecto de Ley del Cine y de la Cultura Audiovisual.",
+   "fecha": "2026-06-18",
+   "tipo": "proponente",
+   "por": "El Ministerio de Cultura informó de que el Gobierno la aprobó a propuesta de los ministros de Cultura y de Transformación Digital (11 de junio de 2024).",
+   "url": "https://www.cultura.gob.es/actualidad/2024/06/240611-ley-cine.html",
+   "ministerios": [
+    "cultura",
+    "transformacion-digital"
+   ]
+  },
+  "boe-a-2026-10324": {
+   "titulo": "Real Decreto-ley 11/2026, de 12 de mayo, por el que se modifica la aportación de los usuarios y sus beneficiarios en la prestación farmacéutica ambulatoria.",
+   "fecha": "2026-05-28",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-10324",
+   "ministerios": [
+    "hacienda",
+    "sanidad"
+   ]
+  },
+  "rdl-2026-10": {
+   "titulo": "Real Decreto-ley 10/2026, de 28 de abril, por el que se aprueban medidas tributarias urgentes y otras medidas de apoyo en respuesta a los daños causados a las víctimas de siniestros de la DANA y otras situaciones de emergencia.",
+   "fecha": "2026-05-20",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 7 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-9286",
+   "ministerios": [
+    "economia",
+    "exteriores",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "politica-territorial",
+    "inclusion"
+   ]
+  },
+  "boe-a-2026-8283": {
+   "titulo": "Real Decreto-ley 9/2026, de 14 de abril, de medidas urgentes en materia de transporte.",
+   "fecha": "2026-04-30",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-8283",
+   "ministerios": [
+    "transportes"
+   ]
+  },
+  "boe-a-2026-6545": {
+   "titulo": "Real Decreto-ley 8/2026, de 20 de marzo, de medidas en el alquiler en respuesta a las consecuencias económicas y sociales de la Guerra de Irán.",
+   "fecha": "2026-04-28",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 4 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6545",
+   "ministerios": [
+    "trabajo",
+    "presidencia-justicia",
+    "vivienda",
+    "derechos-sociales"
+   ]
+  },
+  "boe-a-2026-5060": {
+   "titulo": "Real Decreto-ley 6/2026, de 3 de marzo, por el que se modifica la Ley 20/2022, de 19 de octubre, de Memoria Democrática, sobre reconocimiento a favor de personas fallecidas o con lesiones incapacitantes por su actividad en defensa y reivindicación de la Democracia.",
+   "fecha": "2026-03-26",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-5060",
+   "ministerios": [
+    "hacienda",
+    "politica-territorial"
+   ]
+  },
+  "boe-a-2026-6544": {
+   "titulo": "Real Decreto-ley 7/2026, de 20 de marzo, por el que se aprueba el Plan Integral de Respuesta a la Crisis en Oriente Medio.",
+   "fecha": "2026-03-26",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 9 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-6544",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "transportes",
+    "industria",
+    "agricultura",
+    "derechos-sociales"
+   ]
+  },
+  "boe-a-2026-3810": {
+   "titulo": "Real Decreto-ley 5/2026, de 17 de febrero, por el que se adoptan medidas urgentes en respuesta a los daños causados por diversos fenómenos meteorológicos adversos, de especial afectación en las comunidades autónomas de Andalucía y Extremadura.",
+   "fecha": "2026-03-18",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 12 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3810",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "transportes",
+    "agricultura",
+    "politica-territorial",
+    "vivienda",
+    "derechos-sociales",
+    "inclusion"
+   ]
+  },
+  "boe-a-2026-2023": {
+   "titulo": "Real Decreto-ley 1/2026, de 27 de enero, de ayudas a las víctimas de los accidentes ferroviarios de Adamuz (Córdoba) y Gélida (Barcelona).",
+   "fecha": "2026-02-26",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 5 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2023",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "hacienda",
+    "transportes",
+    "politica-territorial"
+   ]
+  },
+  "boe-a-2026-2547": {
+   "titulo": "Real Decreto-ley 2/2026, de 3 de febrero, por el que se adoptan medidas urgentes para hacer frente a situaciones de vulnerabilidad social, en materia tributaria y relativas a los recursos de los sistemas de financiación territorial.",
+   "fecha": "2026-02-26",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 6 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2547",
+   "ministerios": [
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "vivienda",
+    "derechos-sociales"
+   ]
+  },
+  "boe-a-2026-2548": {
+   "titulo": "Real Decreto-ley 3/2026, de 3 de febrero, para la revalorización de las pensiones públicas y otras medidas urgentes en materia de Seguridad Social.",
+   "fecha": "2026-02-26",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2548",
+   "ministerios": [
+    "trabajo",
+    "inclusion"
+   ]
+  },
+  "rdl-2026-4": {
+   "titulo": "Real Decreto-ley 4/2026, de 10 de febrero, por el que se garantiza la accesibilidad equitativa a bienes y servicios en situaciones de emergencia.",
+   "fecha": "2026-02-26",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3084",
+   "ministerios": [
+    "derechos-sociales"
+   ]
+  },
+  "boe-a-2025-26458": {
+   "titulo": "Real Decreto-ley 16/2025, de 23 de diciembre, por el que se prorrogan determinadas medidas para hacer frente a situaciones de vulnerabilidad social, y se adoptan medidas urgentes en materia tributaria y de Seguridad Social.",
+   "fecha": "2026-01-27",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 7 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26458",
+   "ministerios": [
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "vivienda",
+    "derechos-sociales",
+    "inclusion"
+   ]
+  },
+  "boe-a-2025-26459": {
+   "titulo": "Real Decreto-ley 17/2025, de 23 de diciembre, de medidas de promoción del uso del transporte público mediante la bonificación de abonos y títulos multiviaje.",
+   "fecha": "2026-01-27",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-26459",
+   "ministerios": [
+    "transportes"
+   ]
+  },
+  "boe-a-2025-23911": {
+   "titulo": "Real Decreto-ley 13/2025, de 25 de noviembre, por el que se adoptan medidas complementarias urgentes para la recuperación económica y social de la isla de La Palma tras los daños ocasionados por las erupciones volcánicas.",
+   "fecha": "2025-12-11",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 4 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23911",
+   "ministerios": [
+    "economia",
+    "transicion-ecologica",
+    "hacienda",
+    "politica-territorial"
+   ]
+  },
+  "boe-a-2025-24445": {
+   "titulo": "Real Decreto-ley 14/2025, de 2 de diciembre, por el que se aprueban medidas urgentes en materia de retribuciones en el ámbito del sector público.",
+   "fecha": "2025-12-11",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-24445",
+   "ministerios": [
+    "hacienda",
+    "transformacion-digital"
+   ]
+  },
+  "boe-a-2025-24446": {
+   "titulo": "Real Decreto-ley 15/2025, de 2 de diciembre, por el que se adoptan medidas urgentes para favorecer la actividad inversora de las entidades locales y de las comunidades autónomas, y por el que se modifica el Real Decreto 1007/2023, de 5 de diciembre, por el que se aprueba el Reglamento que establece los requisitos que deben adoptar los sistemas y programas informáticos o electrónicos que soporten los procesos de facturación de empresarios y profesionales, y la estandarización de formatos de los registros de facturación.",
+   "fecha": "2025-12-11",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 3 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-24446",
+   "ministerios": [
+    "hacienda",
+    "politica-territorial",
+    "transformacion-digital"
+   ]
+  },
+  "boe-a-2025-21725": {
+   "titulo": "Real Decreto-ley 12/2025, de 28 de octubre, por el que se adoptan medidas urgentes de reactivación, refuerzo y prevención en el marco del Plan de respuesta inmediata, reconstrucción y relanzamiento frente a los daños causados por la Depresión Aislada en Niveles Altos (DANA) en diferentes municipios entre el 28 de octubre y el 4 de noviembre de 2024.",
+   "fecha": "2025-11-27",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 13 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-21725",
+   "ministerios": [
+    "economia",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "educacion",
+    "industria",
+    "politica-territorial",
+    "vivienda",
+    "cultura",
+    "derechos-sociales",
+    "inclusion",
+    "juventud"
+   ]
+  },
+  "boe-a-2025-21205": {
+   "titulo": "Real Decreto-ley 11/2025, de 21 de octubre, por el que se establecen medidas para el fortalecimiento del Sistema para la Autonomía y Atención a la Dependencia y cumplir con las obligaciones establecidas en la Ley 3/2024, de 30 de octubre, para mejorar la calidad de vida de las personas con Esclerosis Lateral Amiotrófica y otras enfermedades o procesos de alta complejidad y curso irreversible.",
+   "fecha": "2025-11-19",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-21205",
+   "ministerios": [
+    "derechos-sociales"
+   ]
+  },
+  "boe-a-2025-18831": {
+   "titulo": "Real Decreto-ley 10/2025, de 23 de septiembre, por el que se adoptan medidas urgentes contra el genocidio en Gaza y de apoyo a la población palestina.",
+   "fecha": "2025-10-08",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 5 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-18831",
+   "ministerios": [
+    "economia",
+    "exteriores",
+    "defensa",
+    "hacienda",
+    "interior"
+   ]
+  },
+  "boe-a-2025-15741": {
+   "titulo": "Real Decreto-ley 9/2025, de 29 de julio, por el que se amplía el permiso de nacimiento y cuidado, mediante la modificación del texto refundido de la Ley del Estatuto de los Trabajadores, aprobado por el Real Decreto Legislativo 2/2015, de 23 de octubre, el texto refundido de la Ley del Estatuto Básico del Empleado Público, aprobado por el Real Decreto Legislativo 5/2015, de 30 de octubre, y el texto refundido de la Ley General de la Seguridad Social, aprobado por el Real Decreto Legislativo 8/2015, de 30 de octubre, para completar la transposición de la Directiva (UE) 2019/1158 del Parlamento Europeo y del Consejo, de 20 de junio de 2019, relativa a la conciliación de la vida familiar y la vida profesional de los progenitores y los cuidadores, y por la que se deroga la Directiva 2010/18/UE del Consejo.",
+   "fecha": "2025-09-09",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 5 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-15741",
+   "ministerios": [
+    "trabajo",
+    "hacienda",
+    "derechos-sociales",
+    "inclusion",
+    "transformacion-digital"
+   ]
+  },
+  "boe-a-2025-12308": {
+   "titulo": "Real Decreto-ley 6/2025, de 17 de junio, por el que se adoptan medidas relativas a los recursos de los sistemas de financiación territorial.",
+   "fecha": "2025-07-22",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-12308",
+   "ministerios": [
+    "hacienda"
+   ]
+  },
+  "boe-a-2025-12857": {
+   "titulo": "Real Decreto-ley 7/2025, de 24 de junio, por el que se aprueban medidas urgentes para el refuerzo del sistema eléctrico.",
+   "fecha": "2025-07-22",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-12857",
+   "ministerios": [
+    "transicion-ecologica",
+    "hacienda"
+   ]
+  },
+  "boe-a-2025-14083": {
+   "titulo": "Real Decreto-ley 8/2025, de 8 de julio, por el que se declaran diversas iniciativas y programas como acontecimientos de excepcional interés público.",
+   "fecha": "2025-07-22",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 3 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-14083",
+   "ministerios": [
+    "hacienda",
+    "educacion",
+    "cultura"
+   ]
+  },
+  "boe-a-2025-11722": {
+   "titulo": "Real Decreto-ley 5/2025, de 10 de junio, de medidas de promoción del uso del transporte público colectivo por parte de la juventud para los viajes realizados en el periodo estival de 2025.",
+   "fecha": "2025-06-26",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-11722",
+   "ministerios": [
+    "transportes"
+   ]
+  },
+  "boe-a-2025-7093": {
+   "titulo": "Real Decreto-ley 4/2025, de 8 de abril, de medidas urgentes de respuesta a la amenaza arancelaria y de relanzamiento comercial.",
+   "fecha": "2025-05-08",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7093",
+   "ministerios": [
+    "economia",
+    "presidencia-justicia"
+   ]
+  },
+  "boe-a-2026-16653": {
+   "titulo": "Ley 2/2026, de 29 de julio, de modificación del Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social en relación con las mutualidades alternativas reguladas en sus disposiciones adicionales 18.ª y 19.ª.",
+   "fecha": "2025-05-06",
+   "tipo": "texto",
+   "por": "No la propuso el ministerio, pero el texto de la ley le encarga aplicarla.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16653",
+   "ministerios": [
+    "inclusion"
+   ]
+  },
+  "rdl-2025-3": {
+   "titulo": "Real Decreto-ley 3/2025, de 1 de abril, por el que se establece el programa de incentivos ligados a la movilidad eléctrica (MOVES III) para el año 2025.",
+   "fecha": "2025-04-10",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6596",
+   "ministerios": [
+    "transicion-ecologica",
+    "hacienda"
+   ]
+  },
+  "boe-a-2025-5404": {
+   "titulo": "Real Decreto-ley 2/2025, de 18 de marzo, por el que se aprueban medidas urgentes para la garantía del interés superior de la infancia y la adolescencia ante situaciones de contingencias migratorias extraordinarias.",
+   "fecha": "2025-04-10",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 7 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-5404",
+   "ministerios": [
+    "exteriores",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "politica-territorial",
+    "inclusion",
+    "juventud"
+   ]
+  },
+  "boe-a-2025-15651": {
+   "titulo": "Ley 6/2025, de 28 de julio, de modificación de la Ley 19/1994, de 6 de julio, de modificación del Régimen Económico y Fiscal de Canarias, para la regulación de las inversiones en elementos patrimoniales afectos a la actividad de arrendamiento de vivienda en las Islas Canarias.",
+   "fecha": "2025-02-18",
+   "tipo": "texto",
+   "por": "No la propusieron estos ministerios, pero una parte del texto les encarga tareas sobre el servicio postal.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-15651",
+   "ministerios": [
+    "transportes",
+    "hacienda"
+   ]
+  },
+  "boe-a-2025-1560": {
+   "titulo": "Real Decreto-ley 1/2025, de 28 de enero, por el que se aprueban medidas urgentes en materia económica, de transporte, de Seguridad Social, y para hacer frente a situaciones de vulnerabilidad.",
+   "fecha": "2025-02-12",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 13 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-1560",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "transportes",
+    "industria",
+    "agricultura",
+    "politica-territorial",
+    "vivienda",
+    "derechos-sociales",
+    "inclusion"
+   ]
+  },
+  "boe-a-2024-26915": {
+   "titulo": "Real Decreto-ley 9/2024, de 23 de diciembre, por el que se adoptan medidas urgentes en materia económica, tributaria, de transporte, y de Seguridad Social, y se prorrogan determinadas medidas para hacer frente a situaciones de vulnerabilidad social.",
+   "fecha": "2025-01-22",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 15 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26915",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "transportes",
+    "industria",
+    "agricultura",
+    "politica-territorial",
+    "vivienda",
+    "derechos-sociales",
+    "inclusion",
+    "transformacion-digital",
+    "juventud"
+   ]
+  },
+  "boe-a-2024-26916": {
+   "titulo": "Real Decreto-ley 10/2024, de 23 de diciembre, para el establecimiento de un gravamen temporal energético durante el año 2025.",
+   "fecha": "2025-01-22",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26916",
+   "ministerios": [
+    "hacienda"
+   ]
+  },
+  "boe-a-2024-26917": {
+   "titulo": "Real Decreto-ley 11/2024, de 23 de diciembre, para la mejora de la compatibilidad de la pensión de jubilación con el trabajo.",
+   "fecha": "2025-01-22",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-26917",
+   "ministerios": [
+    "inclusion"
+   ]
+  },
+  "boe-a-2024-24840": {
+   "titulo": "Real Decreto-ley 8/2024, de 28 de noviembre, por el que se adoptan medidas urgentes complementarias en el marco del Plan de respuesta inmediata, reconstrucción y relanzamiento frente a los daños causados por la Depresión Aislada en Niveles Altos (DANA) en diferentes municipios entre el 28 de octubre y el 4 de noviembre de 2024.",
+   "fecha": "2024-12-19",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 18 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-24840",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "transportes",
+    "educacion",
+    "industria",
+    "agricultura",
+    "politica-territorial",
+    "vivienda",
+    "cultura",
+    "derechos-sociales",
+    "ciencia",
+    "inclusion",
+    "transformacion-digital",
+    "juventud"
+   ]
+  },
+  "boe-a-2024-23422": {
+   "titulo": "Real Decreto-ley 7/2024, de 11 de noviembre, por el que se adoptan medidas urgentes para el impulso del Plan de respuesta inmediata, reconstrucción y relanzamiento frente a los daños causados por la Depresión Aislada en Niveles Altos (DANA) en diferentes municipios entre el 28 de octubre y el 4 de noviembre de 2024.",
+   "fecha": "2024-12-12",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 21 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-23422",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "defensa",
+    "hacienda",
+    "interior",
+    "transportes",
+    "educacion",
+    "industria",
+    "agricultura",
+    "politica-territorial",
+    "vivienda",
+    "cultura",
+    "sanidad",
+    "derechos-sociales",
+    "ciencia",
+    "igualdad",
+    "inclusion",
+    "transformacion-digital",
+    "juventud"
+   ]
+  },
+  "boe-a-2024-22928": {
+   "titulo": "Real Decreto-ley 6/2024, de 5 de noviembre, por el que se adoptan medidas urgentes de respuesta ante los daños causados por la Depresión Aislada en Niveles Altos (DANA) en diferentes municipios entre el 28 de octubre y el 4 de noviembre de 2024.",
+   "fecha": "2024-11-21",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 9 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-22928",
+   "ministerios": [
+    "economia",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "interior",
+    "politica-territorial",
+    "vivienda",
+    "derechos-sociales",
+    "inclusion"
+   ]
+  },
+  "bill-proyectodeleyporlaquesecrealaautoridadadministrativaind": {
+   "titulo": "Proyecto de Ley por la que se crea la Autoridad Administrativa Independiente de Defensa del Cliente Financiero para la resolución extrajudicial de conflictos entre las entidades financieras y sus clientes.",
+   "fecha": "2024-11-21",
+   "tipo": "proponente",
+   "por": "Aparece en el apartado de Economía, Comercio y Empresa del resumen oficial del Consejo de Ministros (19 de marzo de 2024).",
+   "url": "https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2024/refc20240319.aspx",
+   "ministerios": [
+    "economia"
+   ]
+  },
+  "bill-proyectodeleyorganicademedidasenmateriadeeficienciadels": {
+   "titulo": "Proyecto de Ley Orgánica de medidas en materia de eficiencia del Servicio Público de Justicia (antes denominado Proyecto de Ley Orgánica de medidas en materia de eficiencia del Servicio Público de Justicia y de acciones colectivas para la protección y defensa de los derechos e intereses de los consumidores y usuarios).",
+   "fecha": "2024-11-14",
+   "tipo": "proponente",
+   "por": "Aparece en el apartado de Presidencia y Justicia del resumen oficial del Consejo de Ministros (12 de marzo de 2024).",
+   "url": "https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2024/rerc20240312.aspx",
+   "ministerios": [
+    "presidencia-justicia"
+   ]
+  },
+  "boe-a-2024-21699": {
+   "titulo": "Real Decreto-ley 5/2024, de 22 de octubre, por el que se modifica la Ley 17/2006, de 5 de junio, de la radio y la televisión de titularidad estatal, para adoptar medidas urgentes relativas al régimen jurídico aplicable a la Corporación RTVE.",
+   "fecha": "2024-10-30",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 3 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-21699",
+   "ministerios": [
+    "presidencia-justicia",
+    "hacienda",
+    "transformacion-digital"
+   ]
+  },
+  "bill-proyectodeleydemovilidadsostenible": {
+   "titulo": "Proyecto de Ley de Movilidad Sostenible.",
+   "fecha": "2024-09-26",
+   "tipo": "proponente",
+   "por": "El Ministerio de Transportes anunció que llevaría este texto al Consejo de Ministros, y su ministro lo presentó.",
+   "url": "https://www.lamoncloa.gob.es/consejodeministros/resumenes/Paginas/2024/130224-rp-cministros.aspx",
+   "ministerios": [
+    "transportes"
+   ]
+  },
+  "boe-a-2024-21414": {
+   "titulo": "Ley Orgánica 4/2024, de 18 de octubre, por la que se modifica la Ley Orgánica 7/2014, de 12 de noviembre, sobre intercambio de información de antecedentes penales y consideración de resoluciones judiciales penales en la Unión Europea, para su adecuación a la normativa de la Unión Europea sobre el Sistema Europeo de Información de Antecedentes Penales (ECRIS).",
+   "fecha": "2024-09-18",
+   "tipo": "proponente",
+   "por": "Aparece en el apartado de Presidencia y Justicia del resumen oficial del Consejo de Ministros (12 de marzo de 2024).",
+   "url": "https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2024/rerc20240312.aspx",
+   "ministerios": [
+    "presidencia-justicia"
+   ]
+  },
+  "boe-a-2024-12944": {
+   "titulo": "Real Decreto-ley 4/2024, de 26 de junio, por el que se prorrogan determinadas medidas para afrontar las consecuencias económicas y sociales derivadas de los conflictos en Ucrania y Oriente Próximo y se adoptan medidas urgentes en materia fiscal, energética y social.",
+   "fecha": "2024-07-23",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 11 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12944",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "transportes",
+    "industria",
+    "agricultura",
+    "politica-territorial",
+    "inclusion",
+    "transformacion-digital"
+   ]
+  },
+  "bill-proyectodeleyorganicadelderechodedefensa": {
+   "titulo": "Proyecto de Ley Orgánica del Derecho de Defensa.",
+   "fecha": "2024-07-11",
+   "tipo": "proponente",
+   "por": "El Gobierno la aprobó a propuesta del Ministerio de la Presidencia y Justicia (23 de enero de 2024).",
+   "url": "https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2024/20240123-referencia-consejo-ministros.aspx",
+   "ministerios": [
+    "presidencia-justicia"
+   ]
+  },
+  "boe-a-2024-15936": {
+   "titulo": "Ley Orgánica 2/2024, de 1 de agosto, de representación paritaria y presencia equilibrada de mujeres y hombres.",
+   "fecha": "2024-06-27",
+   "tipo": "proponente",
+   "por": "El Gobierno la aprobó a propuesta de la ministra de Igualdad (5 de diciembre de 2023).",
+   "url": "https://www.igualdad.gob.es/comunicacion/sala-de-prensa/el-gobierno-aprueba-el-proyecto-de-ley-organica-de-representacion-paritaria-y-presencia-equilibrada-de-mujeres-y-hombres/",
+   "ministerios": [
+    "igualdad"
+   ]
+  },
+  "boe-a-2024-10235": {
+   "titulo": "Real Decreto-ley 2/2024, de 21 de mayo, por el que se adoptan medidas urgentes para la simplificación y mejora del nivel asistencial de la protección por desempleo, y para completar la transposición de la Directiva (UE) 2019/1158 del Parlamento Europeo y del Consejo, de 20 de junio de 2019, relativa a la conciliación de la vida familiar y la vida profesional de los progenitores y los cuidadores, y por la que se deroga la Directiva 2010/18/UE del Consejo.",
+   "fecha": "2024-06-20",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 4 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10235",
+   "ministerios": [
+    "trabajo",
+    "hacienda",
+    "inclusion",
+    "transformacion-digital"
+   ]
+  },
+  "boe-a-2024-11373": {
+   "titulo": "Real Decreto-ley 3/2024, de 4 de junio, de medidas de promoción del uso del transporte público colectivo terrestre por parte de los jóvenes para los viajes realizados en el periodo estival de 2024.",
+   "fecha": "2024-06-20",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de este ministerio.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-11373",
+   "ministerios": [
+    "transportes"
+   ]
+  },
+  "bill-proyectodeleydecreaciondelaoficinaespanoladederechosdea": {
+   "titulo": "Proyecto de Ley de creación de la Oficina Española de Derechos de Autor y Conexos, O.A.",
+   "fecha": "2024-06-13",
+   "tipo": "proponente",
+   "por": "Aparece en el apartado de Cultura del resumen oficial del Consejo de Ministros (27 de febrero de 2024).",
+   "url": "https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2024/refc20240227.aspx",
+   "ministerios": [
+    "cultura"
+   ]
+  },
+  "boe-a-2024-9699": {
+   "titulo": "Real Decreto-ley 1/2024, de 14 de mayo, por el que se prorrogan las medidas de suspensión de lanzamientos sobre la vivienda habitual para la protección de los colectivos vulnerables.",
+   "fecha": "2024-06-13",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 3 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-9699",
+   "ministerios": [
+    "economia",
+    "presidencia-justicia",
+    "vivienda"
+   ]
+  },
+  "boe-a-2023-25758": {
+   "titulo": "Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban medidas urgentes para la ejecución del Plan de Recuperación, Transformación y Resiliencia en materia de servicio público de justicia, función pública, régimen local y mecenazgo.",
+   "fecha": "2024-01-10",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 3 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25758",
+   "ministerios": [
+    "presidencia-justicia",
+    "hacienda",
+    "politica-territorial"
+   ]
+  },
+  "boe-a-2023-25759": {
+   "titulo": "Real Decreto-ley 7/2023, de 19 de diciembre, por el que se adoptan medidas urgentes, para completar la transposición de la Directiva (UE) 2019/1158, del Parlamento Europeo y del Consejo, de 20 de junio de 2019, relativa a la conciliación de la vida familiar y la vida profesional de los progenitores y los cuidadores, y por la que se deroga la Directiva 2010/18/UE del Consejo, y para la simplificación y mejora del nivel asistencial de la protección por desempleo.",
+   "fecha": "2024-01-10",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 2 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-25759",
+   "ministerios": [
+    "trabajo",
+    "hacienda"
+   ]
+  },
+  "boe-a-2023-26452": {
+   "titulo": "Real Decreto-ley 8/2023, de 27 de diciembre, por el que se adoptan medidas para afrontar las consecuencias económicas y sociales derivadas de los conflictos en Ucrania y Oriente Próximo, así como para paliar los efectos de la sequía.",
+   "fecha": "2024-01-10",
+   "tipo": "proponente",
+   "por": "El propio texto dice que el Gobierno lo aprobó a propuesta de 11 ministerios.",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-26452",
+   "ministerios": [
+    "economia",
+    "trabajo",
+    "transicion-ecologica",
+    "presidencia-justicia",
+    "hacienda",
+    "transportes",
+    "educacion",
+    "industria",
+    "agricultura",
+    "vivienda",
+    "inclusion"
+   ]
+  }
+ }
+}

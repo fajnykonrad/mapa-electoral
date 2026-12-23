@@ -4,36 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa Electoral</title>
-<meta name="claude:search" content="Mapa interactivo de España por comunidades autónomas y provincias que baja hasta las comarcas y los 947 municipios de Cataluña. Cada territorio tiene ficha con resultados electorales, quién gobierna el ayuntamiento, historial de alcaldes, presupuesto municipal e indicadores de población y economía. Parecido a un panel cívico o atlas electoral, en blanco y negro con un acento menta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23aa151b' d='M0 4h32v24H0z'/%3E%3Cpath fill='%23f1bf00' d='M0 10h32v12H0z'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Mapa interactivo de España por comunidades autónomas y provincias que baja hasta las comarcas y los 947 municipios de Cataluña. Cada territorio tiene ficha con resultados electorales, quién gobierna el ayuntamiento, historial de alcaldes, presupuesto municipal e indicadores de población y economía. Parecido a un panel cívico o atlas electoral, con aspecto de periódico clásico.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#12110d);--ink:light-dark(#1b1a16,#f3efe2);--mut:light-dark(#6b665a,#aaa493);--line:light-dark(#ece6d3,#2b2920);--soft:light-dark(#f7f2e2,#1c1a14);--acc:#f3d46b;--acck:light-dark(#8a6a00,#f3d46b);--sea:light-dark(#d4e4ee,#15222c);--es:light-dark(#fffbea,#2a271c);--nb:light-dark(#dedcd6,#26262a);--nbl:light-dark(#c8c6c0,#3a3a3e);--land2:light-dark(#e3dcc6,#3a3628)}
+:root{color-scheme:light dark;--rojo:#aa151b;--gualda:#f1bf00;--marca:light-dark(#aa151b,#f1bf00);--bandera:linear-gradient(var(--rojo) 25%,var(--gualda) 25% 75%,var(--rojo) 75%);--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Libre Franklin","Helvetica Neue",Arial,sans-serif;--mast:"Bodoni Moda",Didot,Georgia,serif;--bg:light-dark(#fff,#121212);--ink:light-dark(#121212,#ececec);--mut:light-dark(#5a5a5a,#a6a6a6);--line:light-dark(#dcdcdc,#363636);--soft:light-dark(#f5f5f5,#1d1d1d);--acc:light-dark(#121212,#ececec);--acck:light-dark(#326891,#8ab6d3);--sea:light-dark(#eef2f4,#181d20);--es:light-dark(#fff,#2a2a2a);--hov:light-dark(#dfe5e9,#444);--nb:light-dark(#e2e2e2,#222);--nbl:light-dark(#c9c9c9,#3a3a3a);--land2:light-dark(#dedede,#383838)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
-a{color:inherit}
-button,select,input{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--serif);font-optical-sizing:auto;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--nbl)}
+button,select,input{font:inherit;font-family:var(--sans);color:inherit}
 :focus-visible{outline:3px solid var(--acck);outline-offset:2px}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-header h1{font-size:22px;letter-spacing:-.01em}
-header h1 span{background:var(--acc);color:#1b1a16;padding:0 6px;margin-left:4px;border-radius:4px}
-nav{display:flex;gap:4px;margin-left:auto}
-nav a{padding:10px 14px;text-decoration:none;border-radius:999px;font-weight:500}
-nav a.on{background:var(--ink);color:var(--bg)}
+header{max-width:1240px;margin:0 auto;padding:14px 20px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px}
+header h1{font:600 clamp(38px,6.4vw,76px)/1 var(--mast);font-variation-settings:'opsz' 24;letter-spacing:-.03em;text-align:center;white-space:nowrap}
+header h1 a{text-decoration:none}
+header p{margin:0;font:13px/1.4 var(--sans);color:var(--mut)}
+header p:last-child{text-align:right}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:center;gap:4px 28px;flex-wrap:wrap;max-width:1200px;margin:0 auto;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+nav a{padding:11px 2px 9px;text-decoration:none;font:500 15px/1.3 var(--sans);border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--nbl)}
+nav a.on{font-weight:700;border-bottom-color:var(--ink)}
 .app{display:block}
-.mapcol{position:relative;background:var(--soft);display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
-.mapbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;align-items:center;max-width:1400px;margin:0 auto;width:100%}
-.crumbs{display:flex;flex-wrap:wrap;gap:2px;font-size:14px;padding:10px 16px 0;max-width:1400px;margin:0 auto;width:100%}
-.crumbs a{padding:4px 6px;border-radius:6px;text-decoration:none}
-.crumbs a:hover{background:var(--line)}
-.crumbs span{opacity:.5;padding:4px 0}
-.mapbar select,.mapbar input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.mapcol{position:relative;display:flex;flex-direction:column;max-width:1240px;margin:0 auto;padding:0 20px}
+.mapbar{display:flex;gap:10px;flex-wrap:wrap;padding:12px 0;align-items:center}
+.crumbs{display:flex;flex-wrap:wrap;gap:2px;font:14px var(--sans);padding:14px 0 0}
+.crumbs a{padding:4px 6px 4px 0;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span{opacity:.5;padding:4px 6px 4px 0}
+.mapbar select,.mapbar input{height:44px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.seg{display:flex;border:1px solid var(--line);overflow:hidden;background:var(--bg)}
 .seg button{height:42px;padding:0 14px;border:0;background:none;cursor:pointer;font-size:15px}
-.seg button.on{background:var(--acc);color:#1b1a16;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:600}
 .dim{opacity:.4}
 .mapbar input{flex:1 1 220px;max-width:360px}
 #map{width:100%;height:min(74vh,820px);min-height:360px;display:block;touch-action:none;background:var(--sea)}
@@ -41,14 +45,14 @@ nav a.on{background:var(--ink);color:var(--bg)}
 .nb{fill:var(--nb);stroke:var(--nbl);stroke-width:.6;pointer-events:none}
 #map path{vector-effect:non-scaling-stroke;cursor:pointer}
 .ccaa{fill:var(--es);stroke:var(--ink);stroke-width:.9}
-.ccaa:hover,.prov.act:hover{fill:#fff3c4}
+.ccaa:hover,.prov.act:hover{fill:var(--hov)}
 .prov{fill:none;stroke:light-dark(#00000055,#ffffff44);stroke-width:.5;pointer-events:none}
 .prov.act{pointer-events:all;fill:transparent}
 .mun{stroke:#00000035;stroke-width:.25}
 .mun:hover{stroke:#000;stroke-width:1.2}
 .mun.sel{stroke:#000;stroke-width:2.5}
-.seatbar{display:flex;height:16px;border-radius:4px;overflow:hidden;gap:1px;margin:6px 0}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.seatbar{display:flex;height:16px;overflow:hidden;gap:1px;margin:6px 0}
+.sw{display:inline-block;width:10px;height:10px;margin-right:3px;vertical-align:-1px}
 .com{fill:none;stroke:#1b1a16;stroke-width:.9;pointer-events:none}
 .pv{stroke:none;pointer-events:none}
 .pv.on{pointer-events:all;stroke:#00000055;stroke-width:.5}
@@ -56,29 +60,29 @@ nav a.on{background:var(--ink);color:var(--bg)}
 .pmask{fill:var(--nb);stroke:var(--nbl);stroke-width:.6;display:none}
 .pmask.on{display:inline}
 .pmask:hover{fill:var(--nbl)}
-.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 16px;font-size:13px;max-width:1400px;margin:0 auto;width:100%}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.ramp{height:10px;width:180px;border-radius:5px}
-.tip{position:absolute;pointer-events:none;background:#0b0b0b;color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;display:none;max-width:240px;z-index:3}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;padding:10px 0;font:13px var(--sans);border-bottom:1px solid var(--ink)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+.ramp{height:10px;width:180px}
+.tip{position:absolute;pointer-events:none;background:#121212;color:#fff;padding:7px 10px;font:13px/1.4 var(--sans);display:none;max-width:240px;z-index:3}
 .panel{padding:32px 20px 64px;max-width:1240px;margin:0 auto}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 48px;align-items:start}
-.kick{color:var(--mut);font-size:14px;margin-bottom:6px}
-.panel h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.02em}
-.sub{color:var(--mut);margin:8px 0 0}
-.big{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:22px 0}
-.big div{flex:1 1 140px;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.big b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
-.big small{color:var(--mut);font-size:13px}
-section{margin-top:30px}
-section h3{font-size:20px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
-section h3 small{font:400 13px Inter,sans-serif;color:var(--mut)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chips button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
-.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kick{color:var(--mut);font:14px/1.4 var(--sans);margin-bottom:8px}
+.panel h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.018em;max-width:20em}
+.sub{color:var(--mut);margin:10px 0 0;font-size:19px;line-height:1.45;max-width:62ch}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0 16px;margin:26px 0}
+.big div{min-width:0}
+.big b{display:block;font:500 32px/1.1 var(--serif);font-variant-numeric:lining-nums}
+.big small{display:block;margin-top:4px;color:var(--mut);font:13px/1.35 var(--sans)}
+section{margin-top:36px;border-top:1px solid var(--ink);padding-top:12px}
+section h3{font-size:24px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+section h3 small{font:400 13px var(--sans);color:var(--mut)}
+.chips{display:flex;gap:4px 18px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{min-height:36px;padding:4px 0;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font-size:14px;color:var(--mut)}
+.chips button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .bars{display:grid;gap:6px}
 .bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
-.bar .t{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}
-.bar .t i{display:block;height:100%;border-radius:4px}
+.bar .t{height:18px;background:var(--soft);overflow:hidden}
+.bar .t i{display:block;height:100%}
 .bar .n{white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}
 .bar .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmp{display:grid;gap:14px}
@@ -94,67 +98,100 @@ section h3 small{font:400 13px Inter,sans-serif;color:var(--mut)}
 .tl{display:grid;gap:4px;font-size:14px}
 .tl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px}
 .tl div span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--mut);margin-top:8px}
+.note{font:13px/1.5 var(--sans);color:var(--mut);margin-top:8px}
 .list{columns:2 12em;font-size:14px;padding:0;list-style:none;margin:0}
 .list li{break-inside:avoid;padding:3px 0}
 .list a{text-decoration:none;border-bottom:1px solid var(--line)}
-.card{border:1px solid var(--line);padding:16px;border-radius:12px;margin-top:14px}
+.card{border-top:1px solid var(--line);padding:14px 0;margin-top:14px}
 .wide{max-width:980px;margin:0 auto;padding:36px 20px 64px}
-.wide h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.02em;margin-bottom:12px}
+.wide h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.018em;margin-bottom:14px;max-width:20em}
 .wide p{max-width:68ch}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
-.steps div{background:var(--soft);padding:16px;border-radius:12px}
-.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 32px;margin-top:20px}
+.steps div{font-size:16px;line-height:1.45}
+.steps b{display:block;font:600 19px/1.25 var(--serif);margin-bottom:4px}
 .src li{margin:6px 0}
 
 .wide{max-width:1240px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:18px 0 8px}
-.tcard{display:block;text-decoration:none;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .15s}
-.tcard:hover{border-color:var(--acck)}
-.tcard b{display:block;font:700 19px/1.15 "Space Grotesk",sans-serif;margin-bottom:10px}
-.dots{display:flex;gap:5px;flex-wrap:wrap}
-.dot{font-size:12px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
-.ok{background:#d7f0df;color:#14532d}.ko{background:#f8d6d3;color:#7f1d1d}.tie{background:#f3e7b5;color:#5a4500}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 36px;margin:12px 0 8px}
+.tcard{display:block;text-decoration:none;border-top:1px solid var(--line);padding:12px 0 16px}
+.tcard:hover{border-top-color:var(--ink)}
+.tcard:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tcard b{display:block;font:600 21px/1.2 var(--serif);margin-bottom:6px}
+.dots{display:flex;gap:2px 14px;flex-wrap:wrap}
+.dot{font:600 13px/1.5 var(--sans);white-space:nowrap}
+.ok{color:light-dark(#22683f,#7fc79b)}.ko{color:light-dark(#a32a22,#ee958e)}.tie{color:light-dark(#7a5a00,#dcbb57)}
 .hemi{width:100%;max-width:980px;display:block;margin:8px auto 0}
 .vleg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;margin:6px 0 16px}
 .vleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .gtab{display:grid;gap:6px;max-width:760px;margin:0 auto}
 .grow{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:14px;height:24px}
 .grow .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.htip{position:fixed;pointer-events:none;background:#1b1a16;color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.35;display:none;z-index:20;max-width:260px;box-shadow:0 4px 14px #0003}
+.htip{position:fixed;pointer-events:none;background:#121212;color:#fff;padding:8px 12px;font:13px/1.35 var(--sans);display:none;z-index:20;max-width:260px}
 .htip b{display:block;font-size:14px}
 .hemi circle{cursor:pointer}.hemi a:hover circle{stroke-width:4}
-.gbar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.gbar{display:flex;height:16px;overflow:hidden;background:var(--soft)}
 .gbar i{display:block;height:100%}
-.res{display:inline-block;font:700 15px "Space Grotesk",sans-serif;padding:4px 12px;border-radius:999px}
-.pack{border-left:4px solid var(--acc);background:var(--soft);padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.res{display:inline-block;font:600 15px var(--sans)}
+.pack{padding:0;margin:4px 0 14px}
 .blk{border-top:1px solid var(--line);padding:9px 0;font-size:14px}
 .blk b{font-weight:600}
 .blk small{color:var(--mut)}
 .lrow{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px}
-.lrow:hover{background:var(--soft)}
-.lrow span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.lrow b{font:600 18px/1.3 var(--serif)}
+a.lrow:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lrow>span:first-child{color:var(--mut);font-variant-numeric:tabular-nums}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
-.filters input,.filters select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.filters input,.filters select{height:44px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
 .deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 24px}
 .dep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
 .dep i{width:10px;height:10px;border-radius:50%}
 .dep span{color:var(--mut)}
-.vb{font-weight:700;font-size:12px;padding:2px 7px;border-radius:6px}
+.vb{font-weight:700;font-size:13px}
 .phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
-.ph{width:clamp(96px,16vw,170px);aspect-ratio:3/4;border-radius:16px;display:grid;place-items:center;color:#fff;font:700 44px "Space Grotesk",sans-serif;overflow:hidden}
+.ph{width:clamp(96px,16vw,170px);aspect-ratio:3/4;display:grid;place-items:center;color:#fff;font:700 44px var(--serif);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
 @media(max-width:560px){.phead{grid-template-columns:minmax(0,1fr)}}
 .hide{display:none!important}
 @media(max-width:700px){#map{height:60vh}.mapbar input{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.crumbs,.bar,.cmp>div>p,.people div,.tl,.vleg,.grow,.lrow>span:first-child,.lrow>span:last-child,.dep{font-family:var(--sans)}
+.list{font-size:16px}
+.blk{font-size:16px;line-height:1.45}
+.blk small{font-family:var(--sans)}
+.lrow{font-size:16px}
+.lrow>span:first-child,.lrow>span:last-child{font-size:13px}
+@media(max-width:760px){header{display:block;text-align:center}header p:first-child{margin-bottom:6px}header p:last-child{display:none}nav{gap:0 20px;margin:0 20px}body{font-size:17px}}
+@media(max-width:560px){.lrow{grid-template-columns:minmax(0,1fr) auto}.lrow>span:nth-child(2){grid-column:1/-1;grid-row:1}}
+/* detalles de la bandera: solo en la estructura, nunca en datos, partidos ni votos */
+body::before,body::after{content:"";display:block;height:16px;background:var(--bandera)}
+nav{border-bottom:0;padding-bottom:8px;background:linear-gradient(var(--rojo) 2px,var(--gualda) 2px 6px,var(--rojo) 6px) bottom/100% 8px no-repeat var(--bg)}
+nav a:hover{border-bottom-color:var(--gualda)}
+nav a.on{color:var(--marca);border-bottom-color:transparent}
+section,.es-fig{position:relative}
+section::before,.es-fig::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:4px;background:linear-gradient(90deg,var(--rojo) 25%,var(--gualda) 25% 75%,var(--rojo) 75%)}
+.kick{color:var(--marca);font-weight:600}
+.big{border-top:2px solid var(--marca)}
+.big b,#vdat .es-ix-n b{color:var(--marca)}
+.seg button.on{background:var(--rojo);color:#fff}
+.chips button.on{color:var(--marca);border-bottom-color:var(--marca)}
+a:hover{text-decoration-color:var(--marca)}
+.tcard:hover{border-top-color:var(--marca)}
+.tcard:hover b,a.lrow:hover b{color:var(--marca)}
+::selection{background:var(--gualda);color:#121212}
 </style>
+<link rel="stylesheet" href="js/estadisticas.css">
+<link rel="stylesheet" href="js/leyes.css">
+<link rel="stylesheet" href="js/posiciones.css">
+<link rel="stylesheet" href="js/ministerios.css">
+<style>#vcong .lc-antetitulo,#vcong .lc-titulo{display:none}</style>
 </head>
 <body>
 <header>
-  <h1>Mapa<span>Electoral</span></h1>
-  <nav><a href="#es" id="nmap">Mapa</a><a href="#congreso" id="ncong">Congreso</a><a href="#fuentes" id="nsrc">Fuentes</a></nav>
+  <p id="today"></p>
+  <h1><a href="#es">Mapa Electoral</a></h1>
+  <p>Quién decide, qué vota<br>y cómo te afecta</p>
 </header>
+<nav aria-label="Secciones"><a href="#es" id="nmap">Mapa</a><a href="#congreso" id="ncong">Congreso</a><a href="#datos" id="ndat">Datos</a><a href="#ministerios" id="nmin">Ministerios</a><a href="#fuentes" id="nsrc">Fuentes</a></nav>
 
 <main id="vmap" class="app">
   <div class="mapcol">
@@ -175,26 +212,37 @@ section h3 small{font:400 13px Inter,sans-serif;color:var(--mut)}
 
 <main id="vcong" class="wide hide"><p>Cargando…</p></main>
 
+<main id="vdat" class="wide hide"></main>
+
+<main id="vmin" class="wide hide"></main>
+
 <main id="vsrc" class="wide hide">
   <h2>Fuentes de datos</h2>
-  <p>Todos los datos son oficiales y abiertos. Se descargaron el 12 de diciembre de 2026.</p>
+  <p>Todos los datos son oficiales y abiertos. Se descargaron en diciembre de 2026.</p>
   <ul class="src">
     <li><a href="https://analisi.transparenciacatalunya.cat/">Dades obertes de Catalunya</a>: resultados electorales por municipio y comarca (Processos electorals - Vots i Participació), composición de los plenos municipales y consejos comarcales, historial de alcaldes, datos de los ayuntamientos y presupuestos municipales.</li>
     <li><a href="https://www.idescat.cat/emex/">Idescat, El municipi en xifres (EMEX)</a>: población, edad, nacionalidad, renta, empleo, vivienda y otros indicadores por municipio, comarca y Cataluña.</li>
     <li>Límites municipales y comarcales: Instituto Geográfico Nacional, vía <a href="https://github.com/ArnauInes/geometries_cat_bcn_2024">geometries_cat_bcn_2024</a>. Comunidades y provincias: IGN, vía <a href="https://github.com/martgnz/es-atlas">es-atlas</a>.</li>
     <li>Congreso de los Diputados, <a href="https://www.congreso.es/es/datos-abiertos">datos abiertos</a>: diputados, iniciativas y resultados de cada votación del pleno, XV legislatura.</li>
-    <li><a href="https://www.boe.es/datosabiertos/">BOE, datos abiertos</a>: texto y estructura de cada ley y real decreto-ley, y las normas que modifica.</li>
+    <li><a href="https://www.boe.es/datosabiertos/">BOE, datos abiertos</a>: texto y estructura de cada ley y real decreto-ley, y las normas que modifica. También los nombramientos y ceses del Gobierno.</li>
+    <li><a href="https://www.lamoncloa.gob.es/">La Moncloa</a> e IGAE: composición del Gobierno y presupuesto de cada ministerio.</li>
+    <li>INE, Eurostat, Ministerio del Interior, Ministerio de Sanidad, Seguridad Social, CGPJ y Delegación del Gobierno contra la Violencia de Género: estadísticas de la sección <a href="#datos">Datos</a>. Cada gráfico enlaza a su fuente.</li>
   </ul>
   <p class="note">Proyecto independiente, sin relación con ninguna administración.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="js/estadisticas.js"></script>
+<script src="js/leyes.js"></script>
+<script src="js/posiciones.js"></script>
+<script src="js/ministerios.js"></script>
 <script src="https://unpkg.com/d3-composite-projections@1.4.0/d3-composite-projections.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+{const d=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#today').textContent=d[0].toUpperCase()+d.slice(1)}
 const nf=new Intl.NumberFormat('es-ES');
 const fmt=(v,d=0)=>v==null||isNaN(v)?'—':new Intl.NumberFormat('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
 const pct=(a,b,d=1)=>b?fmt(100*a/b,d)+' %':'—';
@@ -243,7 +291,7 @@ function draw(){
   proj.fitExtent([[w*.08,12],[w*.92,h-12]],{type:'FeatureCollection',features:allCC.filter(MAINL)});
   const bw=Math.min(240,w*.3),bh=bw*.45;projI.fitExtent([[18,h-bh-10],[18+bw,h-18]],allCC.find(f=>f.id==='05'));
   inset.selectAll('*').remove();inset.raise();
-  inset.append('rect').attr('x',10).attr('y',h-bh-18).attr('width',bw+16).attr('height',bh+8).attr('rx',8).attr('class','ibox');
+  inset.append('rect').attr('x',10).attr('y',h-bh-18).attr('width',bw+16).attr('height',bh+8).attr('class','ibox');
   inset.append('path').datum(allCC.find(f=>f.id==='05')).attr('class','ccaa').attr('d',pathI).on('click',()=>go('ca-05')).on('mousemove',e=>tip(e,'Canarias')).on('mouseleave',e=>tip(e));
   const provsAll=topojson.feature(ES,ES.objects.provinces).features;
   const PC='01:16,02:08,03:10,04:01,05:07,06:11,07:04,08:09,09:07,10:11,11:01,12:10,13:08,14:01,15:12,16:08,17:09,18:01,19:08,20:16,21:01,22:02,23:01,24:07,25:09,26:17,27:12,28:13,29:01,30:14,31:15,32:12,33:03,34:07,35:05,36:12,37:07,38:05,39:06,40:07,41:01,42:07,43:09,44:02,45:08,46:10,47:07,48:16,49:07,50:02,51:18,52:19';
@@ -285,21 +333,21 @@ async function recolor(){
     const E=await elec(state.eid);
     if(L==='win'){
       const seen={};
-      colorOf=id=>{const r=E.r['m'+id];if(!r||!r[1].length)return '#d8d4c8';const s=r[1][0][0];const c=(E.parties[s]||[])[1]||'#888';seen[s]=c;return c};
+      colorOf=id=>{const r=E.r['m'+id];if(!r||!r[1].length)return '#d9d9d9';const s=r[1][0][0];const c=(E.parties[s]||[])[1]||'#888';seen[s]=c;return c};
       MUN.forEach(d=>colorOf(d.id));
       const cnt={};MUN.forEach(d=>{const r=E.r['m'+d.id];if(r&&r[1][0]){const s=r[1][0][0];cnt[s]=(cnt[s]||0)+1}});
       legendHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,n])=>`<span><i style="background:${esc(seen[s])}"></i>${esc(s)} · ${n}</span>`).join('')+'<span>municipios ganados</span>';
     }else{
-      const sc=d3.scaleSequential([35,85],d3.interpolateRgb('#fff6d0','#5a3d00'));
-      colorOf=id=>{const r=E.r['m'+id];const p=r&&r[0];return p&&p[0]?sc(100*p[1]/p[0]):'#d8d4c8'};
-      legendHTML=`<span>35 %</span><span class="ramp" style="background:linear-gradient(90deg,#fff6d0,#5a3d00)"></span><span>85 %</span>`;
+      const sc=d3.scaleSequential([35,85],d3.interpolateRgb('#e9eff3','#173a52'));
+      colorOf=id=>{const r=E.r['m'+id];const p=r&&r[0];return p&&p[0]?sc(100*p[1]/p[0]):'#d9d9d9'};
+      legendHTML=`<span>35 %</span><span class="ramp" style="background:linear-gradient(90deg,#e9eff3,#173a52)"></span><span>85 %</span>`;
     }
   }else{
     const f=ind[L],vals=MUN.map(d=>ms[d.id]&&ms[d.id].s?f(ms[d.id].s):null).filter(v=>v!=null&&isFinite(v)).sort(d3.ascending);
     const lo=d3.quantile(vals,.05),hi=d3.quantile(vals,.95),log=L==='pop'||L==='dens';
-    const sc=(log?d3.scaleSequentialLog:d3.scaleSequential)([Math.max(lo,log?1:lo),hi],d3.interpolateRgb('#fff6d0','#5a3d00')).clamp(true);
-    colorOf=id=>{const s=ms[id]&&ms[id].s;const v=s?f(s):null;return v==null||!isFinite(v)?'#d8d4c8':sc(v)};
-    legendHTML=`<span>${fmt(lo,L==='pop'||L==='dens'||L==='rfdb'||L==='lloguer'?0:1)}</span><span class="ramp" style="background:linear-gradient(90deg,#fff6d0,#5a3d00)"></span><span>${fmt(hi,L==='pop'||L==='dens'||L==='rfdb'||L==='lloguer'?0:1)}</span><span>· ${esc(LAYERS.find(l=>l[0]===L)[1])}${L==='win'||L==='part'?'':' · '+esc(B.years[{old:'a65',estr:'estr',catp:'cat_tot',atur:'atur'}[L]||L]||'')}</span>`;
+    const sc=(log?d3.scaleSequentialLog:d3.scaleSequential)([Math.max(lo,log?1:lo),hi],d3.interpolateRgb('#e9eff3','#173a52')).clamp(true);
+    colorOf=id=>{const s=ms[id]&&ms[id].s;const v=s?f(s):null;return v==null||!isFinite(v)?'#d9d9d9':sc(v)};
+    legendHTML=`<span>${fmt(lo,L==='pop'||L==='dens'||L==='rfdb'||L==='lloguer'?0:1)}</span><span class="ramp" style="background:linear-gradient(90deg,#e9eff3,#173a52)"></span><span>${fmt(hi,L==='pop'||L==='dens'||L==='rfdb'||L==='lloguer'?0:1)}</span><span>· ${esc(LAYERS.find(l=>l[0]===L)[1])}${L==='win'||L==='part'?'':' · '+esc(B.years[{old:'a65',estr:'estr',catp:'cat_tot',atur:'atur'}[L]||L]||'')}</span>`;
   }
   d3.select('#gm').selectAll('path').attr('fill',d=>colorOf(d.id));
   const pm=provMode();d3.select('#gm').style('display',pm?'none':null);
@@ -334,6 +382,7 @@ function zoomTo(feats,pad=.9){
 
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function parse(){const h=location.hash.slice(1)||'es';let m;
+  if(h==='datos')return {t:'datos'};if(m=h.match(/^datos-([a-z]+)$/))return {t:'datos',id:m[1]};if(h==='ministerios')return {t:'ministerios'};if(m=h.match(/^ministerio-([a-z0-9-]+)$/))return {t:'ministerios',id:m[1]};
   if(h==='congreso'||h==='fuentes')return{t:h};
   if((m=h.match(/^tema-([a-z]+)$/)))return{t:'congreso',tema:m[1]};
   if((m=h.match(/^ley-([a-z0-9-]+)$/)))return{t:'congreso',ley:m[1]};
@@ -345,8 +394,11 @@ function parse(){const h=location.hash.slice(1)||'es';let m;
   return{t:'es'}}
 function route(first){
   const v=parse();
-  ['vmap','vcong','vsrc'].forEach(id=>$('#'+id).classList.toggle('hide',id!==(v.t==='congreso'?'vcong':v.t==='fuentes'?'vsrc':'vmap')));
-  $('#nmap').classList.toggle('on',v.t!=='congreso'&&v.t!=='fuentes');$('#ncong').classList.toggle('on',v.t==='congreso');$('#nsrc').classList.toggle('on',v.t==='fuentes');
+  const TAB={datos:['vdat','ndat'],congreso:['vcong','ncong'],ministerios:['vmin','nmin'],fuentes:['vsrc','nsrc']}[v.t]||['vmap','nmap'];
+  ['vmap','vcong','vdat','vmin','vsrc'].forEach(id=>$('#'+id).classList.toggle('hide',id!==TAB[0]));
+  ['nmap','ncong','ndat','nmin','nsrc'].forEach(id=>{const on=id===TAB[1];$('#'+id).classList.toggle('on',on);if(on)$('#'+id).setAttribute('aria-current','page');else $('#'+id).removeAttribute('aria-current')});
+  if(v.t==='datos'){const el=$('#vdat');Estadisticas.load().then(()=>{if(location.hash!==(v.id?'#datos-'+v.id:'#datos'))return;v.id?Estadisticas.tema(el,v.id):Estadisticas.home(el);scrollTo(0,0)}).catch(e=>{console.error(e);el.innerHTML='<p>No se pudieron cargar los datos.</p>'});return}
+  if(v.t==='ministerios'){v.id?Ministerios.ficha($('#vmin'),v.id):Ministerios.home($('#vmin'));scrollTo(0,0);return}
   if(v.t==='congreso'){congView(v);scrollTo(0,0);return}
   if(v.t==='fuentes')return;
   state.view=v;
@@ -471,10 +523,13 @@ function panelMun(id){
 
 
 // ---------- congreso ----------
-const VC={S:'#2f9e5f',N:'#d64541',A:'#e8b923',X:'light-dark(#d6d0c2,#4a463c)'},VL={S:'Sí',N:'No',A:'Abstención',X:'No vota'};
+const VC={S:'#2f8a57',N:'#c0392f',A:'#d1a21f',X:'light-dark(#cfcfcf,#4a4a4a)'},VL={S:'Sí',N:'No',A:'Abstención',X:'No vota'};
 const RES={aprobada:['Aprobada','ok'],rechazada:['Rechazada','ko'],empate:['Empate','tie'],devuelto:['Texto devuelto','ko'],sigue:['Sigue adelante','ok']};
+const plain=l=>(LeyClara.get(l.k)||{}).titulo||'';
 const lawBy=k=>CG.laws.find(l=>l.k===k);
-const resChip=l=>{const r=RES[l.res]||[l.res,''];return `<span class="dot ${r[1]}">${r[0]}</span>`};
+const TOMA='Toma en consideración';
+const resOf=l=>l.ley?['Acabó siendo ley','ok']:l.final==='caducada'?['Aprobada en el Congreso, pero caducó','tie']:l.final==='aprobada'?['Aprobada tras un empate','ok']:l.kst===TOMA?(l.res==='aprobada'?['Admitida a debate','tie']:['No admitida a debate','ko']):l.kst.startsWith('Enmienda a la totalidad')&&l.res==='sigue'?['Siguió su trámite','tie']:RES[l.res]||[l.res,''];
+const resChip=l=>{const r=resOf(l);return `<span class="dot ${r[1]}">${r[0]}</span>`};
 const short=t=>t.replace(/, de \d+ de \w+(?: de \d{4})?,?/,'').replace(/^(Real Decreto-ley|Ley Orgánica|Ley) (\d+\/\d+) (por (el|la) que se |de |para |sobre )?/,'$1 $2 · ');
 const fdate=d=>new Date(d+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
 function depsBlock(pc){
@@ -494,24 +549,25 @@ function hemi(vid){
   const seats=pts.map(([a,r],k)=>{const d=ds[k];const x=cx+R*r*Math.cos(a),y=cy-R*r*Math.sin(a);const dp=CG.deps[d[0]];
     return `<a href="#dip-${d[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sr*.92).toFixed(1)}" fill="${CG.groups[dp[1]][1]}" stroke="${VC[d[2]]}" stroke-width="${(sr*.3).toFixed(1)}"${d[2]==='X'?' stroke-dasharray="2 1.6"':''} data-i="${d[0]}" data-v="${d[2]}"></circle></a>`}).join('');
   return `<svg class="hemi" viewBox="-10 -20 620 335" role="img" aria-label="Hemiciclo con el voto de cada diputado">${seats}</svg><div class="htip" id="htip"></div>
-  <div class="vleg">${['S','N','A','X'].map(c=>`<span><i style="background:transparent;border:3px solid ${VC[c]}"></i>${VL[c]} ${ds.filter(d=>d[2]===c).length}</span>`).join('')}</div><p class="note" style="text-align:center;margin-top:-8px">Relleno: partido. Anillo: voto. Pulsa un escaño para ver la ficha del diputado.</p>
+  <div class="vleg">${['S','N','A','X'].map(c=>`<span><i style="background:transparent;border:3px solid ${VC[c]}"></i>${VL[c]} ${ds.filter(d=>d[2]===c).length}</span>`).join('')}</div><p class="note" style="text-align:center;margin:-8px auto 14px">Relleno: partido. Anillo: voto. Pulsa un escaño para ver la ficha del diputado.</p>
   <div class="gtab">${d3.groups(ds,d=>d[1]).map(([g,list])=>{const c=x=>list.filter(d=>d[2]===x).length;
     return `<div class="grow"><span><b style="color:${CG.groups[g][1]}">●</b> ${esc(CG.groups[g][0])}</span><span class="gbar">${['S','A','N','X'].map(x=>`<i style="width:${100*c(x)/list.length}%;background:${VC[x]}" title="${VL[x]} ${c(x)}"></i>`).join('')}</span><span class="note" style="margin:0" title="${c('S')} sí · ${c('N')} no · ${c('A')} abstención · ${c('X')} no vota">${c('S')} sí · ${c('N')} no${c('A')?' · '+c('A')+' abs':''}</span></div>`}).join('')}</div>`}
-function lawRow(l){return `<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span><b>${esc(short(l.title))}</b><br><small class="note">${esc(l.kind)} · ${esc(l.kst)}</small></span><span>${resChip(l)}</span></a>`}
+function lawRow(l){return `<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span><b>${esc(plain(l)||short(l.title))}</b><br><small class="note">${plain(l)?esc(short(l.title)):esc(l.kind)+' · '+esc(l.kst)}</small></span><span>${resChip(l)}</span></a>`}
 function congHome(){
-  const cnt=r=>CG.laws.filter(l=>l.res===r).length;
+  const cnt=r=>CG.laws.filter(l=>l.ley?r==='aprobada':l.kst!==TOMA&&(l.final||l.res)===r).length,toma=CG.laws.filter(l=>l.kst===TOMA&&!l.ley);
   return `<div class="kick">Congreso de los Diputados · XV legislatura · ${fdate(CG.range[0])} a ${fdate(CG.range[1])}</div>
-  <h2>Qué votan tus diputados</h2>
+  <h2>Qué votaron los diputados</h2>
   <p>Elige un principio y verás la ley o el decreto concreto que lo llevó al pleno, cómo votó cada uno de los 350 diputados y todo lo demás que iba dentro del mismo texto.</p>
-  ${kpis([[CG.laws.length,'leyes y decretos votados en el pleno'],[cnt('aprobada'),'aprobados'],[cnt('rechazada'),'rechazados o no convalidados'],[CG.deps.length,'diputados durante la legislatura']])}
+  <p class="note">Estas votaciones son de la XV legislatura, que terminó con las elecciones generales del 29 de noviembre de 2026. Las del nuevo Congreso se añadirán cuando empiece a votar leyes.</p>
+  ${kpis([[CG.laws.length,'textos votados en el pleno'],[cnt('aprobada'),'aprobados o convertidos en ley'],[cnt('rechazada'),'decretos rechazados'],[toma.filter(l=>l.res==='aprobada').length,'propuestas admitidas a debate que no llegaron a ser ley'],[toma.filter(l=>l.res!=='aprobada').length,'propuestas no admitidas']])}
   <h3 style="font-size:24px;margin-top:28px">Por principios</h3>
-  <div class="tgrid">${TEMAS.map(t=>`<a class="tcard" href="#tema-${t.id}"><b>${esc(t.t)}</b><div class="dots">${t.laws.map(k=>{const l=lawBy(k);return l?`<span class="dot ${(RES[l.res]||[])[1]}" title="${esc(short(l.title))}">${esc(fdate(l.date).replace(/^\d+ /,''))}</span>`:''}).join('')}</div></a>`).join('')}</div>
+  <div class="tgrid">${TEMAS.map(t=>`<a class="tcard" href="#tema-${t.id}"><b>${esc(t.t)}</b><div class="dots">${t.laws.map(k=>{const l=lawBy(k);return l?`<span class="dot ${resOf(l)[1]}" title="${esc(short(l.title))}">${esc(fdate(l.date).replace(/^\d+ /,''))}, ${esc(resOf(l)[0].toLowerCase())}</span>`:''}).join('')}</div></a>`).join('')}</div>
   <section><h3>Todas las votaciones clave <small>${CG.laws.length}</small></h3>
-  <div class="filters"><input id="lq" placeholder="Buscar en el título" aria-label="Buscar ley"><select id="lt" aria-label="Tema"><option value="">Todos los temas</option>${CG.topics.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><select id="lr" aria-label="Resultado"><option value="">Cualquier resultado</option><option value="aprobada">Aprobadas</option><option value="rechazada">Rechazadas</option></select><select id="lk" aria-label="Tipo"><option value="boe">Leyes y decretos publicados en el BOE</option><option value="">También proposiciones que no prosperaron</option></select></div>
+  <div class="filters"><input id="lq" placeholder="Buscar en el título" aria-label="Buscar ley"><select id="lt" aria-label="Tema"><option value="">Todos los temas</option>${CG.topics.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><select id="lr" aria-label="Resultado"><option value="">Cualquier resultado</option><option value="aprobada">Aprobadas</option><option value="rechazada">Rechazadas</option><option value="toma">Admitidas a debate</option><option value="notoma">No admitidas a debate</option></select><select id="lk" aria-label="Tipo"><option value="boe">Leyes y decretos publicados en el BOE</option><option value="">También proposiciones que no prosperaron</option></select></div>
   <div id="llist"></div></section>
   <p class="note">Fuentes: datos abiertos del Congreso (votaciones y diputados) y BOE (texto de cada norma). La votación clave es la convalidación en los decretos-ley y la votación final del texto en las leyes; si solo hubo toma en consideración, se muestra esa.</p>`}
 function fillList(){const q=($('#lq').value||'').toLowerCase(),t=$('#lt').value,r=$('#lr').value,k=$('#lk').value;
-  const ls=CG.laws.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!t||l.topics.includes(t))&&(!r||l.res===r)&&(!k||l.boe));
+  const ls=CG.laws.filter(l=>(!q||(l.title+' '+plain(l)).toLowerCase().includes(q))&&(!t||l.topics.includes(t))&&(!r||(l.ley?'aprobada':l.kst===TOMA?(l.res==='aprobada'?'toma':'notoma'):l.final||l.res)===r)&&(!k||l.boe));
   $('#llist').innerHTML=ls.slice(0,60).map(lawRow).join('')+(ls.length>60?`<p class="note">Mostrando 60 de ${ls.length}. Afina la búsqueda.</p>`:'')+(ls.length?'':'<p class="note">Nada coincide.</p>')}
 function congTema(t){
   const ls=t.laws.map(lawBy).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date));
@@ -523,22 +579,23 @@ function congLey(l){
   const blocks=l.blocks.filter(b=>b[1]!==-2),parts=blocks.filter(b=>b[1]>=0),disp=blocks.filter(b=>b[1]===-1);
   const isPack=parts.length>=4||l.mods.length>=4;
   return `<p><a href="${tema?'#tema-'+tema.id:'#congreso'}">← ${tema?esc(tema.t):'Congreso'}</a></p>
-  <div class="kick">${esc(l.kind)} · votado el ${fdate(l.date)}</div><h2 style="font-size:clamp(26px,3.6vw,40px)">${esc(l.title)}</h2>
+  <div class="kick" style="color:var(--mut)">${esc(l.kind)} · votado el ${fdate(l.date)}</div>${plain(l)?`<h2>${esc(plain(l))}</h2><p class="sub">${esc(l.title)}</p>`:`<h2 style="font-size:clamp(26px,3.6vw,40px)">${esc(l.title)}</h2>`}
   <p style="margin-top:14px">${resChip(l)} <span class="note">${esc(l.kst)}${l.ksub?' · '+esc(l.ksub):''} · ${l.tot[0]} sí, ${l.tot[1]} no, ${l.tot[2]} abstenciones, ${l.tot[3]} no votan</span></p>
-  ${tema?`<p>${esc(tema.s)}</p>`:''}
-  <section class="hwrap"><h3>Cómo votó cada diputado</h3>${hemi(l.kv)}</section>
+  ${LeyClara.html(l.k)||(tema?`<p>${esc(tema.s)}</p>`:'')}
+  <section class="hwrap"><h3>Cómo votó cada diputado</h3>${l.kst===TOMA?'<p>Aquí se votó si el Congreso empezaba a debatir la propuesta, no si se convertía en ley.</p>':l.kst.startsWith('Enmienda a la totalidad')?'<p>Aquí se votó una enmienda contra el texto completo. Votar «sí» era rechazar el texto tal como se presentó; votar «no» era dejar que siguiera adelante.</p>':''}${hemi(l.kv)}</section>
+  ${Posiciones.html(l.k).replace(/<p class="ps-intro">(No se votó|Se votó si el Congreso)/,'<p class="ps-intro" hidden>$1')}
   <div class="cols"><section><h3>¿Qué más había dentro? <small>${l.boe?'texto publicado en el BOE':'sin texto en el BOE'}</small></h3>
-  ${l.boe?`${isPack?`<div class="pack"><b>Paquete de medidas.</b> Este texto agrupaba ${parts.length} bloques distintos${l.mods.length?` y cambiaba ${l.mods.length} normas`:''}. En el pleno solo se vota el conjunto: no se puede apoyar una parte y rechazar otra.</div>`:`<div class="pack"><b>Texto acotado.</b> ${parts.length?parts.length+' bloque'+(parts.length>1?'s':''):l.blocks.filter(b=>b[1]===-2).length+' artículo'+(l.blocks.filter(b=>b[1]===-2).length===1?'':'s')}${l.mods.length?`, ${l.mods.length} norma${l.mods.length>1?'s':''} modificada${l.mods.length>1?'s':''}`:''}.</div>`}
+  ${l.boe?`${!l.blocks.length?'':isPack?`<div class="pack"><b>Paquete de medidas.</b> Este texto agrupaba ${parts.length} bloques distintos${l.mods.length?` y cambiaba ${l.mods.length} normas`:''}. En el pleno solo se vota el conjunto: no se puede apoyar una parte y rechazar otra.</div>`:`<div class="pack"><b>Texto acotado.</b> ${parts.length?parts.length+' bloque'+(parts.length>1?'s':''):l.blocks.filter(b=>b[1]===-2).length+' artículo'+(l.blocks.filter(b=>b[1]===-2).length===1?'':'s')}${l.mods.length?`, ${l.mods.length} norma${l.mods.length>1?'s':''} modificada${l.mods.length>1?'s':''}`:''}.</div>`}
   ${parts.map(b=>`<div class="blk"><b>${esc(b[0])}</b> <small>· ${b[1]} artículo${b[1]===1?'':'s'}</small>${b[2].length?`<br><small>${b[2].slice(0,6).map(esc).join(' · ')}${b[2].length>6?' …':''}</small>`:''}</div>`).join('')}
   ${l.blocks.filter(b=>b[1]===-2).length&&!parts.length?l.blocks.filter(b=>b[1]===-2).map(b=>`<div class="blk">${esc(b[0])}</div>`).join(''):''}
   ${disp.length?`<p style="margin:16px 0 4px;font-weight:600">Disposiciones al final del texto</p><p class="note" style="margin-top:0">Aquí suelen ir los cambios a otras leyes que no aparecen en el título.</p>${disp.map(b=>`<div class="blk">${esc(b[0])}</div>`).join('')}`:''}
   <p style="margin-top:14px"><a href="${esc(l.url)}">Leer el texto completo en el BOE</a></p>`:'<p class="note">Este texto no llegó a publicarse como ley, así que no hay versión oficial en el BOE con la que comparar.</p>'}</section></div>
-  ${l.stages.length>1?`<section><h3>Todas las votaciones de este texto en el pleno</h3>${l.stages.map(s=>`<div class="lrow" style="cursor:default"><span>${fdate(s.d)}</span><span><b>${esc(s.st)}</b>${s.sub?'<br><small class="note">'+esc(s.sub)+'</small>':''}</span><span>${s.y} · ${s.n} · ${s.a} <span class="dot ${(RES[s.r]||[])[1]}">${(RES[s.r]||[s.r])[0]}</span></span></div>`).join('')}${l.amend?`<p class="note">Además hubo ${l.amend} votaciones de enmiendas concretas.</p>`:''}</section>`:''}
+  ${l.stages.length>1?`<section><h3>Todas las votaciones de este texto en el pleno</h3>${l.stages.map(s=>`<div class="lrow" style="cursor:default"><span>${fdate(s.d)}</span><span><b>${esc(s.st)}</b>${s.sub?'<br><small class="note">'+esc(s.sub)+'</small>':''}</span><span>${s.y} · ${s.n} · ${s.a} <span class="dot ${resOf({kst:s.st,res:s.r})[1]}">${resOf({kst:s.st,res:s.r})[0]}</span></span></div>`).join('')}${l.amend?`<p class="note">Además hubo ${l.amend} votaciones de enmiendas concretas.</p>`:''}</section>`:''}
   <section><h3>Busca a tus diputados</h3><div class="filters"><select id="dprov" aria-label="Provincia"><option value="">Elige tu provincia</option>${Object.entries(CG.provs).sort((a,b)=>a[1].localeCompare(b[1],'es')).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select></div><div id="dvotes" data-v="${l.kv}"></div></section>`}
 function fillDV(){const box=$('#dvotes');if(!box)return;const pc=$('#dprov').value,s=CG.votes[box.dataset.v]||'';
   if(!pc){box.innerHTML='';return}
   const ds=CG.deps.map((d,i)=>[i,d]).filter(([i,d])=>d[3]===pc&&s[i]&&s[i]!=='-');
-  box.innerHTML=`<div class="deps">${ds.map(([i,d])=>`<div class="dep"><i style="background:${CG.groups[d[1]][1]}"></i><b><a href="#dip-${i}">${esc(d[0].split(', ').reverse().join(' '))}</a></b><span class="vb" style="background:${VC[s[i]]};color:${s[i]==='X'?'inherit':'#fff'}">${VL[s[i]]}</span><span></span><span>${esc(CG.groups[d[1]][0])} · ${esc(d[2])}</span></div>`).join('')}</div>`}
+  box.innerHTML=`<div class="deps">${ds.map(([i,d])=>`<div class="dep"><i style="background:${CG.groups[d[1]][1]}"></i><b><a href="#dip-${i}">${esc(d[0].split(', ').reverse().join(' '))}</a></b><span class="vb ${{S:'ok',N:'ko',A:'tie'}[s[i]]||''}">${VL[s[i]]}</span><span></span><span>${esc(CG.groups[d[1]][0])} · ${esc(d[2])}</span></div>`).join('')}</div>`}
 
 const fname=n=>n.split(', ').reverse().join(' ');
 function congDip(i){
@@ -549,7 +606,7 @@ function congDip(i){
   const rows=CG.laws.map(l=>[l,(CG.votes[l.kv]||'')[i]]).filter(([l,c])=>c&&c!=='-');
   const cnt=c=>rows.filter(r=>r[1]===c).length;
   const byT=CG.topics.map(([k,n])=>[k,n,rows.filter(([l])=>l.topics.includes(k))]).filter(t=>t[2].length&&t[0]!=='otros');
-  const chip=c=>`<span class="vb" style="background:${VC[c]};color:${c==='X'?'inherit':'#fff'}">${VL[c]}</span>`;
+  const chip=c=>`<span class="vb ${{S:'ok',N:'ko',A:'tie'}[c]||''}">${VL[c]}</span>`;
   return `<p><a href="javascript:history.back()">← Volver</a></p>
   <div class="phead"><div class="ph" style="background:${g[1]}">${F.photo?`<img src="${esc(F.photo)}" alt="">`:esc(ini)}</div>
    <div><div class="kick">${esc(g[0])} · ${esc(d[2])} · ${esc(d[4])}</div><h2>${esc(fname(d[0]))}</h2>
@@ -559,7 +616,7 @@ function congDip(i){
   ${kpis([[cnt('S'),'votos a favor'],[cnt('N'),'votos en contra'],[cnt('A'),'abstenciones'],[d[9],'veces que votó distinto a su grupo']])}
   <h3 style="font-size:24px;margin-top:28px">Sus votos por ámbito</h3>
   <div class="cols">${byT.map(([k,n,rs])=>`<section><h3>${esc(n)} <small>${rs.filter(r=>r[1]==='S').length} sí · ${rs.filter(r=>r[1]==='N').length} no · ${rs.filter(r=>r[1]==='A').length} abst.</small></h3>
-   ${rs.filter(([l])=>l.boe).slice(0,8).map(([l,c])=>`<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span>${esc(short(l.title))}</span><span>${chip(c)}</span></a>`).join('')||'<p class="note">Solo proposiciones que no llegaron al BOE.</p>'}</section>`).join('')}</div>`}
+   ${rs.filter(([l])=>l.boe).slice(0,8).map(([l,c])=>`<a class="lrow" href="#ley-${l.k}"><span>${fdate(l.date)}</span><span>${esc(plain(l)||short(l.title))}</span><span>${chip(c)}</span></a>`).join('')||'<p class="note">Solo proposiciones que no llegaron al BOE.</p>'}</section>`).join('')}</div>`}
 function congView(v){
   const box=$('#vcong');
   if(v.ley){const l=lawBy(v.ley);box.innerHTML=l?congLey(l):'<p>No encontrada. <a href="#congreso">Volver</a></p>';const sel=$('#dprov');if(sel){try{const p=localStorage.getItem('prov');if(p)sel.value=p}catch(e){}sel.onchange=()=>{try{localStorage.setItem('prov',sel.value)}catch(e){}fillDV()};fillDV()}return}
@@ -575,6 +632,8 @@ document.addEventListener('mousemove',e=>{const t=$('#htip');if(t&&t.style.displ
 (async()=>{
   try{
     [B,ES,OFF,BUD,WORLD,CG,TEMAS]=await Promise.all([J('data/base.json'),J('data/es.topo.json'),J('data/officials.json'),J('data/budgets.json'),J('data/world.topo.json'),J('data/congreso.json'),J('data/temas.json')]);
+    window.CG=CG; // posiciones.js toma de aquí los colores de los grupos
+    await Promise.all([LeyClara.load(),Posiciones.load()].map(p=>p.catch(e=>console.error(e))));
     const mt=await J('data/mun.topo.json'),ct=await J('data/com.topo.json');
     MUN=topojson.feature(mt,mt.objects.mun).features;MUN.forEach(d=>d.id=d.properties.codi_municipi_6);
     COM=topojson.feature(ct,ct.objects.com).features;COM.forEach(d=>d.id=d.properties.codi_comarca);
