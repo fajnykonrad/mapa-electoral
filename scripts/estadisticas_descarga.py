@@ -117,12 +117,6 @@ def listas_espera():
            '&'.join(['indicator=160'] + ['years=' + a for a in anios]).encode())
 
 
-def boe():
-    from estadisticas_leyes import LEYES
-    for i in sorted({l['boe'] for t in LEYES.values() for l in t}):
-        guarda(f'boe/{i}.xml', f'https://www.boe.es/diario_boe/xml.php?id={i}')
-
-
 if __name__ == '__main__':
     RAW.mkdir(parents=True, exist_ok=True)
     reg = RAW / 'registro.json'
@@ -143,6 +137,5 @@ if __name__ == '__main__':
             guarda(f'corrupcion/{y}.html', CORRUP.format(y))
         pensiones()
         listas_espera()
-        boe()
     finally:
         reg.write_text(json.dumps(REG, ensure_ascii=False, indent=1, sort_keys=True))

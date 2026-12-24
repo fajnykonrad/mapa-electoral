@@ -162,6 +162,7 @@ a.lrow:hover b{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .lrow>span:first-child,.lrow>span:last-child{font-size:13px}
 @media(max-width:760px){header{display:block;text-align:center}header p:first-child{margin-bottom:6px}header p:last-child{display:none}nav{gap:0 20px;margin:0 20px}body{font-size:17px}}
 @media(max-width:560px){.lrow{grid-template-columns:minmax(0,1fr) auto}.lrow>span:nth-child(2){grid-column:1/-1;grid-row:1}}
+@media(max-width:760px){nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;white-space:nowrap}nav a{flex:none}}
 /* detalles de la bandera: solo en la estructura, nunca en datos, partidos ni votos */
 body::before,body::after{content:"";display:block;height:16px;background:var(--bandera)}
 nav{border-bottom:0;padding-bottom:8px;background:linear-gradient(var(--rojo) 2px,var(--gualda) 2px 6px,var(--rojo) 6px) bottom/100% 8px no-repeat var(--bg)}
@@ -183,17 +184,23 @@ a:hover{text-decoration-color:var(--marca)}
 <link rel="stylesheet" href="js/leyes.css">
 <link rel="stylesheet" href="js/posiciones.css">
 <link rel="stylesheet" href="js/ministerios.css">
+<link rel="stylesheet" href="js/sistema.css">
+<link rel="stylesheet" href="js/portada.css">
 <style>#vcong .lc-antetitulo,#vcong .lc-titulo{display:none}</style>
 </head>
 <body>
 <header>
   <p id="today"></p>
-  <h1><a href="#es">Mapa Electoral</a></h1>
+  <h1><a href="#portada">Mapa Electoral</a></h1>
   <p>Quién decide, qué vota<br>y cómo te afecta</p>
 </header>
-<nav aria-label="Secciones"><a href="#es" id="nmap">Mapa</a><a href="#congreso" id="ncong">Congreso</a><a href="#datos" id="ndat">Datos</a><a href="#ministerios" id="nmin">Ministerios</a><a href="#fuentes" id="nsrc">Fuentes</a></nav>
+<nav aria-label="Secciones"><a href="#como-funciona" id="nsis">Cómo funciona</a><a href="#congreso" id="ncong">Leyes</a><a href="#datos" id="ndat">Datos</a><a href="#ministerios" id="nmin">Ministerios</a><a href="#es" id="nmap">Mapa</a><a href="#fuentes" id="nsrc">Fuentes</a></nav>
 
-<main id="vmap" class="app">
+<main id="vport" class="hide"></main>
+
+<main id="vsis" class="hide"></main>
+
+<main id="vmap" class="app" style="visibility:hidden">
   <div class="mapcol">
     <div class="crumbs" id="crumbs"></div>
     <div class="mapbar">
@@ -237,6 +244,8 @@ a:hover{text-decoration-color:var(--marca)}
 <script src="js/leyes.js"></script>
 <script src="js/posiciones.js"></script>
 <script src="js/ministerios.js"></script>
+<script src="js/sistema.js"></script>
+<script src="js/portada.js"></script>
 <script src="https://unpkg.com/d3-composite-projections@1.4.0/d3-composite-projections.min.js"></script>
 <script>
 {
@@ -381,7 +390,8 @@ function zoomTo(feats,pad=.9){
 }
 
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
-function parse(){const h=location.hash.slice(1)||'es';let m;
+function parse(){const h=location.hash.slice(1)||'portada';let m;
+  if(h==='portada'||h==='como-funciona')return {t:h};
   if(h==='datos')return {t:'datos'};if(m=h.match(/^datos-([a-z]+)$/))return {t:'datos',id:m[1]};if(h==='ministerios')return {t:'ministerios'};if(m=h.match(/^ministerio-([a-z0-9-]+)$/))return {t:'ministerios',id:m[1]};
   if(h==='congreso'||h==='fuentes')return{t:h};
   if((m=h.match(/^tema-([a-z]+)$/)))return{t:'congreso',tema:m[1]};
@@ -392,15 +402,22 @@ function parse(){const h=location.hash.slice(1)||'es';let m;
   if((m=h.match(/^c-(\d\d)$/))&&B.coms[m[1]])return{t:'c',id:m[1]};
   if((m=h.match(/^m-(\d{6})$/))&&B.munis[m[1]])return{t:'m',id:m[1]};
   return{t:'es'}}
+let mapDirty=false;
 function route(first){
   const v=parse();
-  const TAB={datos:['vdat','ndat'],congreso:['vcong','ncong'],ministerios:['vmin','nmin'],fuentes:['vsrc','nsrc']}[v.t]||['vmap','nmap'];
-  ['vmap','vcong','vdat','vmin','vsrc'].forEach(id=>$('#'+id).classList.toggle('hide',id!==TAB[0]));
-  ['nmap','ncong','ndat','nmin','nsrc'].forEach(id=>{const on=id===TAB[1];$('#'+id).classList.toggle('on',on);if(on)$('#'+id).setAttribute('aria-current','page');else $('#'+id).removeAttribute('aria-current')});
+  const TAB={portada:['vport',''],'como-funciona':['vsis','nsis'],datos:['vdat','ndat'],congreso:['vcong','ncong'],ministerios:['vmin','nmin'],fuentes:['vsrc','nsrc']}[v.t]||['vmap','nmap'];
+  ['vport','vsis','vmap','vcong','vdat','vmin','vsrc'].forEach(id=>$('#'+id).classList.toggle('hide',id!==TAB[0]));
+  ['nsis','nmap','ncong','ndat','nmin','nsrc'].forEach(id=>{const on=id===TAB[1];$('#'+id).classList.toggle('on',on);if(on)$('#'+id).setAttribute('aria-current','page');else $('#'+id).removeAttribute('aria-current')});
+  $('#vmap').style.visibility='';
+  {const a=$('nav a.on'),n=$('nav');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}
+  if(v.t==='como-funciona'){if(!$('#vsis').firstChild)Sistema.mount($('#vsis'));scrollTo(0,0);return}
+  Sistema.unmount();
+  if(v.t==='portada'){Portada.render($('#vport'),{laws:CG.laws,claras:LeyClara,chip:resChip,fecha:fdate});scrollTo(0,0);return}
   if(v.t==='datos'){const el=$('#vdat');Estadisticas.load().then(()=>{if(location.hash!==(v.id?'#datos-'+v.id:'#datos'))return;v.id?Estadisticas.tema(el,v.id):Estadisticas.home(el);scrollTo(0,0)}).catch(e=>{console.error(e);el.innerHTML='<p>No se pudieron cargar los datos.</p>'});return}
   if(v.t==='ministerios'){v.id?Ministerios.ficha($('#vmin'),v.id):Ministerios.home($('#vmin'));scrollTo(0,0);return}
   if(v.t==='congreso'){congView(v);scrollTo(0,0);return}
   if(v.t==='fuentes')return;
+  if(mapDirty){mapDirty=false;draw();return}
   state.view=v;
   const ccaa=topojson.feature(ES,ES.objects.autonomous_regions).features,provs=topojson.feature(ES,ES.objects.provinces).features;
   const ccOfProv=p=>p?P2C[p.id]:null;
@@ -646,7 +663,7 @@ document.addEventListener('mousemove',e=>{const t=$('#htip');if(t&&t.style.displ
     $('#q').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();const k=Object.keys(B.munis).find(k=>B.munis[k].n.toLowerCase()===v);if(k){go('m-'+k);e.target.value=''}});
     draw();
     addEventListener('hashchange',()=>route());
-    let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,200)});
+    let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if($('#vmap').classList.contains('hide'))mapDirty=true;else draw()},200)});
   }catch(err){$('#panel').innerHTML='<p>No se pudieron cargar los datos.</p>';console.error(err)}
 })();
 }

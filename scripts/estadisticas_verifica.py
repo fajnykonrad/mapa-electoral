@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Comprueba site/data/estadisticas.json: formato, orden, claves de leyes, fechas del BOE y,
+"""Comprueba site/data/estadisticas.json: formato, orden, gobiernos, eventos y,
 con --red, que el último dato de cada serie coincide con la fuente (Eurostat e INE en directo)."""
 import json, re, sys, urllib.request
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 RAW = BASE / 'raw' / 'temas'
-D = json.loads((BASE / 'site/data/estadisticas.json').read_text())['temas']
-CLAVES = {l['k'] for l in json.loads((BASE / 'site/data/congreso.json').read_text())['laws']}
+D = json.loads((BASE / 'site/data/estadisticas.json').read_text())
+GOB, D = D['gobiernos'], D['temas']
 REG = json.loads((RAW / 'registro.json').read_text())
 IDS = 'vivienda seguridad empleo economia impuestos pensiones sanidad educacion inmigracion energia igualdad justicia'.split()
 PER = dict(anual=r'\d{4}', semestral=r'\d{4}-S[12]', trimestral=r'\d{4}-T[1-4]', mensual=r'\d{4}-(0[1-9]|1[0-2])')
@@ -20,7 +20,8 @@ def ok(c, m):
 
 
 ok([t['id'] for t in D] == IDS, 'temas')
-n = leyes = 0
+n = marcas = 0
+ok([g['desde'] for g in GOB] == sorted(g['desde'] for g in GOB), 'orden de los gobiernos')
 for t in D:
     ok(2 <= len(t['series']) <= 4, t['id'] + ': número de series')
     for s in t['series']:
@@ -31,13 +32,13 @@ for t in D:
         ok(all(isinstance(v, (int, float)) for _, v in s['datos']), s['id'] + ': valor')
         ok(all(s[c] for c in 'titulo explica unidad fuente url consultado'.split()), s['id'] + ': campo vacío')
         ok(all(p in s['nota'] for p in s.get('rupturas', []) + s.get('provisional', [])), s['id'] + ': aviso sin explicar')
-    for l in t['leyes']:
-        leyes += 1
-        ok(l['k'] is None or l['k'] in CLAVES, f"clave {l['k']}")
-        x = (RAW / f"boe/{l['url'].split('id=')[1]}.xml").read_text(errors='replace')
-        v = re.search(r'<fecha_vigencia>(\d{8})', x)[1]
-        if v != l['fecha'].replace('-', ''):
-            print(f"  aviso: {l['titulo']}: {l['fecha']}, vigor general en el BOE {v} (efecto fijado en el texto)")
+    ev = [e['fecha'] for e in t['eventos']]
+    ok(ev == sorted(set(ev)), t['id'] + ': orden de los eventos')
+    primero = min(s['datos'][0][0][:4] for s in t['series'])
+    for e in t['eventos']:
+        marcas += 1
+        ok(re.fullmatch(r'\d{4}-\d\d-\d\d', e['fecha']) and e['ambito'] in ('es', 'int') and e['titulo'] and e['que'] and e['url'].startswith('https://'), 'evento ' + e['titulo'])
+        ok(e['fecha'][:4] >= primero, f"{t['id']}: {e['titulo']} no sale en ningún gráfico")
 
 if '--red' in sys.argv:
     S = {s['id']: s for t in D for s in t['series']}
@@ -59,5 +60,5 @@ if '--red' in sys.argv:
         ok(p.startswith(q) and abs(v - w) < .06, f'{m[2]}: {p} {v} frente a {q} {w}')
         c += 1
     print(c, 'series contrastadas en directo')
-print(n, 'series,', leyes, 'marcas de ley;', 'FALLOS: ' + '; '.join(mal) if mal else 'todo correcto')
+print(n, 'series,', marcas, 'marcas de eventos;', 'FALLOS: ' + '; '.join(mal) if mal else 'todo correcto')
 sys.exit(bool(mal))

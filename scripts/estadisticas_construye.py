@@ -8,7 +8,7 @@ población extranjera y media de jubilación de ambos sexos (2008-2015), y se di
 import html, json, re, subprocess
 from pathlib import Path
 import openpyxl
-from estadisticas_leyes import LEYES
+from estadisticas_eventos import eventos, gobiernos
 
 BASE = Path(__file__).resolve().parent.parent
 RAW = BASE / 'raw' / 'temas'
@@ -273,27 +273,10 @@ TEMAS = [
 ]
 
 
-def leyes(tema, claves):
-    out = []
-    for l in LEYES[tema]:
-        s = (RAW / f"boe/{l['boe']}.xml").read_text(errors='replace')
-        vig = re.search(r'<fecha_vigencia>(\d{8})', s)[1]
-        if 'efecto' in l:
-            assert l['efecto'] in s, l['boe']
-        else:
-            assert vig == l['fecha'].replace('-', ''), (l['boe'], vig)
-        k = l.get('k') or claves.get(l['boe'])
-        assert k is None or k in claves.values(), k
-        out.append(dict(fecha=l['fecha'], titulo=l['titulo'], que=l['que'], k=k, url=f"https://www.boe.es/buscar/doc.php?id={l['boe']}"))
-    return sorted(out, key=lambda x: x['fecha'])
-
-
 if __name__ == '__main__':
-    congreso = json.loads((BASE / 'site/data/congreso.json').read_text())['laws']
-    claves = {(l['boe'] or 'sin-' + l['k']): l['k'] for l in congreso}
-    temas = [dict(id=i, nombre=n, intro=t, series=s, leyes=leyes(i, claves)) for i, n, t, s in TEMAS]
-    (BASE / 'site/data/estadisticas.json').write_text(json.dumps({'temas': temas}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    temas = [dict(id=i, nombre=n, intro=t, series=s, eventos=eventos(i)) for i, n, t, s in TEMAS]
+    (BASE / 'site/data/estadisticas.json').write_text(json.dumps({'gobiernos': gobiernos(), 'temas': temas}, ensure_ascii=False, separators=(',', ':')) + '\n')
     for t in temas:
-        print(t['id'], len(t['leyes']), 'leyes,', sum(1 for l in t['leyes'] if l['k']), 'con ficha')
+        print(t['id'], len(t['eventos']), 'eventos')
         for s in t['series']:
             print('   ', s['id'], s['datos'][0], s['datos'][-1], len(s['datos']), s.get('rupturas', ''))

@@ -1,0 +1,56 @@
+/* Portada. Usa las variables de index.html. */
+.po-hero{background:var(--rojo);color:#fff;overflow:hidden;margin:0;padding:0;border:0}
+.po-hero::before{display:none}
+.po-marco{position:relative;container-type:inline-size;width:min(100% - 32px,1500px,max(900px,(100svh - 215px)*1.96));margin:0 auto;padding:26px 0 0}
+.po-arco{display:block;width:100%;height:auto}
+.po-arco circle{fill:#fff;opacity:.3;animation:po-sale .5s var(--d) backwards}
+.po-voto rect{fill:var(--gualda)}
+.po-voto path{fill:none;stroke:var(--rojo);stroke-width:5}
+.po-voto{animation:po-cae 1.1s 1.1s cubic-bezier(.3,.9,.35,1) backwards}
+@keyframes po-sale{from{opacity:0}}
+@keyframes po-cae{from{opacity:0;transform:translate(-120px,-420px) rotate(-150deg) scale(2.2)}40%{opacity:1}}
+.po-txt{position:absolute;left:21%;right:21%;bottom:2.2cqw;text-align:center}
+.po-hero h2{font:600 5.8cqw/1  var(--mast);font-variation-settings:'opsz' 28;letter-spacing:-.025em;margin:0;max-width:none}
+.po-hero p{font:400 clamp(17px,1.75cqw,23px)/1.4 var(--serif);margin:1.3cqw auto 0;max-width:34em;text-wrap:balance}
+.po-bts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 28px;margin-top:1.8cqw}
+.po-ver{background:var(--gualda);color:#121212;padding:15px 28px;font:700 18px/1.2 var(--sans);text-decoration:none}
+.po-ver:hover{background:#fff}
+.po-baja{background:none;border:0;border-bottom:1px solid #fff;color:#fff;padding:6px 0 3px;font:500 16px/1.3 var(--sans);cursor:pointer}
+.po-baja:hover{color:var(--gualda);border-color:var(--gualda)}
+.po-hero :focus-visible{outline-color:#fff}
+.po-cuerpo{padding-top:12px}
+.po-ult{scroll-margin-top:56px;outline:0}
+.po-cuerpo h4{font:600 21px/1.2 var(--serif);margin:0}
+.po-cuerpo h4 a{text-decoration:none}.po-cuerpo h4 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.po-not{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.po-not article:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:26px}
+.po-not article:first-child h4{font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.015em;max-width:20em;text-wrap:balance}
+.po-not article:first-child p{font-size:20px}
+.po-not p{margin:8px 0;font-size:17px;line-height:1.45}
+.po-not time,.po-not span,.po-leyes time{display:block;font:13px/1.5 var(--sans);color:var(--mut)}
+.po-not time{color:var(--marca);font-weight:600;margin-bottom:4px}
+.po-cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px}
+.po-cifra{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.po-cifra h4{font:600 15px/1.3 var(--sans)}
+.po-cifra b{font:600 clamp(44px,5.4vw,68px)/1.05 var(--mast);font-variation-settings:'opsz' 11;letter-spacing:-.03em;color:var(--marca);white-space:nowrap;margin:4px 0 6px}
+.po-cifra p{margin:0 0 10px;font-size:17px;line-height:1.4}
+.po-cifra svg{display:block;width:100%;max-width:244px;margin-top:auto}
+.po-cifra path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.po-cifra circle{fill:var(--marca)}
+.po-cifra span{font:13px/1.5 var(--sans);color:var(--mut);margin-top:4px}
+.po-cifra:hover h4{text-decoration:underline;text-underline-offset:3px}
+.po-leyes{list-style:none;margin:0 0 14px;padding:0}
+.po-leyes li{display:grid;grid-template-columns:120px minmax(0,1fr) 210px;gap:4px 32px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.po-leyes li:first-child{padding-top:4px}
+.po-leyes p{margin:4px 0 0;font-size:17px;line-height:1.45}
+.po-leyes .note{font-size:13px}.po-leyes .note span{display:block}
+@media(max-width:1000px){.po-hero h2{font-size:5cqw}}
+@media(max-width:860px){.po-not,.po-cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.po-leyes li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .po-marco{width:calc(100% - 28px);padding:22px 0 30px}
+  .po-txt{position:static;margin-top:-19cqw}
+  .po-hero h2{font-size:11.2cqw}
+  .po-hero p{margin-top:16px}.po-bts{margin-top:22px}
+}
+@media(max-width:560px){.po-not{grid-template-columns:minmax(0,1fr)}.po-cifras{gap:30px 20px}.po-cifra b{font-size:12vw}.po-cifra p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.po-arco circle,.po-voto{animation:none}}
